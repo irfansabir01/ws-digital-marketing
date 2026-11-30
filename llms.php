@@ -108,6 +108,11 @@ $updated = date('Y-m-d');
 - [SEO Northern Beaches](<?php echo $base; ?>/seo/sydney/northern-beaches): Regional SEO for Northern Beaches trades, hospitality and retail businesses reaching customers across Brookvale, Dee Why, Manly and Mona Vale.
 - [SEO Ryde](<?php echo $base; ?>/seo/sydney/ryde): SEO for Ryde and Macquarie Park technology firms, professional services and local businesses reaching the right customers.
 - [SEO Wetherill Park](<?php echo $base; ?>/seo/sydney/wetherill-park): SEO for Wetherill Park manufacturers, wholesalers and industrial suppliers, built around product discovery, specifications and quotation enquiries.
+- [SEO Windsor](<?php echo $base; ?>/seo/sydney/windsor): Local SEO for Windsor and Hawkesbury trades, rural suppliers and tourism businesses, built around longer, more detailed searches and seasonal demand.
+- [SEO Sutherland Shire](<?php echo $base; ?>/seo/sydney/sutherland-shire): Local SEO for Sutherland Shire trades, clinics, hospitality and family services, planned around Cronulla, Miranda and Sutherland and seasonal demand.
+- [SEO Surry Hills](<?php echo $base; ?>/seo/sydney/surry-hills): Local SEO for Surry Hills venues, creative studios and startups competing for walk-in and research-led customers in a dense inner-city market.
+- [SEO Hurstville](<?php echo $base; ?>/seo/sydney/hurstville): Local SEO for Hurstville clinics, tutors, retailers and trades, including bilingual search for St George customers in Kogarah and Rockdale.
+- [SEO Eastern Suburbs](<?php echo $base; ?>/seo/sydney/eastern-suburbs): Local SEO for Eastern Suburbs clinics, cafes, trades and premium services, built around Google Maps visibility from Bondi Junction to Maroubra.
 - [Web Design Sydney](<?php echo $base; ?>/website-development/sydney): Mobile-friendly business websites for Sydney companies, from discovery and sitemap to testing, launch and handover.
 - [Google Ads Agency Sydney](<?php echo $base; ?>/ppc-advertising/sydney): Google Ads management for Sydney businesses: campaign planning, ad copy, landing page review, conversion tracking and monthly reporting.
 - [Social Media Marketing Sydney](<?php echo $base; ?>/social-media/sydney): Content planning, creation, publishing and paid social for Sydney businesses, with reporting that explains what changed.

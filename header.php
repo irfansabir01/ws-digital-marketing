@@ -223,6 +223,11 @@ $seo_og_type = !empty($page_og_type) ? $page_og_type : 'website';
                                             <li><a href="/seo/sydney/northern-beaches">SEO Northern Beaches</a></li>
                                             <li><a href="/seo/sydney/ryde">SEO Ryde</a></li>
                                             <li><a href="/seo/sydney/wetherill-park">SEO Wetherill Park</a></li>
+                                            <li><a href="/seo/sydney/windsor">SEO Windsor</a></li>
+                                            <li><a href="/seo/sydney/sutherland-shire">SEO Sutherland Shire</a></li>
+                                            <li><a href="/seo/sydney/surry-hills">SEO Surry Hills</a></li>
+                                            <li><a href="/seo/sydney/hurstville">SEO Hurstville</a></li>
+                                            <li><a href="/seo/sydney/eastern-suburbs">SEO Eastern Suburbs</a></li>
                                         </ul>
                                     </li>
                                 </ul>

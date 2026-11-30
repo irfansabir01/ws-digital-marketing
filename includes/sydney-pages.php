@@ -187,6 +187,16 @@ function sydney_area_registry(): array
             'teaser' => 'SEO for Ryde and Macquarie Park technology firms, professional services and local businesses reaching the right customers.'],
         'wetherill-park' => ['path' => '/seo/sydney/wetherill-park', 'label' => 'SEO Wetherill Park', 'suburb' => 'Wetherill Park',
             'teaser' => 'SEO for Wetherill Park manufacturers, wholesalers and industrial suppliers, built around product discovery, specifications and quotation enquiries.'],
+        'windsor' => ['path' => '/seo/sydney/windsor', 'label' => 'SEO Windsor', 'suburb' => 'Windsor',
+            'teaser' => 'Local SEO for Windsor and Hawkesbury trades, rural suppliers and tourism businesses, from an agency based twenty minutes away in Melonba.'],
+        'sutherland-shire' => ['path' => '/seo/sydney/sutherland-shire', 'label' => 'SEO Sutherland Shire', 'suburb' => 'Sutherland Shire',
+            'teaser' => 'Local SEO for Sutherland Shire trades, clinics, hospitality and family services reaching customers from Cronulla to Menai.'],
+        'surry-hills' => ['path' => '/seo/sydney/surry-hills', 'label' => 'SEO Surry Hills', 'suburb' => 'Surry Hills',
+            'teaser' => 'Local SEO for Surry Hills venues, studios and startups competing in a dense inner-city market.'],
+        'hurstville' => ['path' => '/seo/sydney/hurstville', 'label' => 'SEO Hurstville', 'suburb' => 'Hurstville',
+            'teaser' => 'Local SEO for Hurstville clinics, tutors, retailers and trades reaching bilingual customers across Kogarah, Rockdale and Beverly Hills.'],
+        'eastern-suburbs' => ['path' => '/seo/sydney/eastern-suburbs', 'label' => 'SEO Eastern Suburbs', 'suburb' => 'Eastern Suburbs',
+            'teaser' => 'Local SEO for Eastern Suburbs clinics, cafes, trades and premium services across Bondi, Randwick, Coogee and Double Bay.'],
     ];
 }
 

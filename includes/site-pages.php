@@ -46,6 +46,11 @@ function site_static_pages(): array
         ['/seo/sydney/northern-beaches', 'SEO Northern Beaches', 'Services', '0.7', 'monthly'],
         ['/seo/sydney/ryde', 'SEO Ryde', 'Services', '0.7', 'monthly'],
         ['/seo/sydney/wetherill-park', 'SEO Wetherill Park', 'Services', '0.7', 'monthly'],
+        ['/seo/sydney/windsor', 'SEO Windsor', 'Services', '0.7', 'monthly'],
+        ['/seo/sydney/sutherland-shire', 'SEO Sutherland Shire', 'Services', '0.7', 'monthly'],
+        ['/seo/sydney/surry-hills', 'SEO Surry Hills', 'Services', '0.7', 'monthly'],
+        ['/seo/sydney/hurstville', 'SEO Hurstville', 'Services', '0.7', 'monthly'],
+        ['/seo/sydney/eastern-suburbs', 'SEO Eastern Suburbs', 'Services', '0.7', 'monthly'],
 
         ['/industries', 'All Industries', 'Industries', '0.8', 'monthly'],
         ['/accounting-finance', 'Accounting & Finance', 'Industries', '0.7', 'monthly'],

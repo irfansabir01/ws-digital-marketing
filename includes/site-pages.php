@@ -51,6 +51,11 @@ function site_static_pages(): array
         ['/seo/sydney/surry-hills', 'SEO Surry Hills', 'Services', '0.7', 'monthly'],
         ['/seo/sydney/hurstville', 'SEO Hurstville', 'Services', '0.7', 'monthly'],
         ['/seo/sydney/eastern-suburbs', 'SEO Eastern Suburbs', 'Services', '0.7', 'monthly'],
+        ['/website-development/sydney/marsden-park', 'Web Design Marsden Park', 'Services', '0.7', 'monthly'],
+        ['/website-development/sydney/rouse-hill', 'Web Design Rouse Hill', 'Services', '0.7', 'monthly'],
+        ['/website-development/sydney/blacktown', 'Web Design Blacktown', 'Services', '0.7', 'monthly'],
+        ['/website-development/sydney/penrith', 'Web Design Penrith', 'Services', '0.7', 'monthly'],
+        ['/website-development/sydney/castle-hill', 'Web Design Castle Hill', 'Services', '0.7', 'monthly'],
 
         ['/industries', 'All Industries', 'Industries', '0.8', 'monthly'],
         ['/accounting-finance', 'Accounting & Finance', 'Industries', '0.7', 'monthly'],

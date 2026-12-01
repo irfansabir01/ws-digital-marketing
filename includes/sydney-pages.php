@@ -112,6 +112,13 @@ function sydney_parent_section(string $key): void
         }
         echo '<p class="sy-areas-line"><strong>Local SEO pages:</strong> ' . implode(' &middot; ', $links) . '</p>';
     }
+    if ($key === 'website-development') {
+        $links = [];
+        foreach (webdesign_area_registry() as $a) {
+            $links[] = '<a href="' . $h($a['path']) . '">' . $h($a['suburb']) . '</a>';
+        }
+        echo '<p class="sy-areas-line"><strong>Web design pages:</strong> ' . implode(' &middot; ', $links) . '</p>';
+    }
     echo '</div>' . "\n";
     if ($img) {
         echo '        <a href="' . $h($r['path']) . '" class="agency-image-wrapper agency-image-natural" aria-label="' . $h($r['label']) . '"><img loading="lazy" decoding="async" src="' . $h($img['file_small']) . '" srcset="' . $h($img['file_small']) . ' ' . (int) $img['w_small'] . 'w, ' . $h($img['file']) . ' ' . (int) $img['w'] . 'w" sizes="(max-width: 900px) 92vw, 560px" width="' . (int) $img['w'] . '" height="' . (int) $img['h'] . '" alt="' . $h($img['alt']) . '"></a>' . "\n";
@@ -233,5 +240,54 @@ function sydney_any_page_for_path(string $path): ?array
     if (($k = sydney_area_key_for_path($path)) !== null) {
         return sydney_area_page($k);
     }
+    if (($k = webdesign_area_key_for_path($path)) !== null) {
+        return webdesign_area_page($k);
+    }
     return null;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Suburb web design pages under the Web Design Sydney hub: /website-development/sydney/<suburb>.
+// Same renderer and template as the SEO suburb pages (webdesign-area.php sets $sy['type'] =
+// 'area'); copy in includes/webdesign-areas/<key>.php. Kept separate from sydney_area_registry()
+// (SEO-only) so the two families never mix in neighbours, hubs or the sitemap.
+// ---------------------------------------------------------------------------------------------
+function webdesign_area_registry(): array
+{
+    return [
+        'marsden-park' => ['path' => '/website-development/sydney/marsden-park', 'label' => 'Web Design Marsden Park', 'suburb' => 'Marsden Park',
+            'teaser' => 'Web design for Marsden Park new and growing businesses, from first websites to booking and ecommerce builds.'],
+        'rouse-hill' => ['path' => '/website-development/sydney/rouse-hill', 'label' => 'Web Design Rouse Hill', 'suburb' => 'Rouse Hill',
+            'teaser' => 'Web design for Rouse Hill family services, clinics and town-centre businesses, built for phones and easy bookings.'],
+        'blacktown' => ['path' => '/website-development/sydney/blacktown', 'label' => 'Web Design Blacktown', 'suburb' => 'Blacktown',
+            'teaser' => 'Websites for Blacktown trades, clinics and local businesses, built to make the phone ring.'],
+        'penrith' => ['path' => '/website-development/sydney/penrith', 'label' => 'Web Design Penrith', 'suburb' => 'Penrith',
+            'teaser' => 'Websites for Penrith venues, retailers, clinics and trades: booking sites, Shopify stores and fast WordPress sites.'],
+        'castle-hill' => ['path' => '/website-development/sydney/castle-hill', 'label' => 'Web Design Castle Hill', 'suburb' => 'Castle Hill',
+            'teaser' => 'Custom websites for Castle Hill firms, clinics and premium home services, with safe migrations.'],
+    ];
+}
+
+function webdesign_area_key_for_path(string $path): ?string
+{
+    $path = rtrim($path, '/');
+    foreach (webdesign_area_registry() as $key => $a) {
+        if ($a['path'] === $path) {
+            return $key;
+        }
+    }
+    return null;
+}
+
+// Full content for one suburb web design page (same shape as sydney_area_page()), or null.
+function webdesign_area_page(string $key): ?array
+{
+    $reg = webdesign_area_registry();
+    if (!isset($reg[$key]) || !is_file(__DIR__ . '/webdesign-areas/' . $key . '.php')) {
+        return null;
+    }
+    $data = require __DIR__ . '/webdesign-areas/' . $key . '.php';
+    $images = (require __DIR__ . '/webdesign-areas/images.php')[$key] ?? [];
+    $a = $reg[$key];
+    return $data + ['reg' => ['path' => $a['path'], 'label' => $a['label'], 'teaser' => $a['teaser']], 'images' => $images];
 }

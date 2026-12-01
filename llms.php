@@ -114,6 +114,11 @@ $updated = date('Y-m-d');
 - [SEO Hurstville](<?php echo $base; ?>/seo/sydney/hurstville): Local SEO for Hurstville clinics, tutors, retailers and trades, including bilingual search for St George customers in Kogarah and Rockdale.
 - [SEO Eastern Suburbs](<?php echo $base; ?>/seo/sydney/eastern-suburbs): Local SEO for Eastern Suburbs clinics, cafes, trades and premium services, built around Google Maps visibility from Bondi Junction to Maroubra.
 - [Web Design Sydney](<?php echo $base; ?>/website-development/sydney): Mobile-friendly business websites for Sydney companies, from discovery and sitemap to testing, launch and handover.
+- [Web Design Marsden Park](<?php echo $base; ?>/website-development/sydney/marsden-park): Web design for Marsden Park new and growing businesses, from first websites to booking and ecommerce builds.
+- [Web Design Rouse Hill](<?php echo $base; ?>/website-development/sydney/rouse-hill): Web design for Rouse Hill family services, clinics and town-centre businesses, built for phones and easy bookings.
+- [Web Design Blacktown](<?php echo $base; ?>/website-development/sydney/blacktown): Websites for Blacktown trades, clinics and local businesses, built to make the phone ring.
+- [Web Design Penrith](<?php echo $base; ?>/website-development/sydney/penrith): Websites for Penrith venues, retailers, clinics and trades: booking sites, Shopify stores and fast WordPress sites.
+- [Web Design Castle Hill](<?php echo $base; ?>/website-development/sydney/castle-hill): Custom websites for Castle Hill firms, clinics and premium home services, with safe migrations.
 - [Google Ads Agency Sydney](<?php echo $base; ?>/ppc-advertising/sydney): Google Ads management for Sydney businesses: campaign planning, ad copy, landing page review, conversion tracking and monthly reporting.
 - [Social Media Marketing Sydney](<?php echo $base; ?>/social-media/sydney): Content planning, creation, publishing and paid social for Sydney businesses, with reporting that explains what changed.
 - [Graphic Designer Sydney](<?php echo $base; ?>/graphic-design/sydney): Logo design, brand identity, campaign graphics and print design for Sydney businesses.

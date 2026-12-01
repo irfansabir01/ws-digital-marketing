@@ -10,11 +10,14 @@ $reg = $sy['reg'];
 $img = $sy['images'];
 $url = $base . $sy['path'];
 $short = $sy['short'];
-$isArea = ($sy['type'] ?? '') === 'area';      // suburb page under /seo/sydney (see sydney-area.php)
+$isArea = ($sy['type'] ?? '') === 'area';      // suburb page under /seo/sydney or /website-development/sydney (see sydney-area.php / webdesign-area.php)
+$isWebDesign = $isArea && (($sy['area_service'] ?? 'seo') === 'website-development');
 $parentLabelPlain = html_entity_decode($sy['parent_label'], ENT_QUOTES, 'UTF-8');
 // Breadcrumb trail, shared by the visible crumbs and the BreadcrumbList schema.
 $crumbs = $isArea
-    ? [['Home', '/'], ['Services', '/services'], ['Search Engine Optimisation', '/seo'], ['SEO Sydney', '/seo/sydney'], [$reg['label'], $sy['path']]]
+    ? ($isWebDesign
+        ? [['Home', '/'], ['Services', '/services'], ['Website Design & Development', '/website-development'], ['Web Design Sydney', '/website-development/sydney'], [$reg['label'], $sy['path']]]
+        : [['Home', '/'], ['Services', '/services'], ['Search Engine Optimisation', '/seo'], ['SEO Sydney', '/seo/sydney'], [$reg['label'], $sy['path']]])
     : [['Home', '/'], ['Services', '/services'], [$parentLabelPlain, $sy['parent_path']], [$reg['label'], $sy['path']]];
 
 // Responsive <img> for one of this page's images (a, b or c).
@@ -130,6 +133,9 @@ foreach ($sy['sections'] as $sec) {
 if ($sy['key'] === 'seo') {
     $tocItems[] = ['sydney-seo-areas', 'SEO by Sydney area'];
 }
+if ($sy['key'] === 'website-development') {
+    $tocItems[] = ['sydney-web-design-areas', 'Web Design by Sydney area'];
+}
 $tocItems[] = ['sydney-coverage', $isArea ? 'Nearby areas and the Sydney hub' : 'Where we work across Sydney'];
 $tocItems[] = ['faqs', 'Frequently asked questions'];
 $areas = ['Marsden Park', 'Rouse Hill', 'Hills District', 'Blacktown', 'Parramatta', 'Inner West', 'North Sydney', 'Sydney CBD'];
@@ -146,7 +152,7 @@ $hasAreasSection = (bool) array_filter($sy['sections'], static fn($s) => $s['kin
 // Case studies for this service (the ones ticked for it in admin), at most three.
 $syCases = [];
 try {
-    $syCases = array_slice(service_page_case_studies($isArea ? 'seo' : $sy['key']), 0, 3);
+    $syCases = array_slice(service_page_case_studies($isWebDesign ? 'website-development' : ($isArea ? 'seo' : $sy['key'])), 0, 3);
 } catch (Throwable $ex) {
     $syCases = [];
 }
@@ -195,11 +201,11 @@ $registry = sydney_registry();
             <p class="hero-subtitle fade-up"><?php echo $e($sy['lead']); ?></p>
             <div class="hero-buttons fade-up">
                 <a href="#contact" class="btn-primary"><?php echo $e($sy['cta_label']); ?> <i class="fa-solid fa-arrow-right" style="margin-left: 5px;"></i></a>
-                <a href="<?php echo $e($sy['parent_path']); ?>" class="btn-secondary"><?php echo $isArea ? 'VIEW SEO SYDNEY' : 'OUR ' . $e(strtoupper($short)) . ' SERVICE'; ?></a>
+                <a href="<?php echo $e($sy['parent_path']); ?>" class="btn-secondary"><?php echo $isWebDesign ? 'VIEW WEB DESIGN SYDNEY' : ($isArea ? 'VIEW SEO SYDNEY' : 'OUR ' . $e(strtoupper($short)) . ' SERVICE'); ?></a>
             </div>
             <ul class="sy-trust fade-up">
                 <li><i class="fa-solid fa-location-dot"></i> Based in Melonba, NSW</li>
-                <li><i class="fa-solid fa-city"></i> <?php echo $isArea ? 'Local SEO for ' . $e($sy['suburb']) : 'Serving Greater Sydney'; ?></li>
+                <li><i class="fa-solid fa-city"></i> <?php echo $isWebDesign ? 'Web design for ' . $e($sy['suburb']) : ($isArea ? 'Local SEO for ' . $e($sy['suburb']) : 'Serving Greater Sydney'); ?></li>
                 <li><i class="fa-solid fa-calendar-check"></i> Month-to-month plans</li>
             </ul>
         </div>
@@ -441,8 +447,12 @@ foreach ($sy['sections'] as $i => $sec):
             <div class="sy-split">
                 <div class="sy-split-text">
                     <span class="eyebrow">LOCAL CATCHMENT</span>
-                    <h2 class="sy-h2">SEO For <?php echo $e($sy['suburb']); ?> And Nearby Areas</h2>
+                    <h2 class="sy-h2"><?php echo $isWebDesign ? 'Web Design' : 'SEO'; ?> For <?php echo $e($sy['suburb']); ?> And Nearby Areas</h2>
+                    <?php if ($isWebDesign): ?>
+                    <p>We design <?php echo $e($sy['suburb']); ?> websites around the customers you genuinely serve, including nearby areas such as <?php echo $e($sy['nearby_text']); ?>. Where a place needs its own page we say so; where one clear service-area section is enough, we keep it simple. For the wider offer across the city, see our <a href="/website-development/sydney">Sydney web design overview</a>.</p>
+                    <?php else: ?>
                     <p>We plan <?php echo $e($sy['suburb']); ?> work around the customers you genuinely serve, including nearby areas such as <?php echo $e($sy['nearby_text']); ?>. Where a place needs its own page we say so; where one clear service-area section is enough, we keep it simple. For the wider offer across the city, see our <a href="/seo/sydney">Sydney SEO overview</a>.</p>
+                    <?php endif; ?>
                     <ul class="sy-chips" aria-label="Nearby areas"><?php foreach ($sy['nearby'] as $a): ?><li><i class="fa-solid fa-location-dot"></i> <?php echo $e($a); ?></li><?php endforeach; ?></ul>
                     <p class="sy-note">Our team is based in Melonba, in Sydney&rsquo;s north-west. We do not operate a physical office in every suburb &mdash; we shape the work around the places you serve.</p>
                 </div>
@@ -483,6 +493,29 @@ foreach ($sy['sections'] as $i => $sec):
                 <?php foreach (sydney_area_registry() as $ar): ?>
                 <a class="sy-link-card" role="listitem" href="<?php echo $e($ar['path']); ?>">
                     <span class="sy-link-eyebrow">Local SEO</span>
+                    <strong><?php echo $e($ar['label']); ?></strong>
+                    <span><?php echo $e($ar['teaser']); ?></span>
+                    <em>Read the guide <i class="fa-solid fa-arrow-right"></i></em>
+                </a>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+
+<?php endif; ?>
+<?php if ($sy['key'] === 'website-development'): ?>
+    <!-- WEB DESIGN BY SYDNEY AREA: the hub links to each suburb page -->
+    <section class="sy-section sy-alt fade-up" id="sydney-web-design-areas">
+        <div class="container">
+            <div class="section-header">
+                <span class="eyebrow">WEB DESIGN PAGES</span>
+                <h2 class="sy-h2">Web Design By Sydney Area</h2>
+                <p class="sy-lead-single">Where a suburb has distinct customers and website needs, we explain how web design applies there. Choose the area closest to where your customers are.</p>
+            </div>
+            <div class="sy-link-grid" role="list">
+                <?php foreach (webdesign_area_registry() as $ar): ?>
+                <a class="sy-link-card" role="listitem" href="<?php echo $e($ar['path']); ?>">
+                    <span class="sy-link-eyebrow">Web Design</span>
                     <strong><?php echo $e($ar['label']); ?></strong>
                     <span><?php echo $e($ar['teaser']); ?></span>
                     <em>Read the guide <i class="fa-solid fa-arrow-right"></i></em>
@@ -578,17 +611,17 @@ foreach ($sy['sections'] as $i => $sec):
         <div class="container">
             <div class="section-header">
                 <span class="eyebrow">KEEP EXPLORING</span>
-                <h2 class="sy-h2"><?php echo $isArea ? 'More Local SEO Help Around Sydney' : 'More Ways We Help Sydney Businesses'; ?></h2>
+                <h2 class="sy-h2"><?php echo $isWebDesign ? 'More Web Design Help Around Sydney' : ($isArea ? 'More Local SEO Help Around Sydney' : 'More Ways We Help Sydney Businesses'); ?></h2>
             </div>
             <div class="sy-link-grid sy-link-grid-3" role="list">
 <?php if ($isArea): ?>
-                <a class="sy-link-card" role="listitem" href="/seo/sydney">
+                <a class="sy-link-card" role="listitem" href="<?php echo $isWebDesign ? '/website-development/sydney' : '/seo/sydney'; ?>">
                     <span class="sy-link-eyebrow">Sydney hub</span>
-                    <strong>SEO Sydney</strong>
-                    <span><?php echo $e($registry['seo']['teaser']); ?></span>
+                    <strong><?php echo $isWebDesign ? 'Web Design Sydney' : 'SEO Sydney'; ?></strong>
+                    <span><?php echo $e($registry[$isWebDesign ? 'website-development' : 'seo']['teaser']); ?></span>
                     <em>Read the guide <i class="fa-solid fa-arrow-right"></i></em>
                 </a>
-                <?php foreach ($sy['neighbors'] as $nk): $na = sydney_area_registry()[$nk] ?? null; if (!$na) { continue; } ?>
+                <?php foreach ($sy['neighbors'] as $nk): $na = ($isWebDesign ? webdesign_area_registry() : sydney_area_registry())[$nk] ?? null; if (!$na) { continue; } ?>
                 <a class="sy-link-card" role="listitem" href="<?php echo $e($na['path']); ?>">
                     <span class="sy-link-eyebrow">Nearby area</span>
                     <strong><?php echo $e($na['label']); ?></strong>

@@ -243,7 +243,17 @@ $seo_og_type = !empty($page_og_type) ? $page_og_type : 'website';
                                 <a href="/website-development">Website Design &amp; Development</a>
                                 <button type="button" class="sub-toggle" aria-label="Show Web Design Sydney" aria-expanded="false"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
                                 <ul class="sub-menu">
-                                    <li><a href="/website-development/sydney">Web Design Sydney</a></li>
+                                    <li class="has-sub">
+                                        <a href="/website-development/sydney">Web Design Sydney</a>
+                                        <button type="button" class="sub-toggle" aria-label="Show Web Design pages by Sydney area" aria-expanded="false"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                                        <ul class="sub-menu sub-menu-areas">
+                                            <li><a href="/website-development/sydney/marsden-park">Web Design Marsden Park</a></li>
+                                            <li><a href="/website-development/sydney/rouse-hill">Web Design Rouse Hill</a></li>
+                                            <li><a href="/website-development/sydney/blacktown">Web Design Blacktown</a></li>
+                                            <li><a href="/website-development/sydney/penrith">Web Design Penrith</a></li>
+                                            <li><a href="/website-development/sydney/castle-hill">Web Design Castle Hill</a></li>
+                                        </ul>
+                                    </li>
                                 </ul>
                             </li>
                             <li class="has-sub">

@@ -958,45 +958,89 @@ if (window.matchMedia('(hover: none)').matches) {
     });
 })();
 
-// Homepage video testimonials: the card shows a poster (or the logo) and only
-// loads the video / YouTube / Vimeo player when the visitor presses play. Only
-// one plays at a time; starting another puts the previous one back to its poster.
+// Video testimonials (homepage and Reviews page): the card shows a poster (or the
+// logo) and nothing is downloaded until the visitor presses play. Playing opens
+// the video in a full-size popup: uploaded files use the native player at their
+// own proportions (portrait phone videos fit too), YouTube / Vimeo load their
+// embed. Esc, the X button or a click outside closes it and stops the video.
 (function () {
     const cards = document.querySelectorAll('.vt-media');
     if (!cards.length) return;
-    const saved = new WeakMap();
-    const reset = media => {
-        if (saved.has(media)) {
-            media.innerHTML = saved.get(media);
-            saved.delete(media);
-        }
+
+    const modal = document.createElement('div');
+    modal.className = 'vt-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-hidden', 'true');
+    modal.innerHTML = '<button type="button" class="vt-modal-close" aria-label="Close video"><i class="fa-solid fa-xmark"></i></button><div class="vt-modal-stage"></div>';
+    document.body.appendChild(modal);
+    const stage = modal.querySelector('.vt-modal-stage');
+    const closeBtn = modal.querySelector('.vt-modal-close');
+    let returnFocus = null;
+
+    const close = () => {
+        if (!modal.classList.contains('is-open')) return;
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        stage.innerHTML = ''; // removing the player stops the video / embed
+        document.body.style.overflow = '';
+        if (returnFocus) returnFocus.focus({ preventScroll: true });
     };
-    document.addEventListener('click', e => {
-        const btn = e.target.closest('.vt-play');
-        if (!btn) return;
-        const media = btn.closest('.vt-media');
-        cards.forEach(other => { if (other !== media) reset(other); });
-        saved.set(media, media.innerHTML);
+
+    const open = (media, trigger) => {
+        returnFocus = trigger;
         const src = media.dataset.src;
+        const title = media.dataset.title || 'Video testimonial';
+        modal.setAttribute('aria-label', title);
+        stage.innerHTML = '';
         let player;
         if (media.dataset.kind === 'file') {
             player = document.createElement('video');
+            player.className = 'vt-modal-video';
             player.controls = true;
             player.autoplay = true;
             player.playsInline = true;
             player.preload = 'auto';
             player.src = src;
-            player.setAttribute('aria-label', media.dataset.title || 'Video testimonial');
+            player.setAttribute('aria-label', title);
+            // Fill the popup at the video's own proportions (landscape or portrait),
+            // whatever its pixel size.
+            player.addEventListener('loadedmetadata', () => {
+                if (!player.videoWidth || !player.videoHeight) return;
+                const ratio = player.videoWidth / player.videoHeight;
+                player.style.aspectRatio = String(ratio);
+                player.style.width = 'min(100%, calc((100vh - 90px) * ' + ratio + '), 1200px)';
+            });
         } else {
+            const frame = document.createElement('div');
+            frame.className = 'vt-modal-embed';
             player = document.createElement('iframe');
             player.src = src + (src.indexOf('?') === -1 ? '?' : '&') + 'autoplay=1';
-            player.title = media.dataset.title || 'Video testimonial';
+            player.title = title;
             player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
             player.setAttribute('allowfullscreen', '');
             player.referrerPolicy = 'strict-origin-when-cross-origin';
+            frame.appendChild(player);
+            player = frame;
         }
-        media.innerHTML = '';
-        media.appendChild(player);
-        if (player.tagName === 'VIDEO') player.play().catch(() => {});
+        stage.appendChild(player);
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus({ preventScroll: true });
+        const video = stage.querySelector('video');
+        if (video) video.play().catch(() => {});
+    };
+
+    document.addEventListener('click', e => {
+        const btn = e.target.closest('.vt-play');
+        if (btn) {
+            open(btn.closest('.vt-media'), btn);
+            return;
+        }
+        if (e.target === modal || e.target === stage || e.target.closest('.vt-modal-close')) close();
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') close();
     });
 })();

@@ -72,7 +72,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $hasNumbers = count(array_filter($values, fn($v) => $v !== null)) > 0;
             $gscFile = nested_upload('gsc_image', $sid);
             $gbpFile = nested_upload('gbp_image', $sid);
-            $hasFiles = $gscFile['error'] !== UPLOAD_ERR_NO_FILE || $gbpFile['error'] !== UPLOAD_ERR_NO_FILE;
+            $aiFile = nested_upload('ai_image', $sid);
+            $hasFiles = $gscFile['error'] !== UPLOAD_ERR_NO_FILE || $gbpFile['error'] !== UPLOAD_ERR_NO_FILE || $aiFile['error'] !== UPLOAD_ERR_NO_FILE;
             if (!$hasNumbers && !$hasFiles) {
                 continue;
             }
@@ -87,16 +88,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             try {
                 $gscUp = store_uploaded_image($gscFile, 'images/case-studies', $study['name'] . '-gsc-' . $start);
                 $gbpUp = store_uploaded_image($gbpFile, 'images/case-studies', $study['name'] . '-gbp-' . $start);
+                $aiUp = store_uploaded_image($aiFile, 'images/case-studies', $study['name'] . '-gsc-ai-' . $start);
             } catch (RuntimeException $e) {
                 $messages[] = [false, $study['name'] . ': ' . $e->getMessage() . ' Nothing was saved for this one.'];
                 continue;
             }
             $result = weekly_save_week_merge($pdo, $sid, $start, $end, $values, parse_weekly_number($in['gsc_ctr'] ?? ''), parse_weekly_number($in['gsc_position'] ?? ''));
             $result === 'inserted' ? $saved++ : $updated++;
-            if (($gscUp !== null || $gbpUp !== null) && weekly_is_latest_week($pdo, $sid, $start)) {
-                weekly_sync_case_sections($pdo, $sid, $values, $in, $gscUp, $gbpUp);
+            if (($gscUp !== null || $gbpUp !== null || $aiUp !== null) && weekly_is_latest_week($pdo, $sid, $start)) {
+                weekly_sync_case_sections($pdo, $sid, $values, $in, $gscUp, $gbpUp, $aiUp);
             }
-            $messages[] = [true, $study['name'] . ': ' . ($result === 'inserted' ? 'week added' : 'week updated') . (($gscUp || $gbpUp) ? ', screenshot' . (($gscUp && $gbpUp) ? 's' : '') . ' saved' : '') . '.'];
+            $messages[] = [true, $study['name'] . ': ' . ($result === 'inserted' ? 'week added' : 'week updated') . (($gscUp || $gbpUp || $aiUp) ? ', screenshot' . ((int) (bool) $gscUp + (int) (bool) $gbpUp + (int) (bool) $aiUp > 1 ? 's' : '') . ' saved' : '') . '.'];
         }
         if (!$messages) {
             $error = 'Nothing to save: type at least one number for a case study.';
@@ -192,6 +194,13 @@ include __DIR__ . '/includes/layout-header.php';
         </div>
         <label style="margin-top:8px;">Search Console screenshot (optional)</label>
         <input type="file" name="gsc_image[<?php echo $sid; ?>]" accept="image/png,image/jpeg,image/webp">
+
+        <h3 style="font-size:0.9rem; margin:16px 0 0;">Search Console: Generative AI features</h3>
+        <div style="<?php echo $grid; ?>">
+            <?php $field($sid, 'ai_clicks'); $field($sid, 'ai_impressions'); ?>
+        </div>
+        <label style="margin-top:8px;">Generative AI screenshot (optional)</label>
+        <input type="file" name="ai_image[<?php echo $sid; ?>]" accept="image/png,image/jpeg,image/webp">
 
         <h3 style="font-size:0.9rem; margin:16px 0 0;">Google Business Profile</h3>
         <div style="<?php echo $grid; ?>">

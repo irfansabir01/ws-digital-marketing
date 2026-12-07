@@ -13,6 +13,8 @@
 const WEEKLY_METRICS = [
     'organic_clicks' => 'Organic Clicks',
     'search_impressions' => 'Search Impressions',
+    'ai_clicks' => 'AI Features Clicks',
+    'ai_impressions' => 'AI Features Impressions',
     'gbp_interactions' => 'GBP Interactions',
     'gbp_calls' => 'Calls From GBP',
     'gbp_directions' => 'Direction Requests',
@@ -372,7 +374,7 @@ function weekly_is_latest_week(PDO $pdo, int $studyId, string $weekStart): bool
 // $gsc / $gbp are the uploaded image paths (null = no screenshot, leave that
 // section alone). $v holds the week's metric values, $extra the CTR and
 // position typed next to them. Only fields that have a value are changed.
-function weekly_sync_case_sections(PDO $pdo, int $studyId, array $v, array $extra, ?string $gsc, ?string $gbp): void
+function weekly_sync_case_sections(PDO $pdo, int $studyId, array $v, array $extra, ?string $gsc, ?string $gbp, ?string $ai = null): void
 {
     $set = [];
     $args = [];
@@ -397,6 +399,10 @@ function weekly_sync_case_sections(PDO $pdo, int $studyId, array $v, array $extr
         $pos = parse_weekly_number($extra['gsc_position'] ?? '');
         $put('gsc_position', $pos === null ? null : rtrim(rtrim(number_format($pos, 1, '.', ''), '0'), '.'));
         $put('gsc_image', $gsc);
+    }
+    if ($ai !== null) {
+        $put('gsc_ai_value', $num('ai_impressions'));
+        $put('gsc_ai_image', $ai);
     }
     if ($gbp !== null) {
         $put('gbp_interactions', $num('gbp_interactions'));

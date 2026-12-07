@@ -77,10 +77,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             // Optional screenshots: proof for this week's Search Console / Business
             // Profile numbers (see weekly_sync_case_sections()).
-            $gscUp = $gbpUp = null;
+            $gscUp = $gbpUp = $aiUp = null;
             if (!$isBaseline) {
                 try {
                     $gscUp = handle_image_upload('gsc_image_file', 'images/case-studies', $study['name'] . '-gsc-' . $start);
+                    $aiUp = handle_image_upload('ai_image_file', 'images/case-studies', $study['name'] . '-gsc-ai-' . $start);
                     $gbpUp = handle_image_upload('gbp_image_file', 'images/case-studies', $study['name'] . '-gbp-' . $start);
                 } catch (RuntimeException $e) {
                     $error = $e->getMessage();
@@ -104,8 +105,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     weekly_store_ctr_position($pdo, $rowId, parse_weekly_number($_POST['gsc_ctr'] ?? ''), parse_weekly_number($_POST['gsc_position'] ?? ''), true);
                 }
                 $synced = false;
-                if (!$isBaseline && ($gscUp !== null || $gbpUp !== null) && weekly_is_latest_week($pdo, $id, $start)) {
-                    weekly_sync_case_sections($pdo, $id, array_combine($metricCols, $values), $_POST, $gscUp, $gbpUp);
+                if (!$isBaseline && ($gscUp !== null || $gbpUp !== null || $aiUp !== null) && weekly_is_latest_week($pdo, $id, $start)) {
+                    weekly_sync_case_sections($pdo, $id, array_combine($metricCols, $values), $_POST, $gscUp, $gbpUp, $aiUp);
                     $synced = true;
                 }
                 header('Location: ' . $self . '&saved=1' . ($synced ? '&synced=1' : ''));
@@ -241,6 +242,16 @@ include __DIR__ . '/includes/layout-header.php';
         <label for="gsc_image_file" style="margin-top:10px;">Search Console screenshot (optional)</label>
         <input type="file" id="gsc_image_file" name="gsc_image_file" accept="image/png,image/jpeg,image/webp">
         <div class="hint">Upload a cropped Performance screenshot (filter bar, the boxes and the chart). If this is the latest week, it also replaces the numbers and screenshot in the case study's "Google Search Console Performance" section.</div>
+        <?php endif; ?>
+
+        <h3 style="font-size:0.95rem; margin:22px 0 0;">Search Console: Generative AI features</h3>
+        <div style="<?php echo $groupStyle; ?>">
+            <?php $metricField('ai_clicks'); $metricField('ai_impressions'); ?>
+        </div>
+        <?php if (!$isBase): ?>
+        <label for="ai_image_file" style="margin-top:10px;">Generative AI screenshot (optional)</label>
+        <input type="file" id="ai_image_file" name="ai_image_file" accept="image/png,image/jpeg,image/webp">
+        <div class="hint">From Search Console &rarr; Performance &rarr; Generative AI features. If this is the latest week, it also replaces the "AI Overview Impressions" number and screenshot on the case study page.</div>
         <?php endif; ?>
 
         <h3 style="font-size:0.95rem; margin:22px 0 0;">Google Business Profile</h3>

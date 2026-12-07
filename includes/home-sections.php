@@ -93,14 +93,23 @@ try {
                 <?php endforeach; ?>
             </ul>
 
-            <?php if ($whyChoose['results']): ?>
+            <?php if ($whyChoose['results']):
+                // Same live totals as the stats at the top of the page.
+                $liveStats = [];
+                foreach (($combinedStats ?? []) as [$lv, $ll]) {
+                    $liveStats[strtolower(trim((string) $ll))] = $lv;
+                }
+                $usedLive = false;
+            ?>
             <div class="why-results">
                 <ul>
-                    <?php foreach ($whyChoose['results'] as [$rv, $rl]): ?>
-                    <li><strong><?php echo $hs($rv); ?></strong><span><?php echo $hs($rl); ?></span></li>
+                    <?php foreach ($whyChoose['results'] as [$rv, $rl, $rkey]):
+                        $shown = $liveStats[$rkey] ?? $rv;
+                        $usedLive = $usedLive || isset($liveStats[$rkey]); ?>
+                    <li><strong><?php echo $hs($shown); ?></strong><span><?php echo $hs($rl); ?></span></li>
                     <?php endforeach; ?>
                 </ul>
-                <p><?php echo $hs($whyChoose['results_note']); ?></p>
+                <p><?php echo $hs($usedLive && !empty($statsPeriod) ? 'Combined client results, ' . $statsPeriod : $whyChoose['results_note']); ?></p>
             </div>
             <?php endif; ?>
         </div>

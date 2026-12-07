@@ -30,7 +30,10 @@ $whyChoose = [
         ['fa-briefcase', 'Industry Know-How Across 14 Sectors', 'From appliance repairs and construction to dental, legal, real estate, car detailing, healthcare and ecommerce, we adapt keywords, messaging and ads to how customers in your industry actually search and buy.', '/industries'],
     ],
     // Results strip under the cards: [value, label]. Always keep the date range.
-    'results'      => [['782K', 'search impressions'], ['6.54K', 'organic clicks'], ['4.19K', 'Google Business Profile interactions'], ['1.07K', 'calls from Google']],
+    // [fallback value, label shown, live stat label]. The value is read live from
+    // the case studies' combined totals (the same numbers as the homepage stats at
+    // the top); the fallback is only used if that total is not available.
+    'results'      => [['782K', 'search impressions', 'search impressions'], ['6.54K', 'organic clicks', 'organic clicks'], ['4.19K', 'Google Business Profile interactions', 'gbp interactions'], ['1.07K', 'calls from Google', 'calls from gbp']],
     'results_note' => 'Combined client results, May–September 2026',
     'cta_primary'   => ['Get My Free Growth Plan', '/contact'],
     'cta_secondary' => ['See Our Case Studies', '/case-studies'],

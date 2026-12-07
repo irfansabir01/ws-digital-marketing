@@ -45,7 +45,6 @@ include 'header.php';
                         <?php foreach ($stackPhotos as $photo): ?>
                         <div class="stack-avatar"><img loading="lazy" decoding="async" src="<?php echo htmlspecialchars($photo, ENT_QUOTES, 'UTF-8'); ?>" alt="" onerror="this.parentElement.remove()"></div>
                         <?php endforeach; ?>
-                        <div class="stack-count">+196</div>
                     </div>
                     <?php endif; ?>
 

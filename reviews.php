@@ -37,7 +37,7 @@ include 'header.php';
                     <div class="testi-trust-rating">5.0<span>/5</span></div>
                     <div class="testi-trust-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
                     <h3>Excellent</h3>
-                    <p>Based on 150+ verified Google Reviews from Australian businesses just like yours.</p>
+                    <p>Based on verified Google Reviews from Australian businesses just like yours.</p>
 
                     <?php $stackPhotos = array_filter(array_column(array_slice($reviews, 0, 4), 'photo_path')); ?>
                     <?php if ($stackPhotos): ?>

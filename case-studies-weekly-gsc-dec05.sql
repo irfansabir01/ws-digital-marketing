@@ -1,9 +1,10 @@
--- Search Console update for the week 29 Nov - 5 Dec 2026: Fast Fridge Spares,
--- Royal Fragrances, Detail Planet and Sydney Appliance Services.
+-- Search Console update, entered as the week starting 6 Dec 2026 (6 - 12 Dec):
+-- Fast Fridge Spares, Royal Fragrances, Detail Planet and Sydney Appliance
+-- Services.
 --
--- Source: the Google Search Console "Last 7 days" screenshots (chart axis
--- 11/29/26 - 12/5/26): the Performance report and the Generative AI features
--- report for each site.
+-- Source: the Google Search Console "Last 7 days" screenshots (their chart axis
+-- runs 11/29/26 - 12/5/26, but the week is entered from 6 Dec as requested):
+-- the Performance report and the Generative AI features report for each site.
 --
 --                         Clicks  Impressions  CTR   Position | AI clicks  AI impressions
 --   Fast Fridge Spares       97       7.75K     1.3%    11.3   |    54        2.11K
@@ -15,15 +16,16 @@
 -- For each case study this file:
 --   1. Makes sure the weekly table has the columns for CTR, position and the
 --      Generative AI numbers (adds them if missing).
---   2. Adds the week as a Weekly Stats row (29 Nov - 5 Dec 2026) so it is
---      added to the case study total, the service pages and the homepage
---      totals. If that week is already there it is updated, never doubled.
---      The row is only added when the case study already has its starting
---      entry (or has no manual Search Console / GBP numbers that a weekly row
---      could replace).
---   3. Sets the case study's "Google Search Console Performance" figures and
---      screenshots (Search Performance + Generative AI Features) to this
---      week. NOTE: this replaces whatever that section showed before.
+--   2. If an earlier version of this file already added the week as
+--      29 Nov - 5 Dec, moves that row to 6 - 12 Dec (an old duplicate is removed).
+--   3. Adds the week as a Weekly Stats row (6 - 12 Dec 2026) so it is added to
+--      the case study total, the service pages and the homepage totals. If the
+--      week is already there it is updated, never doubled. The row is only added
+--      when the case study already has its starting entry (or has no manual
+--      Search Console / GBP numbers that a weekly row could replace).
+--   4. Sets the case study's "Google Search Console Performance" figures and
+--      screenshots (Search Performance + Generative AI Features) to this week.
+--      NOTE: this replaces whatever that section showed before.
 --
 -- The very last statement shows what happened for each case study, so you can
 -- see at a glance if one was not found. Safe to re-run. Run in Hostinger hPanel
@@ -54,8 +56,18 @@ EXECUTE stmt;
 DEALLOCATE PREPARE stmt;
 
 -- ---------------------------------------------------------------- Fast Fridge Spares
+UPDATE case_study_weekly_stats w
+JOIN case_studies cs ON cs.id = w.case_study_id AND (cs.slug = 'fast-fridge-spares' OR cs.name = 'Fast Fridge Spares')
+SET w.week_start = '2026-12-06', w.week_end = '2026-12-12'
+WHERE w.is_baseline = 0 AND w.week_start = '2026-11-29' AND w.week_end = '2026-12-05' AND w.organic_clicks = 97
+  AND NOT EXISTS (SELECT 1 FROM (SELECT case_study_id FROM case_study_weekly_stats WHERE is_baseline = 0 AND week_start = '2026-12-06') n WHERE n.case_study_id = w.case_study_id);
+
+DELETE w FROM case_study_weekly_stats w
+JOIN case_studies cs ON cs.id = w.case_study_id AND (cs.slug = 'fast-fridge-spares' OR cs.name = 'Fast Fridge Spares')
+WHERE w.is_baseline = 0 AND w.week_start = '2026-11-29' AND w.week_end = '2026-12-05' AND w.organic_clicks = 97;
+
 INSERT INTO case_study_weekly_stats (case_study_id, is_baseline, label, week_start, week_end, organic_clicks, search_impressions, gsc_ctr, gsc_position, ai_clicks, ai_impressions)
-SELECT cs.id, 0, '', '2026-11-29', '2026-12-05', 97, 7750, 1.3, 11.3, 54, 2110
+SELECT cs.id, 0, '', '2026-12-06', '2026-12-12', 97, 7750, 1.3, 11.3, 54, 2110
 FROM case_studies cs
 WHERE (cs.slug = 'fast-fridge-spares' OR cs.name = 'Fast Fridge Spares')
   AND (
@@ -65,12 +77,12 @@ WHERE (cs.slug = 'fast-fridge-spares' OR cs.name = 'Fast Fridge Spares')
                 OR LOWER(TRIM(IFNULL(cs.stat3_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp')
                 OR LOWER(TRIM(IFNULL(cs.stat4_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp'))
       )
-  AND NOT EXISTS (SELECT 1 FROM case_study_weekly_stats w WHERE w.case_study_id = cs.id AND w.is_baseline = 0 AND w.week_start = '2026-11-29');
+  AND NOT EXISTS (SELECT 1 FROM case_study_weekly_stats w WHERE w.case_study_id = cs.id AND w.is_baseline = 0 AND w.week_start = '2026-12-06');
 
 UPDATE case_study_weekly_stats w
 JOIN case_studies cs ON cs.id = w.case_study_id AND (cs.slug = 'fast-fridge-spares' OR cs.name = 'Fast Fridge Spares')
-SET w.week_end = '2026-12-05', w.organic_clicks = 97, w.search_impressions = 7750, w.gsc_ctr = 1.3, w.gsc_position = 11.3, w.ai_clicks = 54, w.ai_impressions = 2110
-WHERE w.is_baseline = 0 AND w.week_start = '2026-11-29';
+SET w.week_end = '2026-12-12', w.organic_clicks = 97, w.search_impressions = 7750, w.gsc_ctr = 1.3, w.gsc_position = 11.3, w.ai_clicks = 54, w.ai_impressions = 2110
+WHERE w.is_baseline = 0 AND w.week_start = '2026-12-06';
 
 UPDATE case_studies cs SET
     cs.gsc_clicks = '97',
@@ -83,8 +95,18 @@ UPDATE case_studies cs SET
 WHERE (cs.slug = 'fast-fridge-spares' OR cs.name = 'Fast Fridge Spares');
 
 -- ---------------------------------------------------------------- Royal Fragrances
+UPDATE case_study_weekly_stats w
+JOIN case_studies cs ON cs.id = w.case_study_id AND (cs.slug = 'royal-fragrances' OR cs.name = 'Royal Fragrances')
+SET w.week_start = '2026-12-06', w.week_end = '2026-12-12'
+WHERE w.is_baseline = 0 AND w.week_start = '2026-11-29' AND w.week_end = '2026-12-05' AND w.organic_clicks = 623
+  AND NOT EXISTS (SELECT 1 FROM (SELECT case_study_id FROM case_study_weekly_stats WHERE is_baseline = 0 AND week_start = '2026-12-06') n WHERE n.case_study_id = w.case_study_id);
+
+DELETE w FROM case_study_weekly_stats w
+JOIN case_studies cs ON cs.id = w.case_study_id AND (cs.slug = 'royal-fragrances' OR cs.name = 'Royal Fragrances')
+WHERE w.is_baseline = 0 AND w.week_start = '2026-11-29' AND w.week_end = '2026-12-05' AND w.organic_clicks = 623;
+
 INSERT INTO case_study_weekly_stats (case_study_id, is_baseline, label, week_start, week_end, organic_clicks, search_impressions, gsc_ctr, gsc_position, ai_clicks, ai_impressions)
-SELECT cs.id, 0, '', '2026-11-29', '2026-12-05', 623, 32400, 1.9, 12.4, 87, 4540
+SELECT cs.id, 0, '', '2026-12-06', '2026-12-12', 623, 32400, 1.9, 12.4, 87, 4540
 FROM case_studies cs
 WHERE (cs.slug = 'royal-fragrances' OR cs.name = 'Royal Fragrances')
   AND (
@@ -94,12 +116,12 @@ WHERE (cs.slug = 'royal-fragrances' OR cs.name = 'Royal Fragrances')
                 OR LOWER(TRIM(IFNULL(cs.stat3_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp')
                 OR LOWER(TRIM(IFNULL(cs.stat4_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp'))
       )
-  AND NOT EXISTS (SELECT 1 FROM case_study_weekly_stats w WHERE w.case_study_id = cs.id AND w.is_baseline = 0 AND w.week_start = '2026-11-29');
+  AND NOT EXISTS (SELECT 1 FROM case_study_weekly_stats w WHERE w.case_study_id = cs.id AND w.is_baseline = 0 AND w.week_start = '2026-12-06');
 
 UPDATE case_study_weekly_stats w
 JOIN case_studies cs ON cs.id = w.case_study_id AND (cs.slug = 'royal-fragrances' OR cs.name = 'Royal Fragrances')
-SET w.week_end = '2026-12-05', w.organic_clicks = 623, w.search_impressions = 32400, w.gsc_ctr = 1.9, w.gsc_position = 12.4, w.ai_clicks = 87, w.ai_impressions = 4540
-WHERE w.is_baseline = 0 AND w.week_start = '2026-11-29';
+SET w.week_end = '2026-12-12', w.organic_clicks = 623, w.search_impressions = 32400, w.gsc_ctr = 1.9, w.gsc_position = 12.4, w.ai_clicks = 87, w.ai_impressions = 4540
+WHERE w.is_baseline = 0 AND w.week_start = '2026-12-06';
 
 UPDATE case_studies cs SET
     cs.gsc_clicks = '623',
@@ -112,8 +134,18 @@ UPDATE case_studies cs SET
 WHERE (cs.slug = 'royal-fragrances' OR cs.name = 'Royal Fragrances');
 
 -- ---------------------------------------------------------------- Detail Planet
+UPDATE case_study_weekly_stats w
+JOIN case_studies cs ON cs.id = w.case_study_id AND (cs.slug LIKE 'detail-planet%' OR cs.name LIKE 'Detail Planet%')
+SET w.week_start = '2026-12-06', w.week_end = '2026-12-12'
+WHERE w.is_baseline = 0 AND w.week_start = '2026-11-29' AND w.week_end = '2026-12-05' AND w.organic_clicks = 384
+  AND NOT EXISTS (SELECT 1 FROM (SELECT case_study_id FROM case_study_weekly_stats WHERE is_baseline = 0 AND week_start = '2026-12-06') n WHERE n.case_study_id = w.case_study_id);
+
+DELETE w FROM case_study_weekly_stats w
+JOIN case_studies cs ON cs.id = w.case_study_id AND (cs.slug LIKE 'detail-planet%' OR cs.name LIKE 'Detail Planet%')
+WHERE w.is_baseline = 0 AND w.week_start = '2026-11-29' AND w.week_end = '2026-12-05' AND w.organic_clicks = 384;
+
 INSERT INTO case_study_weekly_stats (case_study_id, is_baseline, label, week_start, week_end, organic_clicks, search_impressions, gsc_ctr, gsc_position, ai_clicks, ai_impressions)
-SELECT cs.id, 0, '', '2026-11-29', '2026-12-05', 384, 14000, 2.7, 15.9, 41, 2300
+SELECT cs.id, 0, '', '2026-12-06', '2026-12-12', 384, 14000, 2.7, 15.9, 41, 2300
 FROM case_studies cs
 WHERE (cs.slug LIKE 'detail-planet%' OR cs.name LIKE 'Detail Planet%')
   AND (
@@ -123,12 +155,12 @@ WHERE (cs.slug LIKE 'detail-planet%' OR cs.name LIKE 'Detail Planet%')
                 OR LOWER(TRIM(IFNULL(cs.stat3_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp')
                 OR LOWER(TRIM(IFNULL(cs.stat4_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp'))
       )
-  AND NOT EXISTS (SELECT 1 FROM case_study_weekly_stats w WHERE w.case_study_id = cs.id AND w.is_baseline = 0 AND w.week_start = '2026-11-29');
+  AND NOT EXISTS (SELECT 1 FROM case_study_weekly_stats w WHERE w.case_study_id = cs.id AND w.is_baseline = 0 AND w.week_start = '2026-12-06');
 
 UPDATE case_study_weekly_stats w
 JOIN case_studies cs ON cs.id = w.case_study_id AND (cs.slug LIKE 'detail-planet%' OR cs.name LIKE 'Detail Planet%')
-SET w.week_end = '2026-12-05', w.organic_clicks = 384, w.search_impressions = 14000, w.gsc_ctr = 2.7, w.gsc_position = 15.9, w.ai_clicks = 41, w.ai_impressions = 2300
-WHERE w.is_baseline = 0 AND w.week_start = '2026-11-29';
+SET w.week_end = '2026-12-12', w.organic_clicks = 384, w.search_impressions = 14000, w.gsc_ctr = 2.7, w.gsc_position = 15.9, w.ai_clicks = 41, w.ai_impressions = 2300
+WHERE w.is_baseline = 0 AND w.week_start = '2026-12-06';
 
 UPDATE case_studies cs SET
     cs.gsc_clicks = '384',
@@ -141,8 +173,18 @@ UPDATE case_studies cs SET
 WHERE (cs.slug LIKE 'detail-planet%' OR cs.name LIKE 'Detail Planet%');
 
 -- ---------------------------------------------------------------- Sydney Appliance Services
+UPDATE case_study_weekly_stats w
+JOIN case_studies cs ON cs.id = w.case_study_id AND (cs.slug LIKE 'sydney-appliance-services%' OR cs.name LIKE 'Sydney Appliance Services%')
+SET w.week_start = '2026-12-06', w.week_end = '2026-12-12'
+WHERE w.is_baseline = 0 AND w.week_start = '2026-11-29' AND w.week_end = '2026-12-05' AND w.organic_clicks = 70
+  AND NOT EXISTS (SELECT 1 FROM (SELECT case_study_id FROM case_study_weekly_stats WHERE is_baseline = 0 AND week_start = '2026-12-06') n WHERE n.case_study_id = w.case_study_id);
+
+DELETE w FROM case_study_weekly_stats w
+JOIN case_studies cs ON cs.id = w.case_study_id AND (cs.slug LIKE 'sydney-appliance-services%' OR cs.name LIKE 'Sydney Appliance Services%')
+WHERE w.is_baseline = 0 AND w.week_start = '2026-11-29' AND w.week_end = '2026-12-05' AND w.organic_clicks = 70;
+
 INSERT INTO case_study_weekly_stats (case_study_id, is_baseline, label, week_start, week_end, organic_clicks, search_impressions, gsc_ctr, gsc_position, ai_clicks, ai_impressions)
-SELECT cs.id, 0, '', '2026-11-29', '2026-12-05', 70, 6960, 1, 23.3, 25, 1140
+SELECT cs.id, 0, '', '2026-12-06', '2026-12-12', 70, 6960, 1, 23.3, 25, 1140
 FROM case_studies cs
 WHERE (cs.slug LIKE 'sydney-appliance-services%' OR cs.name LIKE 'Sydney Appliance Services%')
   AND (
@@ -152,12 +194,12 @@ WHERE (cs.slug LIKE 'sydney-appliance-services%' OR cs.name LIKE 'Sydney Applian
                 OR LOWER(TRIM(IFNULL(cs.stat3_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp')
                 OR LOWER(TRIM(IFNULL(cs.stat4_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp'))
       )
-  AND NOT EXISTS (SELECT 1 FROM case_study_weekly_stats w WHERE w.case_study_id = cs.id AND w.is_baseline = 0 AND w.week_start = '2026-11-29');
+  AND NOT EXISTS (SELECT 1 FROM case_study_weekly_stats w WHERE w.case_study_id = cs.id AND w.is_baseline = 0 AND w.week_start = '2026-12-06');
 
 UPDATE case_study_weekly_stats w
 JOIN case_studies cs ON cs.id = w.case_study_id AND (cs.slug LIKE 'sydney-appliance-services%' OR cs.name LIKE 'Sydney Appliance Services%')
-SET w.week_end = '2026-12-05', w.organic_clicks = 70, w.search_impressions = 6960, w.gsc_ctr = 1, w.gsc_position = 23.3, w.ai_clicks = 25, w.ai_impressions = 1140
-WHERE w.is_baseline = 0 AND w.week_start = '2026-11-29';
+SET w.week_end = '2026-12-12', w.organic_clicks = 70, w.search_impressions = 6960, w.gsc_ctr = 1, w.gsc_position = 23.3, w.ai_clicks = 25, w.ai_impressions = 1140
+WHERE w.is_baseline = 0 AND w.week_start = '2026-12-06';
 
 UPDATE case_studies cs SET
     cs.gsc_clicks = '70',
@@ -177,19 +219,19 @@ WHERE (cs.slug LIKE 'sydney-appliance-services%' OR cs.name LIKE 'Sydney Applian
 SELECT 'Fast Fridge Spares' AS site,
        (SELECT COUNT(*) FROM case_studies cs WHERE cs.slug = 'fast-fridge-spares' OR cs.name = 'Fast Fridge Spares') AS case_studies_found,
        (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug = 'fast-fridge-spares' OR cs.name = 'Fast Fridge Spares') WHERE x.is_baseline = 1) AS has_starting_entry,
-       (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug = 'fast-fridge-spares' OR cs.name = 'Fast Fridge Spares') WHERE x.is_baseline = 0 AND x.week_start = '2026-11-29') AS week_added
+       (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug = 'fast-fridge-spares' OR cs.name = 'Fast Fridge Spares') WHERE x.is_baseline = 0 AND x.week_start = '2026-12-06') AS week_added
 UNION ALL
 SELECT 'Royal Fragrances' AS site,
        (SELECT COUNT(*) FROM case_studies cs WHERE cs.slug = 'royal-fragrances' OR cs.name = 'Royal Fragrances') AS case_studies_found,
        (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug = 'royal-fragrances' OR cs.name = 'Royal Fragrances') WHERE x.is_baseline = 1) AS has_starting_entry,
-       (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug = 'royal-fragrances' OR cs.name = 'Royal Fragrances') WHERE x.is_baseline = 0 AND x.week_start = '2026-11-29') AS week_added
+       (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug = 'royal-fragrances' OR cs.name = 'Royal Fragrances') WHERE x.is_baseline = 0 AND x.week_start = '2026-12-06') AS week_added
 UNION ALL
 SELECT 'Detail Planet' AS site,
        (SELECT COUNT(*) FROM case_studies cs WHERE cs.slug LIKE 'detail-planet%' OR cs.name LIKE 'Detail Planet%') AS case_studies_found,
        (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug LIKE 'detail-planet%' OR cs.name LIKE 'Detail Planet%') WHERE x.is_baseline = 1) AS has_starting_entry,
-       (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug LIKE 'detail-planet%' OR cs.name LIKE 'Detail Planet%') WHERE x.is_baseline = 0 AND x.week_start = '2026-11-29') AS week_added
+       (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug LIKE 'detail-planet%' OR cs.name LIKE 'Detail Planet%') WHERE x.is_baseline = 0 AND x.week_start = '2026-12-06') AS week_added
 UNION ALL
 SELECT 'Sydney Appliance Services' AS site,
        (SELECT COUNT(*) FROM case_studies cs WHERE cs.slug LIKE 'sydney-appliance-services%' OR cs.name LIKE 'Sydney Appliance Services%') AS case_studies_found,
        (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug LIKE 'sydney-appliance-services%' OR cs.name LIKE 'Sydney Appliance Services%') WHERE x.is_baseline = 1) AS has_starting_entry,
-       (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug LIKE 'sydney-appliance-services%' OR cs.name LIKE 'Sydney Appliance Services%') WHERE x.is_baseline = 0 AND x.week_start = '2026-11-29') AS week_added;
+       (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug LIKE 'sydney-appliance-services%' OR cs.name LIKE 'Sydney Appliance Services%') WHERE x.is_baseline = 0 AND x.week_start = '2026-12-06') AS week_added;

@@ -82,6 +82,8 @@ include 'header.php';
         </div>
     </section>
 
+    <?php include __DIR__ . '/includes/video-testimonials-section.php'; ?>
+
     <!-- FINAL CTA SECTION -->
     <section class="cta-section" id="contact">
         <div class="container">

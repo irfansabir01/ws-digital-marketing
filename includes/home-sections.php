@@ -50,9 +50,6 @@ if ($google && $google['reviews']) {
 $reviewCards = array_slice($reviewCards, 0, (int) $reviewsSection['max_cards']);
 $googleLink = ($google['maps_url'] ?? '') !== '' ? $google['maps_url'] : $reviewsSection['google_url'];
 
-// ------------------------------------------------------------ video testimonials
-$videoTestimonials = fetch_video_testimonials();
-
 // ------------------------------------------------------------ latest posts
 require_once __DIR__ . '/blog-seo.php';
 $latestPosts = [];
@@ -234,36 +231,7 @@ try {
     </section>
 <?php endif; ?>
 
-<?php if ($videoTestimonials): ?>
-    <!-- VIDEO TESTIMONIALS: nothing is downloaded until a visitor presses play
-         (js/main.js swaps the poster for the video / embed). -->
-    <section class="vt-section fade-up" id="video-testimonials">
-        <div class="container">
-            <div class="section-header">
-                <span class="eyebrow">VIDEO TESTIMONIALS</span>
-                <h2 style="font-size: clamp(1.8rem, 4vw, 2.8rem); margin-top: 10px;">Hear It Straight From Our Clients</h2>
-            </div>
-            <div class="vt-grid vt-count-<?php echo min(count($videoTestimonials), 3); ?>">
-                <?php foreach ($videoTestimonials as $vt): ?>
-                <figure class="vt-card">
-                    <div class="vt-media<?php echo $vt['poster_path'] === '' ? ' vt-media-logo' : ''; ?>" data-kind="<?php echo $hs($vt['source']['kind']); ?>" data-src="<?php echo $hs($vt['source']['src']); ?>" data-title="Video testimonial from <?php echo $hs($vt['client_name']); ?>">
-                        <?php if ($vt['poster_path'] !== ''): ?>
-                        <img class="vt-poster" loading="lazy" decoding="async" src="<?php echo $hs($vt['poster_path']); ?>" alt="">
-                        <?php else: ?>
-                        <img class="vt-poster vt-poster-logo" loading="lazy" decoding="async" src="/images/logo-ws.webp" alt="">
-                        <?php endif; ?>
-                        <button type="button" class="vt-play" aria-label="Play video testimonial from <?php echo $hs($vt['client_name']); ?>"><span><i class="fa-solid fa-play"></i></span></button>
-                    </div>
-                    <figcaption>
-                        <strong><?php echo $hs($vt['client_name']); ?></strong>
-                        <?php if ($vt['client_role'] !== ''): ?><span><?php echo $hs($vt['client_role']); ?></span><?php endif; ?>
-                    </figcaption>
-                </figure>
-                <?php endforeach; ?>
-            </div>
-        </div>
-    </section>
-<?php endif; ?>
+<?php include __DIR__ . '/video-testimonials-section.php'; ?>
 
 <?php if ($latestPosts): ?>
     <!-- LATEST BLOG -->

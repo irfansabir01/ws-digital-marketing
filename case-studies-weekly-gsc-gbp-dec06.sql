@@ -1,5 +1,6 @@
 -- Search Console + Business Profile update: On Crew, Freak Eats Australia, Fridge
--- Experts, Fridge Repair Experts and Fast Appliance Repairs.
+-- Experts, Fridge Repair Experts, Fast Appliance Repairs, AI Appliance Repairs and
+-- Ace Fridge Repairs Sydney.
 --
 -- SEARCH CONSOLE ("Last 7 days", chart axis 11/29/26 - 12/5/26), entered as the
 -- week 30 Nov - 6 Dec 2026 like the other sites:
@@ -10,6 +11,8 @@
 --   Fridge Experts            48       10.4K     0.5%   44.3   |    20          1.2K
 --   Fridge Repair Experts     30       8.64K     0.3%   54.9   |    13          514
 --   Fast Appliance Repairs    89       17.2K     0.5%   30     |    16         1.53K
+--   AI Appliance Repairs      46       3.71K     1.2%   23.4   |     5          329
+--   Ace Fridge Repairs Syd   102       15.5K     0.7%   36.7   |    24         1.43K
 --
 -- BUSINESS PROFILE (the screenshots are for the MONTH of November 2026, 1 - 30
 -- Nov, not a week), so it is entered as its own row dated 1 - 30 Nov 2026:
@@ -19,6 +22,8 @@
 --   Fridge Experts              96        18       54          24
 --   Fridge Repair Experts       88        20       53          15
 --   Fast Appliance Repairs     277       117       35         125
+--   AI Appliance Repairs       191        46       58          79   (+ 8 chat clicks)
+--   Ace Fridge Repairs Syd     121        35       43          39
 --   On Crew                   (no Business Profile screenshots were sent)
 -- (Search Console rounds big numbers, e.g. 6.15K is stored as 6,150.)
 --
@@ -307,6 +312,119 @@ UPDATE case_studies cs SET
     cs.gbp_website_image = '/images/case-studies/fast-appliance-repairs-dec06-gbp-website.png'
 WHERE (cs.slug = 'fast-appliance-repairs' OR cs.name = 'Fast Appliance Repairs');
 
+-- ---------------------------------------------------------------- AI Appliance Repairs
+INSERT INTO case_study_weekly_stats (case_study_id, is_baseline, label, week_start, week_end, organic_clicks, search_impressions, gsc_ctr, gsc_position, ai_clicks, ai_impressions)
+SELECT cs.id, 0, '', '2026-11-30', '2026-12-06', 46, 3710, 1.2, 23.4, 5, 329
+FROM case_studies cs
+WHERE (cs.slug = 'ai-appliance-repairs' OR cs.name = 'AI Appliance Repairs')
+  AND (
+        EXISTS (SELECT 1 FROM case_study_weekly_stats b WHERE b.case_study_id = cs.id AND b.is_baseline = 1)
+        OR NOT (   LOWER(TRIM(IFNULL(cs.stat1_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp')
+                OR LOWER(TRIM(IFNULL(cs.stat2_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp')
+                OR LOWER(TRIM(IFNULL(cs.stat3_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp')
+                OR LOWER(TRIM(IFNULL(cs.stat4_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp'))
+      )
+  AND NOT EXISTS (SELECT 1 FROM case_study_weekly_stats w WHERE w.case_study_id = cs.id AND w.is_baseline = 0 AND w.week_start = '2026-11-30');
+
+UPDATE case_study_weekly_stats w
+JOIN case_studies cs ON cs.id = w.case_study_id AND (cs.slug = 'ai-appliance-repairs' OR cs.name = 'AI Appliance Repairs')
+SET w.week_end = '2026-12-06', w.organic_clicks = 46, w.search_impressions = 3710, w.gsc_ctr = 1.2, w.gsc_position = 23.4, w.ai_clicks = 5, w.ai_impressions = 329
+WHERE w.is_baseline = 0 AND w.week_start = '2026-11-30';
+
+INSERT INTO case_study_weekly_stats (case_study_id, is_baseline, label, week_start, week_end, gbp_interactions, gbp_calls, gbp_directions, gbp_website_clicks, gbp_chat_clicks)
+SELECT cs.id, 0, '', '2026-11-01', '2026-11-30', 191, 46, 58, 79, 8
+FROM case_studies cs
+WHERE (cs.slug = 'ai-appliance-repairs' OR cs.name = 'AI Appliance Repairs')
+  AND (
+        EXISTS (SELECT 1 FROM case_study_weekly_stats b WHERE b.case_study_id = cs.id AND b.is_baseline = 1)
+        OR NOT (   LOWER(TRIM(IFNULL(cs.stat1_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp')
+                OR LOWER(TRIM(IFNULL(cs.stat2_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp')
+                OR LOWER(TRIM(IFNULL(cs.stat3_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp')
+                OR LOWER(TRIM(IFNULL(cs.stat4_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp'))
+      )
+  AND NOT EXISTS (SELECT 1 FROM case_study_weekly_stats w WHERE w.case_study_id = cs.id AND w.is_baseline = 0 AND w.week_start = '2026-11-01');
+
+UPDATE case_study_weekly_stats w
+JOIN case_studies cs ON cs.id = w.case_study_id AND (cs.slug = 'ai-appliance-repairs' OR cs.name = 'AI Appliance Repairs')
+SET w.week_end = '2026-11-30', w.gbp_interactions = 191, w.gbp_calls = 46, w.gbp_directions = 58, w.gbp_website_clicks = 79, w.gbp_chat_clicks = 8
+WHERE w.is_baseline = 0 AND w.week_start = '2026-11-01';
+
+UPDATE case_studies cs SET
+    cs.gsc_clicks = '46',
+    cs.gsc_impressions = '3.71K',
+    cs.gsc_ctr = '1.2',
+    cs.gsc_position = '23.4',
+    cs.gsc_image = '/images/case-studies/ai-appliance-repairs-dec06-gsc.png',
+    cs.gsc_ai_value = '329',
+    cs.gsc_ai_image = '/images/case-studies/ai-appliance-repairs-dec06-gsc-ai.png',
+    cs.gbp_interactions = '191',
+    cs.gbp_calls = '46',
+    cs.gbp_directions = '58',
+    cs.gbp_website_clicks = '79',
+    cs.gbp_image = '/images/case-studies/ai-appliance-repairs-dec06-gbp.png',
+    cs.gbp_calls_image = '/images/case-studies/ai-appliance-repairs-dec06-gbp-calls.png',
+    cs.gbp_directions_image = '/images/case-studies/ai-appliance-repairs-dec06-gbp-directions.png',
+    cs.gbp_website_image = '/images/case-studies/ai-appliance-repairs-dec06-gbp-website.png',
+    cs.gbp_extra_label = 'Chat Clicks',
+    cs.gbp_extra_value = '8',
+    cs.gbp_extra_image = '/images/case-studies/ai-appliance-repairs-dec06-gbp-chat.png'
+WHERE (cs.slug = 'ai-appliance-repairs' OR cs.name = 'AI Appliance Repairs');
+
+-- ---------------------------------------------------------------- Ace Fridge Repairs Sydney
+INSERT INTO case_study_weekly_stats (case_study_id, is_baseline, label, week_start, week_end, organic_clicks, search_impressions, gsc_ctr, gsc_position, ai_clicks, ai_impressions)
+SELECT cs.id, 0, '', '2026-11-30', '2026-12-06', 102, 15500, 0.7, 36.7, 24, 1430
+FROM case_studies cs
+WHERE (cs.slug = 'ace-fridge-repairs-sydney' OR cs.name = 'Ace Fridge Repairs Sydney')
+  AND (
+        EXISTS (SELECT 1 FROM case_study_weekly_stats b WHERE b.case_study_id = cs.id AND b.is_baseline = 1)
+        OR NOT (   LOWER(TRIM(IFNULL(cs.stat1_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp')
+                OR LOWER(TRIM(IFNULL(cs.stat2_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp')
+                OR LOWER(TRIM(IFNULL(cs.stat3_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp')
+                OR LOWER(TRIM(IFNULL(cs.stat4_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp'))
+      )
+  AND NOT EXISTS (SELECT 1 FROM case_study_weekly_stats w WHERE w.case_study_id = cs.id AND w.is_baseline = 0 AND w.week_start = '2026-11-30');
+
+UPDATE case_study_weekly_stats w
+JOIN case_studies cs ON cs.id = w.case_study_id AND (cs.slug = 'ace-fridge-repairs-sydney' OR cs.name = 'Ace Fridge Repairs Sydney')
+SET w.week_end = '2026-12-06', w.organic_clicks = 102, w.search_impressions = 15500, w.gsc_ctr = 0.7, w.gsc_position = 36.7, w.ai_clicks = 24, w.ai_impressions = 1430
+WHERE w.is_baseline = 0 AND w.week_start = '2026-11-30';
+
+INSERT INTO case_study_weekly_stats (case_study_id, is_baseline, label, week_start, week_end, gbp_interactions, gbp_calls, gbp_directions, gbp_website_clicks)
+SELECT cs.id, 0, '', '2026-11-01', '2026-11-30', 121, 35, 43, 39
+FROM case_studies cs
+WHERE (cs.slug = 'ace-fridge-repairs-sydney' OR cs.name = 'Ace Fridge Repairs Sydney')
+  AND (
+        EXISTS (SELECT 1 FROM case_study_weekly_stats b WHERE b.case_study_id = cs.id AND b.is_baseline = 1)
+        OR NOT (   LOWER(TRIM(IFNULL(cs.stat1_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp')
+                OR LOWER(TRIM(IFNULL(cs.stat2_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp')
+                OR LOWER(TRIM(IFNULL(cs.stat3_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp')
+                OR LOWER(TRIM(IFNULL(cs.stat4_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp'))
+      )
+  AND NOT EXISTS (SELECT 1 FROM case_study_weekly_stats w WHERE w.case_study_id = cs.id AND w.is_baseline = 0 AND w.week_start = '2026-11-01');
+
+UPDATE case_study_weekly_stats w
+JOIN case_studies cs ON cs.id = w.case_study_id AND (cs.slug = 'ace-fridge-repairs-sydney' OR cs.name = 'Ace Fridge Repairs Sydney')
+SET w.week_end = '2026-11-30', w.gbp_interactions = 121, w.gbp_calls = 35, w.gbp_directions = 43, w.gbp_website_clicks = 39
+WHERE w.is_baseline = 0 AND w.week_start = '2026-11-01';
+
+UPDATE case_studies cs SET
+    cs.gsc_clicks = '102',
+    cs.gsc_impressions = '15.5K',
+    cs.gsc_ctr = '0.7',
+    cs.gsc_position = '36.7',
+    cs.gsc_image = '/images/case-studies/ace-fridge-repairs-sydney-dec06-gsc.png',
+    cs.gsc_ai_value = '1.43K',
+    cs.gsc_ai_image = '/images/case-studies/ace-fridge-repairs-sydney-dec06-gsc-ai.png',
+    cs.gbp_interactions = '121',
+    cs.gbp_calls = '35',
+    cs.gbp_directions = '43',
+    cs.gbp_website_clicks = '39',
+    cs.gbp_image = '/images/case-studies/ace-fridge-repairs-sydney-dec06-gbp.png',
+    cs.gbp_calls_image = '/images/case-studies/ace-fridge-repairs-sydney-dec06-gbp-calls.png',
+    cs.gbp_directions_image = '/images/case-studies/ace-fridge-repairs-sydney-dec06-gbp-directions.png',
+    cs.gbp_website_image = '/images/case-studies/ace-fridge-repairs-sydney-dec06-gbp-website.png'
+WHERE (cs.slug = 'ace-fridge-repairs-sydney' OR cs.name = 'Ace Fridge Repairs Sydney');
+
 -- ---------------------------------------------------------------- Result
 -- case_studies_found 1 + search_console_week_added 1 = done (and
 -- business_profile_month_added 1 wherever business_profile_expected is 1).
@@ -346,4 +464,18 @@ SELECT 'Fast Appliance Repairs' AS site,
        (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug = 'fast-appliance-repairs' OR cs.name = 'Fast Appliance Repairs') WHERE x.is_baseline = 1) AS has_starting_entry,
        (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug = 'fast-appliance-repairs' OR cs.name = 'Fast Appliance Repairs') WHERE x.is_baseline = 0 AND x.week_start = '2026-11-30') AS search_console_week_added,
        (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug = 'fast-appliance-repairs' OR cs.name = 'Fast Appliance Repairs') WHERE x.is_baseline = 0 AND x.week_start = '2026-11-01') AS business_profile_month_added,
+       1 AS business_profile_expected
+UNION ALL
+SELECT 'AI Appliance Repairs' AS site,
+       (SELECT COUNT(*) FROM case_studies cs WHERE cs.slug = 'ai-appliance-repairs' OR cs.name = 'AI Appliance Repairs') AS case_studies_found,
+       (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug = 'ai-appliance-repairs' OR cs.name = 'AI Appliance Repairs') WHERE x.is_baseline = 1) AS has_starting_entry,
+       (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug = 'ai-appliance-repairs' OR cs.name = 'AI Appliance Repairs') WHERE x.is_baseline = 0 AND x.week_start = '2026-11-30') AS search_console_week_added,
+       (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug = 'ai-appliance-repairs' OR cs.name = 'AI Appliance Repairs') WHERE x.is_baseline = 0 AND x.week_start = '2026-11-01') AS business_profile_month_added,
+       1 AS business_profile_expected
+UNION ALL
+SELECT 'Ace Fridge Repairs Sydney' AS site,
+       (SELECT COUNT(*) FROM case_studies cs WHERE cs.slug = 'ace-fridge-repairs-sydney' OR cs.name = 'Ace Fridge Repairs Sydney') AS case_studies_found,
+       (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug = 'ace-fridge-repairs-sydney' OR cs.name = 'Ace Fridge Repairs Sydney') WHERE x.is_baseline = 1) AS has_starting_entry,
+       (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug = 'ace-fridge-repairs-sydney' OR cs.name = 'Ace Fridge Repairs Sydney') WHERE x.is_baseline = 0 AND x.week_start = '2026-11-30') AS search_console_week_added,
+       (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug = 'ace-fridge-repairs-sydney' OR cs.name = 'Ace Fridge Repairs Sydney') WHERE x.is_baseline = 0 AND x.week_start = '2026-11-01') AS business_profile_month_added,
        1 AS business_profile_expected;

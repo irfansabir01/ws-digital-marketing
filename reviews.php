@@ -34,7 +34,7 @@ include 'header.php';
 
             <div class="testi-layout">
                 <div class="testi-trust-panel fade-up">
-                    <div class="testi-trust-rating">4.9<span>/5</span></div>
+                    <div class="testi-trust-rating">5.0<span>/5</span></div>
                     <div class="testi-trust-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
                     <h3>Excellent</h3>
                     <p>Based on 150+ verified Google Reviews from Australian businesses just like yours.</p>

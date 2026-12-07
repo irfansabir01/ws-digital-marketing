@@ -3,7 +3,9 @@ require_once __DIR__ . '/includes/auth.php';
 require_role(['admin']);
 require_once __DIR__ . '/../includes/case-study-helpers.php';
 $page_title = 'Case Studies';
+require_once __DIR__ . '/../includes/case-study-seeds.php';
 $pdo = get_db();
+$seedsAdded = ensure_case_study_seeds($pdo);
 try {
     $studies = $pdo->query('SELECT id, name, tag, image_path, has_data, display_order, related_services FROM case_studies ORDER BY display_order ASC, name ASC')->fetchAll();
     $hasRelatedServices = true;
@@ -15,6 +17,9 @@ try {
 
 include __DIR__ . '/includes/layout-header.php';
 ?>
+<?php if ($seedsAdded > 0): ?>
+    <div class="alert alert-success"><?php echo (int) $seedsAdded; ?> new case stud<?php echo $seedsAdded === 1 ? 'y was' : 'ies were'; ?> added from the website update. Upload each one's featured image with Edit.</div>
+<?php endif; ?>
 <?php if (!empty($_GET['deleted'])): ?>
     <div class="alert alert-success">Case study deleted.</div>
 <?php endif; ?>

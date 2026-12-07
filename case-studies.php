@@ -1,7 +1,9 @@
 <?php
 require_once __DIR__ . '/includes/cta-form-handler.php';
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/includes/case-study-seeds.php';
 try {
+    ensure_case_study_seeds(get_db());
     $caseStudies = get_db()->query('SELECT slug, name, tag, image_path, image_alt, summary FROM case_studies ORDER BY display_order ASC, name ASC')->fetchAll();
 } catch (PDOException $e) {
     // Falls back to an empty grid (with the rest of the page still showing)

@@ -12,6 +12,38 @@ $hs = static fn($v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'
 $hsJson = static fn($v): string => json_encode($v, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
 $hsPath = static fn(string $p): string => ($p === '' || preg_match('#^(https?:)?//|^/#i', $p)) ? $p : '/' . $p;
 
+// ------------------------------------------------------------ live figures
+// The same combined case study totals as the stats at the top of the page,
+// written into the {clicks} / {impressions} / {interactions} / {calls} / {from}
+// / {to} placeholders of the copy (cards, results strip and FAQ answers).
+$liveStats = [];
+foreach (($combinedStats ?? []) as [$lv, $ll]) {
+    $liveStats[strtolower(trim((string) $ll))] = $lv;
+}
+$statFigures = $homeStatFallback;
+foreach (['clicks' => 'organic clicks', 'impressions' => 'search impressions', 'interactions' => 'gbp interactions', 'calls' => 'calls from gbp'] as $key => $label) {
+    if (isset($liveStats[$label])) {
+        $statFigures[$key] = $liveStats[$label];
+    }
+}
+if (!empty($latestWeekEnd)) {
+    $statFigures['from'] = 'May 2026';
+    $statFigures['to'] = format_week_date($latestWeekEnd);
+}
+$fillStats = static function (string $text) use ($statFigures): string {
+    $map = [];
+    foreach ($statFigures as $k => $v) {
+        $map['{' . $k . '}'] = $v;
+    }
+    return strtr($text, $map);
+};
+foreach ($whyChoose['points'] as $i => $pt) {
+    $whyChoose['points'][$i][2] = $fillStats($pt[2]);
+}
+foreach ($homeFaqs as $i => $faq) {
+    $homeFaqs[$i][1] = $fillStats($faq[1]);
+}
+
 // ------------------------------------------------------------ author photo
 if (!empty($authorBio['enabled']) && $authorBio['photo'] === '' && $authorBio['team_member'] !== '') {
     try {
@@ -95,10 +127,6 @@ try {
 
             <?php if ($whyChoose['results']):
                 // Same live totals as the stats at the top of the page.
-                $liveStats = [];
-                foreach (($combinedStats ?? []) as [$lv, $ll]) {
-                    $liveStats[strtolower(trim((string) $ll))] = $lv;
-                }
                 $usedLive = false;
             ?>
             <div class="why-results">

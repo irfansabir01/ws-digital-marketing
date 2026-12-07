@@ -5,6 +5,12 @@
 //
 // The Author Bio stays hidden until its details are filled in.
 
+// Figures written into the copy below as {clicks}, {impressions}, {interactions},
+// {calls}, {from} and {to}. They are read live from the case studies' combined
+// totals (the same numbers as the homepage stats); these values are only the
+// fallback when that total is not available.
+$homeStatFallback = ['clicks' => '6.54K', 'impressions' => '782K', 'interactions' => '4.19K', 'calls' => '1.07K', 'from' => 'May', 'to' => 'September 2026'];
+
 // ---------------------------------------------------------------- Why Choose
 // 'image' is any site path or full URL. The supplied brief names the final
 // file ws-digital-marketing-team-sydney.webp -- upload it to /images/ and
@@ -22,7 +28,7 @@ $whyChoose = [
     'image_h'   => 1086,
     'image_alt' => 'WS Digital Marketing team in Sydney planning SEO and Google Ads campaigns for Australian businesses',
     'points'    => [
-        ['fa-chart-line', 'Proven, Measurable Results', 'Between May and September 2026, our combined client work generated 6.54K organic clicks, 782K search impressions and 1,070 phone calls straight from Google Business Profiles. These are real numbers from real Australian businesses, not projections.', '/case-studies'],
+        ['fa-chart-line', 'Proven, Measurable Results', 'Between {from} and {to}, our combined client work generated {clicks} organic clicks, {impressions} search impressions and {calls} phone calls straight from Google Business Profiles. These are real numbers from real Australian businesses, not projections.', '/case-studies'],
         ['fa-handshake', 'Month-to-Month, No Lock-In Contracts', 'We keep clients by delivering results, not by tying them into long contracts. Every plan runs month to month, so you stay because the work is paying off.', null],
         ['fa-file-lines', 'Reporting You Can Actually Understand', 'Each month you get a clear report on clicks, impressions, conversions, cost per lead and ROAS, plus a call with your strategist to explain what is working and what comes next.', null],
         ['fa-users', 'A Team You Know by Name', 'Your campaigns are run by people you can meet, led by our CEOs, Managing Director and Digital Marketing Manager. You will always know who is working on your account and who to call.', '/our-team'],
@@ -80,7 +86,7 @@ $homeFaqsIntro = 'Straight answers to the questions Australian business owners a
 $homeFaqs = [
     ['What does W&S Digital Marketing do?', 'W&S Digital Marketing (often searched as WS Digital Marketing) is an Australian digital marketing agency that helps businesses attract more customers online. Our services include search engine optimisation (SEO), Google Ads and paid social advertising, social media marketing, website design and development, Shopify and WooCommerce ecommerce stores, graphic design and content writing. Every service is planned around one outcome: more enquiries, calls and sales for your business.'],
     ['Where is W&S Digital Marketing located, and which areas do you serve?', 'W&S Digital Marketing is based at 3 Weebill St, Melonba NSW 2765, in Sydney’s north-west, and works with businesses right across Australia. Because most of our work is delivered online, location is no barrier. Whether you run a local trades business in Sydney or an online store shipping nationwide, we build your strategy around the suburbs, cities or regions where your customers are searching.'],
-    ['How can local SEO help my business get more calls from Google Maps?', 'Local SEO puts your business in front of nearby customers at the exact moment they search for your service. We optimise your Google Business Profile, keep your business details consistent across directories, strengthen your location pages and help you earn genuine reviews, so you appear more often in Google Maps and the local pack. From May to September 2026, our clients’ Google Business Profiles generated 4,190 interactions and 1,070 phone calls.'],
+    ['How can local SEO help my business get more calls from Google Maps?', 'Local SEO puts your business in front of nearby customers at the exact moment they search for your service. We optimise your Google Business Profile, keep your business details consistent across directories, strengthen your location pages and help you earn genuine reviews, so you appear more often in Google Maps and the local pack. From {from} to {to}, our clients’ Google Business Profiles generated {interactions} interactions and {calls} phone calls.'],
     ['Which industries does W&S Digital Marketing work with?', 'We work with businesses across 14 industries, including appliance repairs, construction and building, dental, healthcare and medical, legal, accounting and finance, real estate, automotive, hospitality and tourism, hotels and motels, NDIS providers, franchises, ecommerce and small businesses. Each sector has different customers, search habits and advertising rules, so we tailor keywords, messaging and campaigns to your industry instead of using a one-size-fits-all template.'],
     ['Who will manage my marketing at W&S Digital Marketing?', 'Your marketing is handled by the W&S team, led by CEOs Wishal Khan Mohammadi and Shawal Khan Mohammadi and Managing Director Sahar Afridi, who also leads social media strategy. Day-to-day work across SEO, ads and content is managed by our Digital Marketing Manager, Hammad Hassan. You will always know who is working on your campaigns, with a strategist available to walk you through your results.'],
     ['Can W&S Digital Marketing help my business appear in AI search results like Google AI Overviews and GEO?', 'Yes. Alongside traditional SEO, we make your business easier for AI search tools to understand and recommend. That includes clear, question-led website content, consistent business details across Google, directories and social profiles, structured data, and mentions on trusted Australian websites. No agency can guarantee an AI citation, but these same foundations strengthen your visibility in both Google results and AI-generated answers.'],

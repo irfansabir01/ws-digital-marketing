@@ -73,8 +73,11 @@ $reviewsSection = [
     // Shown instead when Google reviews are not connected yet and the cards
     // come from Admin -> Reviews.
     'heading_fallback' => 'What Our Clients Say',
-    // Where "Write a review" / "See all reviews" send people. Used only if the
-    // Google Maps link cannot be read from the live feed.
+    // Your Google Business Profile link: used by the "See all Google reviews"
+    // buttons on the homepage and the Reviews page. Replace it with your exact
+    // link (Google Maps -> your business -> Share -> Copy link) so it opens your
+    // profile directly. (On the homepage, the live Google feed's own link is used
+    // first when it is connected.)
     'google_url' => 'https://www.google.com/search?q=W%26S+Digital+Marketing+reviews',
     'max_cards'  => 9,
 ];

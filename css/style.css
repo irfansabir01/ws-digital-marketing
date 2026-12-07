@@ -820,6 +820,12 @@
             border: 1px solid rgba(255, 255, 255, 0.14); padding: 10px 16px; border-radius: 12px;
             font-size: 0.85rem; font-weight: 700; width: fit-content;
         }
+        .testi-gbp-link {
+            display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 0.85rem; font-weight: 700;
+            color: var(--cyan-neon); text-decoration: none; border-bottom: 1px solid rgba(0, 242, 254, 0.4); padding-bottom: 2px; width: fit-content; transition: var(--transition-smooth);
+        }
+        .testi-gbp-link:hover, .testi-gbp-link:focus-visible { color: #fff; border-bottom-color: #fff; }
+        .testi-gbp-link i { font-size: 0.75rem; }
         @media(max-width: 900px) {
             .testi-layout, .testi-layout .testimonials-grid { grid-template-columns: 1fr; }
         }

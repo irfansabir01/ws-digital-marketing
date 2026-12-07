@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/cta-form-handler.php';
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/includes/home-content.php'; // $reviewsSection['google_url']
 try {
     $reviews = get_db()->query('SELECT author_name, author_role, quote, rating, photo_path FROM reviews ORDER BY display_order ASC, id ASC')->fetchAll();
 } catch (PDOException $e) {
@@ -49,6 +50,7 @@ include 'header.php';
                     <?php endif; ?>
 
                     <div class="testi-trust-badge"><i class="fa-brands fa-google" style="color: #4285F4;"></i> Verified On Google</div>
+                    <a class="testi-gbp-link" href="<?php echo htmlspecialchars($reviewsSection['google_url'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer">See all our Google reviews <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                 </div>
 
                 <div class="testimonials-grid">

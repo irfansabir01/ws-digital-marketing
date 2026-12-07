@@ -957,3 +957,46 @@ if (window.matchMedia('(hover: none)').matches) {
         });
     });
 })();
+
+// Homepage video testimonials: the card shows a poster (or the logo) and only
+// loads the video / YouTube / Vimeo player when the visitor presses play. Only
+// one plays at a time; starting another puts the previous one back to its poster.
+(function () {
+    const cards = document.querySelectorAll('.vt-media');
+    if (!cards.length) return;
+    const saved = new WeakMap();
+    const reset = media => {
+        if (saved.has(media)) {
+            media.innerHTML = saved.get(media);
+            saved.delete(media);
+        }
+    };
+    document.addEventListener('click', e => {
+        const btn = e.target.closest('.vt-play');
+        if (!btn) return;
+        const media = btn.closest('.vt-media');
+        cards.forEach(other => { if (other !== media) reset(other); });
+        saved.set(media, media.innerHTML);
+        const src = media.dataset.src;
+        let player;
+        if (media.dataset.kind === 'file') {
+            player = document.createElement('video');
+            player.controls = true;
+            player.autoplay = true;
+            player.playsInline = true;
+            player.preload = 'auto';
+            player.src = src;
+            player.setAttribute('aria-label', media.dataset.title || 'Video testimonial');
+        } else {
+            player = document.createElement('iframe');
+            player.src = src + (src.indexOf('?') === -1 ? '?' : '&') + 'autoplay=1';
+            player.title = media.dataset.title || 'Video testimonial';
+            player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+            player.setAttribute('allowfullscreen', '');
+            player.referrerPolicy = 'strict-origin-when-cross-origin';
+        }
+        media.innerHTML = '';
+        media.appendChild(player);
+        if (player.tagName === 'VIDEO') player.play().catch(() => {});
+    });
+})();

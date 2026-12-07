@@ -126,3 +126,60 @@ function store_uploaded_image(array $file, string $destDir, string $slugHint): ?
     // root, breaking on any page that isn't exactly one path segment deep.
     return '/' . $relativeDestPath;
 }
+
+// Saves an uploaded MP4 / WebM video into $destDir under a safe, unique name.
+// Returns the root-relative path, or null when no file was chosen. Server
+// upload limits (upload_max_filesize / post_max_size) are reported in plain
+// words, since they are the usual reason a big video fails.
+function handle_video_upload(string $fieldName, string $destDir, string $slugHint): ?string
+{
+    if (empty($_FILES[$fieldName]) || $_FILES[$fieldName]['error'] === UPLOAD_ERR_NO_FILE) {
+        return null;
+    }
+    $file = $_FILES[$fieldName];
+    if ($file['error'] === UPLOAD_ERR_INI_SIZE || $file['error'] === UPLOAD_ERR_FORM_SIZE) {
+        throw new RuntimeException('The video is larger than this server allows (' . upload_limit_text() . '). Compress it, or paste a YouTube / Vimeo link instead.');
+    }
+    if ($file['error'] !== UPLOAD_ERR_OK) {
+        throw new RuntimeException('Video upload failed (error code ' . $file['error'] . ').');
+    }
+    if ($file['size'] > 300 * 1024 * 1024) {
+        throw new RuntimeException('Video must be under 300MB. Compress it or use a YouTube / Vimeo link.');
+    }
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    $mime = finfo_file($finfo, $file['tmp_name']);
+    finfo_close($finfo);
+    $allowed = ['video/mp4' => 'mp4', 'video/x-m4v' => 'mp4', 'video/webm' => 'webm'];
+    if (!isset($allowed[$mime])) {
+        throw new RuntimeException('Only MP4 or WebM videos are allowed.');
+    }
+    $slug = trim(preg_replace('/[^a-z0-9-]+/', '-', strtolower(trim($slugHint))), '-') ?: 'video';
+    $filename = $slug . '-' . substr(bin2hex(random_bytes(4)), 0, 8) . '.' . $allowed[$mime];
+    $relativeDestPath = rtrim($destDir, '/') . '/' . $filename;
+    $destAbsoluteDir = __DIR__ . '/../../' . rtrim($destDir, '/');
+    if (!is_dir($destAbsoluteDir) && !mkdir($destAbsoluteDir, 0755, true) && !is_dir($destAbsoluteDir)) {
+        throw new RuntimeException('Could not create the upload folder (' . $destDir . '). Check folder permissions on the server.');
+    }
+    if (!move_uploaded_file($file['tmp_name'], __DIR__ . '/../../' . $relativeDestPath)) {
+        throw new RuntimeException('Could not save the uploaded video. Check that the "' . $destDir . '" folder is writable.');
+    }
+    return '/' . $relativeDestPath;
+}
+
+// The largest single upload this server accepts, e.g. "64 MB".
+function upload_limit_text(): string
+{
+    $toBytes = function (string $v): int {
+        $v = trim($v);
+        $n = (int) $v;
+        switch (strtolower(substr($v, -1))) {
+            case 'g': return $n * 1024 * 1024 * 1024;
+            case 'm': return $n * 1024 * 1024;
+            case 'k': return $n * 1024;
+        }
+        return $n;
+    };
+    $limits = array_filter([$toBytes((string) ini_get('upload_max_filesize')), $toBytes((string) ini_get('post_max_size'))], fn($b) => $b > 0);
+    $max = $limits ? min($limits) : 0;
+    return $max > 0 ? round($max / 1048576) . ' MB' : 'unknown';
+}

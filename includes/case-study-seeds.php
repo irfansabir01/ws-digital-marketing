@@ -88,6 +88,81 @@ Speed & Performance Optimisation
 Ongoing Reporting & Growth Strategy
 SERVICES_LIST,
         ],
+        'appliance-repair-solutions' => [
+            'name' => 'Appliance Repair Solutions',
+            'slug' => 'appliance-repair-solutions',
+            'tag' => 'Appliance Repairs',
+            'image_path' => '/images/case-studies/appliance-repair-solutions-case-study.webp',
+            'image_alt' => 'Appliance Repair Solutions, washing machine, dryer and oven repairs in Kellyville, Sydney',
+            'meta_title' => 'Appliance Repair Solutions Case Study | WordPress, SEO & GMB',
+            'meta_description' => 'How WS Digital Marketing built a WordPress website, completed an SEO audit and optimised the Google Business Profile for Appliance Repair Solutions in Kellyville, Sydney.',
+            'no_suffix' => true,
+            'summary' => <<<'SUMMARY_HTML'
+<p>Appliance Repair Solutions is a Sydney business based in Kellyville that repairs washing machines, dryers and electric ovens, backed by a 2-year warranty and 24/7 phone support.</p>
+<p>We delivered the full online presence for the business: a custom WordPress website built with Elementor, search engine optimisation, and Google Business Profile (GMB) optimisation. The website has dedicated pages for each service, individual brand pages, a service areas page, a gallery and an FAQ section, designed so customers can quickly find the right repair service and get in touch.</p>
+
+<h3>How We Work</h3>
+<p>Our team began with website development, planning the page structure around the services, brands and service areas the business covers, then building a responsive WordPress site with Elementor, including service pages, brand pages, a gallery, an FAQ section and clear contact options.</p>
+<p>For SEO, we completed a full technical audit using Screaming Frog and Semrush, covering crawlability, indexing, canonical tags, redirects, sitemap, page titles, meta descriptions, heading structure, image alt text and internal links, and reviewed how service areas and local relevance can be strengthened, including LocalBusiness, Service and FAQ schema. For local visibility, we set up and optimised the Google Business Profile (GMB) so the business information, services and service areas are presented clearly and consistently with the website. Every issue and recommendation was grouped by priority so the work can be carried out in a clear order.</p>
+
+<h3>Results &amp; Outcomes</h3>
+<p>Appliance Repair Solutions now has a professional website, a clear SEO roadmap and an optimised Google Business Profile working together to support local visibility. The audit confirmed a well-organised foundation, including a single clear H1, structured H2 and H3 headings, a title and meta description covering the appliances, brands and warranty, canonical and robots tags, and internal links between service, brand and contact pages.</p>
+<p>It also identified the next opportunities: LocalBusiness, Service and FAQ schema, dedicated suburb and region pages with unique content, and stronger internal links between services, brands and areas.</p>
+SUMMARY_HTML,
+            'services' => <<<'SERVICES_LIST'
+Custom WordPress Website Development (Elementor)
+Responsive, Mobile-Friendly Design
+Service, Brand & Service Area Pages
+Gallery, FAQ & Contact Enquiry Setup
+Complete Technical SEO Audit (Semrush & Screaming Frog)
+On-Page SEO (Titles, Meta Descriptions, Headings)
+Indexing, Canonical Tags & Redirect Review
+Image Alt Text & Internal Linking Review
+Local SEO & Service Area Recommendations
+Structured Data (Schema) Recommendations
+Google Business Profile (GMB) Optimisation
+Clear, Actionable SEO Roadmap
+SERVICES_LIST,
+        ],
+        'detail-planet' => [
+            'name' => 'Detail Planet',
+            'slug' => 'detail-planet',
+            'tag' => 'Ecommerce',
+            'image_path' => '/images/case-studies/detail-planet-case-study.webp',
+            'image_alt' => 'Detail Planet Shopify store selling professional car detailing products across Australia',
+            'meta_title' => 'Detail Planet Case Study | Shopify SEO, Design & Meta Ads',
+            'meta_description' => 'How WS Digital Marketing improved Detail Planet\'s Shopify store with a technical SEO audit, category and product page optimisation, a design upgrade and Meta Ads.',
+            'no_suffix' => true,
+            // If a Detail Planet case study already exists with no write-up, fill it in.
+            'fill_if_empty' => true,
+            'summary' => <<<'SUMMARY_HTML'
+<p>Detail Planet is a Sydney-based online retailer of professional car detailing products, shipping across Australia. The store covers Exterior, Interior, Wheels and Tyres, Coatings, Polishing, and Tools and Accessories, with products from around 30 brands.</p>
+<p>Our work with Detail Planet spans technical SEO, a redesign of the store's category pages, product page optimisation, a wider design upgrade of the Shopify storefront, and paid advertising on Meta. Together, these services make the store easier to find, easier to browse and ready to turn visitors into customers.</p>
+
+<h3>How We Work</h3>
+<p>We started with a complete technical SEO audit, crawling the whole store with Screaming Frog and running a full site audit in Semrush to see the website the way a search engine does. We reviewed crawlability, indexing, canonical tags, redirects, sitemap coverage, page titles, meta descriptions, heading structure, image alt text, internal linking and structured data.</p>
+<p>The findings then guided the design and content work. We retouched the category pages so each category has a clear layout, easy navigation and its own targeted content, and we optimised the product pages with a dedicated primary keyword, a matching product name and URL, clear descriptions, related long-tail keywords and FAQs. Alongside this, we upgraded the overall design of the store so the shopping experience is cleaner, more consistent and works well on mobile.</p>
+<p>In parallel, we run Meta ads for the store, with Australia as the target market and the goal of generating sales. We test video creatives to find the winning products first, then scale what works.</p>
+
+<h3>Results &amp; Outcomes</h3>
+<p>Detail Planet now has a store built on a clear technical SEO foundation, with category and product pages that are structured around specific keywords and a design that guides customers from browsing to purchase. The audit confirmed a solid base, including defined page titles, meta descriptions, canonical tags and social sharing tags, and highlighted further opportunities such as product and breadcrumb schema and more descriptive image alt text.</p>
+<p>With SEO, design and Meta advertising working together, the business has a joined-up approach to organic visibility and paid sales activity.</p>
+SUMMARY_HTML,
+            'services' => <<<'SERVICES_LIST'
+Complete Technical SEO Audit (Semrush & Screaming Frog)
+Full Website Crawl & Site Structure Review
+Indexing, Canonical Tags & Redirect Review
+Category Page Retouch & Redesign
+Category Page Content & Keyword Targeting
+Product Page Optimisation (Keyword, Title, URL, Description)
+Product FAQs & Long-Tail Keyword Additions
+Storefront Design Upgrade
+Mobile-Friendly Shopping Experience
+Image Alt Text & Internal Linking Improvements
+Structured Data (Schema) Recommendations
+Meta Ads Management (Sales Campaigns, Video Creative Testing)
+SERVICES_LIST,
+        ],
     ];
 }
 
@@ -113,6 +188,23 @@ function ensure_case_study_seeds(PDO $pdo): int
             $s = case_study_seeds()[$key];
             $exists = $pdo->prepare('SELECT COUNT(*) FROM case_studies WHERE slug = ?');
             $exists->execute([$s['slug']]);
+            if ((int) $exists->fetchColumn() && !empty($s['fill_if_empty'])) {
+                // Already there: only fill in the write-up when it has none yet.
+                $blank = $pdo->prepare("SELECT COUNT(*) FROM case_studies WHERE slug = ? AND TRIM(IFNULL(summary, '')) = ''");
+                $blank->execute([$s['slug']]);
+                if ((int) $blank->fetchColumn()) {
+                    $pdo->prepare('UPDATE case_studies SET summary = ?, services = ?, tag = IF(TRIM(IFNULL(tag, \'\')) = \'\', ?, tag) WHERE slug = ?')
+                        ->execute([$s['summary'], $s['services'], $s['tag'], $s['slug']]);
+                    try {
+                        $pdo->prepare('UPDATE case_studies SET meta_title = IF(TRIM(IFNULL(meta_title, \'\')) = \'\', ?, meta_title), meta_description = IF(TRIM(IFNULL(meta_description, \'\')) = \'\', ?, meta_description) WHERE slug = ?')
+                            ->execute([$s['meta_title'], $s['meta_description'], $s['slug']]);
+                    } catch (PDOException $e) {
+                    }
+                    $added++;
+                }
+                $done[] = $key;
+                continue;
+            }
             if (!(int) $exists->fetchColumn()) {
                 $order = (int) $pdo->query('SELECT IFNULL(MAX(display_order), 0) + 1 FROM case_studies')->fetchColumn();
                 $pdo->prepare('INSERT INTO case_studies (name, slug, tag, image_path, image_alt, summary, services, has_data, period, stat1_value, stat1_label, stat2_value, stat2_label, stat3_value, stat3_label, stat4_value, stat4_label, display_order) VALUES (?, ?, ?, ?, ?, ?, ?, 1, \'\', \'\', \'\', \'\', \'\', \'\', \'\', \'\', \'\', ?)')

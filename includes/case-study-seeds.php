@@ -163,6 +163,42 @@ Structured Data (Schema) Recommendations
 Meta Ads Management (Sales Campaigns, Video Creative Testing)
 SERVICES_LIST,
         ],
+        'brisbane-islamic-centre' => [
+            'name' => 'Brisbane Islamic Centre',
+            'slug' => 'brisbane-islamic-centre',
+            'tag' => 'Community & Not-for-Profit',
+            'image_path' => '/images/case-studies/brisbane-islamic-centre-case-study.webp',
+            'image_alt' => 'Brisbane Islamic Centre and Sukoon Village website redesign',
+            'meta_title' => 'Brisbane Islamic Centre Case Study | Website Redesign – WS Digital',
+            'meta_description' => 'How WS Digital Marketing redesigned and rebuilt the Brisbane Islamic Centre and Sukoon Village website with clear, audience-focused journeys.',
+            'no_suffix' => true,
+            'summary' => <<<'SUMMARY_HTML'
+<p>Brisbane Islamic Centre (BIC) is a registered charity building a masjid and community complex at Eight Mile Plains in Brisbane's south. The same site will also hold Sukoon Village, a seniors living and aged care community with an Islamic ethos. Two large projects with different audiences sat under one name, and the old website struggled to present both clearly.</p>
+<p>WS Digital Marketing redesigned and rebuilt the website from the ground up. The new site opens with a clear choice between the two projects. Worshippers, donors, families and future residents can each go straight to the information they need. Each project has its own space, with its own message and calls to action, while both stay under the trusted BIC identity.</p>
+
+<h3>How We Work</h3>
+<p>We began by mapping who visits the site and why. Community members want updates on the masjid. Supporters want to see progress and know how to help. Families want details about Sukoon Village for their parents. These groups needed different journeys, so we planned the site structure around them rather than around a single generic homepage.</p>
+<p>We then designed a modern, respectful look that reflects the centre's purpose and the calm meaning of the word “Sukoon”. During development, we focused on mobile layouts, fast loading, clear navigation and simple enquiry paths. We also built the site so the BIC team can update content as construction moves forward.</p>
+
+<h3>Results &amp; Outcomes</h3>
+<p>BIC now has a clean, modern website that presents the Brisbane Islamic Centre and Sukoon Village as two clear projects under one organisation. Visitors land on the right section in one click, and the content for each audience is easier to find and understand.</p>
+<p>The site works well on desktop, tablet and mobile, and it gives the organisation a credible online home to share progress, build community support and take enquiries. Its flexible structure means new pages, project updates and features can be added as both developments grow.</p>
+SUMMARY_HTML,
+            'services' => <<<'SERVICES_LIST'
+Complete Website Redesign
+Custom Website Development
+Dual-Project Site Architecture
+Audience-Based User Journeys
+Modern, Respectful Visual Design
+Mobile-Responsive Layouts
+Clear Navigation & Page Structure
+Enquiry & Contact Forms
+Speed & Performance Optimisation
+Search-Friendly Website Structure
+Easy Content Management for the Team
+Scalable Platform for Future Growth
+SERVICES_LIST,
+        ],
     ];
 }
 

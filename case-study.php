@@ -252,6 +252,29 @@ include 'header.php';
     </section>
     <?php endif; ?>
 
+    <?php if ($stats && str_starts_with(strtolower(trim((string) $study['period'])), 'meta ads')): ?>
+    <!-- META ADS RESULTS: the case study's manual stat boxes, shown only when its
+         period starts with "Meta Ads" so older search-style manual stats stay hidden -->
+    <section class="stats-section fade-up">
+        <div class="container">
+            <div class="section-header">
+                <span class="eyebrow" style="color: var(--cyan-neon);">META ADS RESULTS</span>
+                <h2 style="color: #fff; font-size: clamp(1.8rem, 4vw, 2.8rem);">Paid Campaign Results</h2>
+                <p style="color: rgba(255,255,255,0.75); margin-top: 10px;"><?php echo htmlspecialchars($study['period'], ENT_QUOTES, 'UTF-8'); ?></p>
+            </div>
+            <div class="stats-4-grid">
+                <?php foreach ($stats as [$value, $label]): ?>
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fa-solid fa-bullseye"></i></div>
+                    <h3><?php echo htmlspecialchars($value, ENT_QUOTES, 'UTF-8'); ?></h3>
+                    <p><?php echo htmlspecialchars($label, ENT_QUOTES, 'UTF-8'); ?></p>
+                </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+    <?php endif; ?>
+
     <?php if ($hasGsc): ?>
     <!-- GOOGLE SEARCH CONSOLE PERFORMANCE -->
     <section class="stats-section fade-up">

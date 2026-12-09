@@ -268,7 +268,17 @@
         .blog-post-body li { margin-bottom: 8px; }
         .blog-post-body a { color: var(--cyan-neon); font-weight: 600; }
         .blog-post-body img { max-width: 100%; height: auto; border-radius: 12px; margin: 20px 0; }
-        .blog-post-body table { color: var(--text-muted); }
+        .blog-post-body table { color: var(--text-muted); width: 100%; border-collapse: collapse; margin: 0 0 22px; font-size: 0.95rem; line-height: 1.55; }
+        .blog-post-body th, .blog-post-body td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border-light); }
+        .blog-post-body thead th { color: var(--navy); font-weight: 700; border-bottom: 2px solid var(--border-light); white-space: nowrap; }
+        .blog-post-body tbody th { color: var(--navy); font-weight: 700; }
+        @media(max-width: 900px) {
+            /* Narrow screens: let wide tables scroll sideways inside the article
+               instead of squeezing their cells together, and keep the sidebar below. */
+            .blog-post-body { font-size: 1rem; }
+            .blog-post-body table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 0.88rem; }
+            .blog-post-body th, .blog-post-body td { padding: 8px 10px; }
+        }
 
         /* === BLOG POST LAYOUT (blog-post.php: article + "More From The Blog" sidebar) === */
         .blog-post-layout { max-width: 1140px; display: grid; grid-template-columns: 1fr 340px; gap: clamp(30px, 5vw, 60px); align-items: start; }

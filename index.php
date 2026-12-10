@@ -279,7 +279,7 @@ include 'header.php';
                 <?php foreach ([false, true] as $isCopy): ?>
                 <div class="partner-strip"<?php echo $isCopy ? ' aria-hidden="true"' : ''; ?>>
                     <?php foreach ($trustedBrands as [$logo, $brandName, $suffix]): ?>
-                    <div><img src="/images/brands/<?php echo $logo; ?>.<?php echo in_array($logo, ['google', 'claude'], true) ? 'png' : 'svg'; ?>" alt="<?php echo $isCopy ? '' : htmlspecialchars($brandName, ENT_QUOTES, 'UTF-8') . ' logo'; ?>" width="28" height="28" loading="lazy" decoding="async"> <?php echo $brandName; ?><?php echo $suffix !== '' ? ' <span>' . $suffix . '</span>' : ''; ?></div>
+                    <div><img src="/images/brands/<?php echo $logo; ?>.<?php echo in_array($logo, ['google', 'claude', 'semrush'], true) ? 'png' : 'svg'; ?>" alt="<?php echo $isCopy ? '' : htmlspecialchars($brandName, ENT_QUOTES, 'UTF-8') . ' logo'; ?>" width="28" height="28" loading="lazy" decoding="async"> <?php echo $brandName; ?><?php echo $suffix !== '' ? ' <span>' . $suffix . '</span>' : ''; ?></div>
                     <?php endforeach; ?>
                 </div>
                 <?php endforeach; ?>

@@ -505,7 +505,7 @@
         .partner-strip div img { width: 1.6em; height: 1.6em; flex-shrink: 0; object-fit: contain; }
         /* The Claude app icon is a filled tile, so it looks heavier than the open
            logo marks next to it: draw it a little smaller to match their weight. */
-        .partner-strip div img[src$="claude.png"] { width: 1.35em; height: 1.35em; border-radius: 6px; }
+        .partner-strip div img[src$="claude.png"], .partner-strip div img[src$="semrush.png"] { width: 1.35em; height: 1.35em; border-radius: 6px; }
         .partner-strip div:hover { color: var(--navy); transform: translateY(-2px); }
         .partner-strip span { font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
         @keyframes partnerMarquee {

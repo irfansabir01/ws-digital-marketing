@@ -486,6 +486,8 @@
            the pause rules below), then picks back up from the exact same spot. */
         .partner-marquee {
             overflow: hidden; width: 100%;
+            /* room above/below so the hover lift never clips the logos */
+            padding: 10px 0; margin: -10px 0;
             -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
             mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
         }

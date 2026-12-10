@@ -270,7 +270,7 @@ include 'header.php';
         ['meta', 'Meta', 'Business'],
         ['semrush', 'SEMRUSH', ''],
         ['claude', 'CLAUDE', ''],
-        ['shopify', 'shopify', ''],
+        ['shopify', 'shopify', 'Partner'],
     ];
     ?>
     <div class="trusted-strip-wrapper fade-up">

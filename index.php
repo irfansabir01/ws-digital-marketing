@@ -263,23 +263,26 @@ include 'header.php';
     <?php endif; ?>
 
     <!-- TRUSTED STRIP (MARQUEE) -->
+    <?php
+    // [logo file, name, small suffix]. The track holds two identical copies for a seamless loop.
+    $trustedBrands = [
+        ['google', 'Google', 'Partner'],
+        ['meta', 'Meta', 'Business'],
+        ['semrush', 'SEMRUSH', ''],
+        ['claude', 'CLAUDE', ''],
+        ['shopify', 'shopify', ''],
+    ];
+    ?>
     <div class="trusted-strip-wrapper fade-up">
         <div class="partner-marquee">
             <div class="partner-marquee-track">
-                <div class="partner-strip">
-                    <div><i class="fa-brands fa-google" style="color: #4285F4; margin-right: 5px;"></i> Google <span>Partner</span></div>
-                    <div><i class="fa-brands fa-meta" style="color: #0668E1; margin-right: 5px;"></i> Meta <span>Business</span></div>
-                    <div><i class="fa-solid fa-chart-simple" style="color: #F26722; margin-right: 5px;"></i> SEMRUSH</div>
-                    <div><i class="fa-solid fa-brain" style="color: #D97706; margin-right: 5px;"></i> CLAUDE</div>
-                    <div><i class="fa-brands fa-shopify" style="color: #96bf48; margin-right: 5px;"></i> shopify</div>
+                <?php foreach ([false, true] as $isCopy): ?>
+                <div class="partner-strip"<?php echo $isCopy ? ' aria-hidden="true"' : ''; ?>>
+                    <?php foreach ($trustedBrands as [$logo, $brandName, $suffix]): ?>
+                    <div><img src="/images/brands/<?php echo $logo; ?>.svg" alt="<?php echo $isCopy ? '' : htmlspecialchars($brandName, ENT_QUOTES, 'UTF-8') . ' logo'; ?>" width="28" height="28" loading="lazy" decoding="async"> <?php echo $brandName; ?><?php echo $suffix !== '' ? ' <span>' . $suffix . '</span>' : ''; ?></div>
+                    <?php endforeach; ?>
                 </div>
-                <div class="partner-strip" aria-hidden="true">
-                    <div><i class="fa-brands fa-google" style="color: #4285F4; margin-right: 5px;"></i> Google <span>Partner</span></div>
-                    <div><i class="fa-brands fa-meta" style="color: #0668E1; margin-right: 5px;"></i> Meta <span>Business</span></div>
-                    <div><i class="fa-solid fa-chart-simple" style="color: #F26722; margin-right: 5px;"></i> SEMRUSH</div>
-                    <div><i class="fa-solid fa-brain" style="color: #D97706; margin-right: 5px;"></i> CLAUDE</div>
-                    <div><i class="fa-brands fa-shopify" style="color: #96bf48; margin-right: 5px;"></i> shopify</div>
-                </div>
+                <?php endforeach; ?>
             </div>
         </div>
     </div>

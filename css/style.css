@@ -502,6 +502,7 @@
         .partner-strip { display: flex; align-items: center; flex-wrap: nowrap; gap: clamp(40px, 6vw, 90px); padding: 0 clamp(20px, 6vw, 90px); flex-shrink: 0; }
         .partner-strip div { font-size: clamp(1.1rem, 2.5vw, 1.5rem); font-weight: 800; color: #94A3B8; transition: var(--transition-smooth); cursor: default; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
         .partner-strip div i { font-size: 1.2em; }
+        .partner-strip div img { width: 1.5em; height: 1.5em; flex-shrink: 0; }
         .partner-strip div:hover { color: var(--navy); transform: translateY(-2px); }
         .partner-strip span { font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
         @keyframes partnerMarquee {

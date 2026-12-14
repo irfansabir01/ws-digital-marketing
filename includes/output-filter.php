@@ -20,6 +20,9 @@ const SEO_SINGLETON_LD_TYPES = [
     'Article', 'BlogPosting', 'NewsArticle', 'Blog',
 ];
 
+// One business entity, however many of these types it carries.
+const SEO_BUSINESS_LD_TYPES = ['Organization', 'LocalBusiness', 'ProfessionalService'];
+
 function seo_ld_node_types($node): array
 {
     if (!is_array($node) || !isset($node['@type'])) {
@@ -65,10 +68,14 @@ function seo_dedupe_json_ld(string $html): string
             $adminNodes[] = ['b' => $bi, 'n' => $ni, 'types' => seo_ld_node_types($node), 'size' => is_array($node) ? strlen(json_encode($node)) : 0];
         }
     }
-    $identity = ['Organization', 'LocalBusiness', 'ProfessionalService', 'WebSite'];
+    // Organization, LocalBusiness and ProfessionalService are one family (a
+    // ProfessionalService IS a LocalBusiness IS an Organization): Search Console
+    // counts every such node, so one business = one node. WebSite is its own group.
+    $families = [SEO_BUSINESS_LD_TYPES, ['WebSite']];
     $dropNodes = [];
-    foreach ($identity as $t) {
-        $group = array_values(array_filter($adminNodes, function ($x) use ($t) { return in_array($t, $x['types'], true); }));
+    $absorb = [];
+    foreach ($families as $fam) {
+        $group = array_values(array_filter($adminNodes, function ($x) use ($fam) { return array_intersect($fam, $x['types']) !== []; }));
         if (count($group) < 2) {
             continue;
         }
@@ -81,12 +88,38 @@ function seo_dedupe_json_ld(string $html): string
         foreach ($group as $x) {
             if ($x !== $best) {
                 $dropNodes[$x['b'] . ':' . $x['n']] = true;
+                $absorb[$best['b'] . ':' . $best['n']][] = [$x['b'], $x['n']];
             }
         }
     }
     if ($dropNodes) {
+        // Types and missing properties of the dropped duplicates are merged into the kept node.
+        $allNodes = [];
+        foreach ($all as $bi2 => $m2) {
+            if (stripos($m2[1], 'data-origin="code"') === false) {
+                $allNodes[$bi2] = seo_ld_nodes(json_decode(trim($m2[2]), true));
+            }
+        }
+        $merged = [];
+        foreach ($absorb as $key => $list) {
+            [$kb, $kn] = array_map('intval', explode(':', $key));
+            $node = $allNodes[$kb][$kn];
+            $types = seo_ld_node_types($node);
+            foreach ($list as [$db, $dn]) {
+                $dup = $allNodes[$db][$dn];
+                $types = array_merge($types, seo_ld_node_types($dup));
+                foreach ($dup as $k => $v) {
+                    if ($k !== '@type' && $k !== '@id' && !isset($node[$k])) {
+                        $node[$k] = $v;
+                    }
+                }
+            }
+            $types = array_values(array_unique($types));
+            $node['@type'] = count($types) === 1 ? $types[0] : $types;
+            $merged[$key] = $node;
+        }
         $bi = -1;
-        $html = preg_replace_callback($re, function (array $m) use (&$bi, $dropNodes) {
+        $html = preg_replace_callback($re, function (array $m) use (&$bi, $dropNodes, $merged) {
             $bi++;
             if (stripos($m[1], 'data-origin="code"') !== false) {
                 return $m[0];
@@ -94,12 +127,19 @@ function seo_dedupe_json_ld(string $html): string
             $data = json_decode(trim($m[2]), true);
             $nodes = seo_ld_nodes($data);
             $keep = [];
+            $changed = false;
             foreach ($nodes as $ni => $node) {
-                if (!isset($dropNodes[$bi . ':' . $ni])) {
-                    $keep[] = $node;
+                if (isset($dropNodes[$bi . ':' . $ni])) {
+                    $changed = true;
+                    continue;
                 }
+                if (isset($merged[$bi . ':' . $ni])) {
+                    $node = $merged[$bi . ':' . $ni];
+                    $changed = true;
+                }
+                $keep[] = $node;
             }
-            if (count($keep) === count($nodes)) {
+            if (!$changed) {
                 return $m[0];
             }
             if ($keep === []) {
@@ -136,6 +176,12 @@ function seo_dedupe_json_ld(string $html): string
         }
     }
 
+    if (isset($taken['Organization']) || isset($taken['LocalBusiness']) || isset($taken['ProfessionalService'])) {
+        foreach (SEO_BUSINESS_LD_TYPES as $t) {
+            $taken[$t] = true;
+        }
+    }
+
     // Pass 2: filter the code-made blocks (also de-duplicating among themselves).
     return preg_replace_callback($re, function (array $m) use (&$taken) {
         $isCode = stripos($m[1], 'data-origin="code"') !== false;
@@ -163,6 +209,11 @@ function seo_dedupe_json_ld(string $html): string
             }
             foreach ($singles as $t) {
                 $taken[$t] = true;
+                if (in_array($t, SEO_BUSINESS_LD_TYPES, true)) {
+                    foreach (SEO_BUSINESS_LD_TYPES as $bt) {
+                        $taken[$bt] = true;
+                    }
+                }
             }
             $keep[] = $node;
         }

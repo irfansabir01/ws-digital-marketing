@@ -125,6 +125,11 @@ ErrorDocument 404 /not-found.php
     RewriteRule ^ppc/?$ /ppc-advertising [R=301,L]
     RewriteRule ^shopify-development-sydney/?$ /ecommerce [R=301,L]
 
+    # 0.75) Retired WordPress blog posts that are still being crawled (with their
+    #       ?replytocom= comment-reply URLs): one 301 straight to /blog, no chain.
+    #       The trailing "?" drops the query string so ?replytocom=... isn't carried over.
+    RewriteRule ^how-to-increase-your-roi-through-scientific-sem(-2)?/?$ /blog? [R=301,L,NC]
+
     # 0.8) The six Sydney service pages: /seo/sydney, /website-development/sydney, ...
     #      One script (sydney-service.php) renders all of them. A trailing slash is
     #      collapsed to the canonical URL first. The suburb pages under

@@ -6,4 +6,5 @@ require_once __DIR__ . '/includes/seo.php';
 
 header('Content-Type: text/plain; charset=UTF-8');
 $custom = seo_setting('robots_txt');
-echo ($custom !== null && trim($custom) !== '') ? rtrim($custom) . "\n" : seo_default_robots();
+$txt = ($custom !== null && trim($custom) !== '') ? rtrim($custom) . "\n" : seo_default_robots();
+echo seo_robots_with_required($txt);

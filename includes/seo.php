@@ -127,6 +127,54 @@ function seo_setting(string $key, ?string $default = null): ?string
     return array_key_exists($key, $all) ? $all[$key] : $default;
 }
 
+// Cache-busting token for /css and /js files: a hash of the file's CONTENT, so
+// the ?v= value only changes when the file really changes (not on every
+// deploy, which is what the old modified-time value did and what kept making
+// crawlers fetch "new" /js/...?v=... URLs).
+function asset_version(string $relPath): string
+{
+    static $cache = [];
+    if (isset($cache[$relPath])) {
+        return $cache[$relPath];
+    }
+    $file = dirname(__DIR__) . '/' . ltrim($relPath, '/');
+    $hash = is_file($file) ? @md5_file($file) : false;
+    return $cache[$relPath] = $hash ? substr($hash, 0, 10) : '1';
+}
+
+// Rules every robots.txt must carry (also when the text saved in admin -> SEO
+// -> Robots.txt predates them): the old WordPress feed URLs.
+function seo_robots_required_rules(): array
+{
+    return [
+        'Disallow: /feed$',
+        'Disallow: /feed/$',
+        'Disallow: /comments/feed',
+        'Disallow: /*/feed$',
+        'Disallow: /*/feed/$',
+        'Disallow: /tag/*/feed',
+        'Disallow: /product/*/feed',
+    ];
+}
+
+// Adds any missing required rule right after the first "User-agent: *" line
+// (or appends a group when there is none).
+function seo_robots_with_required(string $txt): string
+{
+    $missing = [];
+    foreach (seo_robots_required_rules() as $rule) {
+        if (stripos($txt, $rule) === false) {
+            $missing[] = $rule;
+        }
+    }
+    if (!$missing) {
+        return $txt;
+    }
+    $block = implode("\n", $missing);
+    $out = preg_replace('/^(User-agent:\s*\*[^\S\n]*)$/mi', "$1\n" . $block, $txt, 1, $count);
+    return $count ? $out : rtrim($txt) . "\n\nUser-agent: *\n" . $block . "\n";
+}
+
 function seo_default_robots(): string
 {
     return "User-agent: *\nDisallow: /admin/\nAllow: /\n\nSitemap: " . SEO_SITE_BASE . "/sitemap.xml\n";

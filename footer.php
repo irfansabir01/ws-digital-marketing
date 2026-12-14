@@ -80,10 +80,10 @@
     <!-- Site JS: nav, scroll effects, GSAP animations, and stat counters -- loads and
          runs as soon as gsap/ScrollTrigger are ready, independent of Three.js below.
          .htaccess caches this file for a year as "immutable", so the ?v= query string
-         (the file's own last-modified time) is what actually busts that cache on every
+         (a hash of the file's content) is what actually busts that cache on every
          real edit -- without it, visitors who already loaded the site once would keep
          running the old JS for a full year no matter how many fixes get shipped. -->
-    <script src="/js/main.js?v=<?php echo @filemtime(__DIR__ . '/js/main.js') ?: time(); ?>" defer></script>
+    <script src="/js/main.js?v=<?php echo asset_version('js/main.js'); ?>" defer></script>
 
     <!-- Three.js + the background wallpaper animation are the heaviest, least
          time-critical piece of the page (~600KB, purely decorative), so their
@@ -108,7 +108,7 @@
                 three.src = '/vendor/three-r128/three.min.js';
                 three.onload = function () {
                     var bg = document.createElement('script');
-                    bg.src = '/js/bg-animation.js?v=<?php echo @filemtime(__DIR__ . '/js/bg-animation.js') ?: time(); ?>';
+                    bg.src = '/js/bg-animation.js?v=<?php echo asset_version('js/bg-animation.js'); ?>';
                     document.body.appendChild(bg);
                 };
                 document.body.appendChild(three);

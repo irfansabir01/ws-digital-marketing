@@ -51,6 +51,75 @@ function seo_dedupe_json_ld(string $html): string
         return $html;
     }
 
+    // Pass 0: the admin can add the same business node twice (site-wide schema
+    // plus a per-page one, e.g. two ProfessionalService nodes on the homepage).
+    // Per identity type keep only the fullest admin node (the earliest on a tie).
+    $s = 0;
+    $adminNodes = [];
+    foreach ($all as $bi => $m) {
+        if (stripos($m[1], 'data-origin="code"') !== false) {
+            continue;
+        }
+        $data = json_decode(trim($m[2]), true);
+        foreach (seo_ld_nodes($data) as $ni => $node) {
+            $adminNodes[] = ['b' => $bi, 'n' => $ni, 'types' => seo_ld_node_types($node), 'size' => is_array($node) ? strlen(json_encode($node)) : 0];
+        }
+    }
+    $identity = ['Organization', 'LocalBusiness', 'ProfessionalService', 'WebSite'];
+    $dropNodes = [];
+    foreach ($identity as $t) {
+        $group = array_values(array_filter($adminNodes, function ($x) use ($t) { return in_array($t, $x['types'], true); }));
+        if (count($group) < 2) {
+            continue;
+        }
+        $best = $group[0];
+        foreach ($group as $x) {
+            if ($x['size'] > $best['size']) {
+                $best = $x;
+            }
+        }
+        foreach ($group as $x) {
+            if ($x !== $best) {
+                $dropNodes[$x['b'] . ':' . $x['n']] = true;
+            }
+        }
+    }
+    if ($dropNodes) {
+        $bi = -1;
+        $html = preg_replace_callback($re, function (array $m) use (&$bi, $dropNodes) {
+            $bi++;
+            if (stripos($m[1], 'data-origin="code"') !== false) {
+                return $m[0];
+            }
+            $data = json_decode(trim($m[2]), true);
+            $nodes = seo_ld_nodes($data);
+            $keep = [];
+            foreach ($nodes as $ni => $node) {
+                if (!isset($dropNodes[$bi . ':' . $ni])) {
+                    $keep[] = $node;
+                }
+            }
+            if (count($keep) === count($nodes)) {
+                return $m[0];
+            }
+            if ($keep === []) {
+                return '';
+            }
+            if (isset($data['@graph'])) {
+                $data['@graph'] = $keep;
+            } elseif (array_keys($data) === range(0, count($data) - 1)) {
+                $data = $keep;
+            } else {
+                $data = $keep[0];
+            }
+            $json = str_replace('</', '<\\/', (string) json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+            return '<script' . $m[1] . '>' . $json . '</script>';
+        }, $html) ?? $html;
+        if (!preg_match_all($re, $html, $all, PREG_SET_ORDER)) {
+            return $html;
+        }
+    }
+
     // Pass 1: every singleton type the admin (unmarked blocks) already supplies.
     $taken = [];
     foreach ($all as $m) {

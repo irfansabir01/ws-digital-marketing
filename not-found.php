@@ -11,6 +11,7 @@
 //      Genuinely missing images/CSS/JS still return a plain 404.
 require_once __DIR__ . '/includes/seo.php';
 
+seo_trailing_slash_redirect();
 $requested = (string) ($_SERVER['REQUEST_URI'] ?? '/');
 $path = seo_normalize_path($requested);
 $requestedDirectly = ($_SERVER['REDIRECT_STATUS'] ?? '') !== '404';

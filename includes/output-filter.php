@@ -160,6 +160,20 @@ function seo_fix_contact_anchor(string $html): string
     return str_replace('href="#contact"', 'href="/contact"', $html);
 }
 
+// A link or image whose URL came out as the literal word "null" / "undefined"
+// (an unset value pasted into admin "extra content", for instance) resolves
+// relative to the page and becomes a broken /seo/sydney/null style URL.
+// Links are pointed at "#" (a no-op) and such images are dropped.
+function seo_fix_null_urls(string $html): string
+{
+    if (stripos($html, '"null"') === false && stripos($html, '"undefined"') === false) {
+        return $html;
+    }
+    $html = preg_replace('#(<a\b[^>]*?\bhref=)(["\'])(?:null|undefined)\2#i', '$1$2#$2', $html);
+    $html = preg_replace('#<img\b[^>]*?\bsrc=(["\'])(?:null|undefined)\1[^>]*>#i', '', $html);
+    return $html;
+}
+
 function seo_output_filter(string $html): string
 {
     try {
@@ -168,6 +182,7 @@ function seo_output_filter(string $html): string
         }
         $out = seo_dedupe_json_ld($html);
         $out = seo_fix_contact_anchor($out);
+        $out = seo_fix_null_urls($out);
         $out = seo_add_image_dimensions($out);
         return $out !== '' ? $out : $html;
     } catch (Throwable $e) {

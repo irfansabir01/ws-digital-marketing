@@ -318,7 +318,7 @@ return [
         ],
         [
             'q' => 'Do you work with businesses outside the Shire too?',
-            'a' => 'Yes. We work across Sydney and have SEO pages for many regions, including Western Sydney, the Hills District and the Eastern Suburbs. We only take on one business per service area where there is a direct conflict, so two competing plumbers in the same Shire suburbs would not both be clients.',
+            'a' => 'Yes. We work across Sydney and have SEO pages for many regions, including the Hills District, the Eastern Suburbs and the North Shore. We only take on one business per service area where there is a direct conflict, so two competing plumbers in the same Shire suburbs would not both be clients.',
         ],
     ],
 ];

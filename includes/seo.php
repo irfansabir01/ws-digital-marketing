@@ -263,6 +263,29 @@ function seo_log_404(string $path): void
     }
 }
 
+// Every URL on the site is canonical WITHOUT a trailing slash. .htaccess rule 0.9
+// already 301s /faq/ -> /faq; this is the same rule in PHP so a slash URL can
+// never land on a 404 or a duplicate page even if the web server skips the
+// rewrite. The homepage "/" and the admin panel are left alone; the query
+// string is kept.
+function seo_trailing_slash_redirect(): void
+{
+    if (PHP_SAPI === 'cli' || headers_sent() || ($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
+        return;
+    }
+    $uri = (string) ($_SERVER['REQUEST_URI'] ?? '/');
+    $rawPath = (string) parse_url($uri, PHP_URL_PATH);
+    $trimmed = rtrim($rawPath, '/');
+    if ($trimmed === '' || $trimmed === $rawPath || strpos($trimmed, '/admin') === 0) {
+        return;
+    }
+    $trimmed = '/' . ltrim(preg_replace('#/+#', '/', $trimmed), '/');
+    $query = (string) parse_url($uri, PHP_URL_QUERY);
+    header('Cache-Control: no-cache, must-revalidate');
+    header('Location: ' . SEO_SITE_BASE . $trimmed . ($query !== '' ? '?' . $query : ''), true, 301);
+    exit;
+}
+
 // ------------------------------------------------------------ page context
 
 // Everything the SEO dashboard has configured for the current request: the
@@ -275,6 +298,7 @@ function seo_context(bool $skipRedirect = false): array
     if ($ctx !== null) {
         return $ctx;
     }
+    seo_trailing_slash_redirect();
     $path = seo_normalize_path($_SERVER['REQUEST_URI'] ?? '/');
     $ctx = ['path' => $path, 'page' => null, 'settings' => []];
 

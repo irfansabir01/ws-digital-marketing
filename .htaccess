@@ -123,6 +123,7 @@ ErrorDocument 404 /not-found.php
     #      external links/search listings consolidate onto the one real URL.
     RewriteRule ^web-design/?$ /website-development [R=301,L]
     RewriteRule ^ppc/?$ /ppc-advertising [R=301,L]
+    RewriteRule ^shopify-development-sydney/?$ /ecommerce [R=301,L]
 
     # 0.8) The six Sydney service pages: /seo/sydney, /website-development/sydney, ...
     #      One script (sydney-service.php) renders all of them. A trailing slash is

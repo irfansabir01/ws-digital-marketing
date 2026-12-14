@@ -37,7 +37,7 @@ return [
             'kind' => 'prose',
             'paras' => [
                 'Penrith City Centre, the health and education activity around Kingswood and the visitor economy near the Nepean River create different opportunities for search discovery. A restaurant may need practical dining information and opening hours. A specialist clinic needs trustworthy service explanations and booking details. A business serving industrial premises may need technical capability pages. The content must follow the commercial reality rather than copy a Sydney CBD template.',
-                'Penrith also functions as a gateway to the Blue Mountains and neighbouring Western Sydney communities. A visitor researching activities may start with a broad destination query, while a resident searching for an urgent repair expects immediate service availability. The two journeys have different value and timing. Businesses should separate informational material from transactional pages so customers can reach the correct information without wading through unrelated content.',
+                'Penrith also functions as a gateway to the Blue Mountains and neighbouring communities. A visitor researching activities may start with a broad destination query, while a resident searching for an urgent repair expects immediate service availability. The two journeys have different value and timing. Businesses should separate informational material from transactional pages so customers can reach the correct information without wading through unrelated content.',
                 'The area between Penrith, Jamisontown, Kingswood, Emu Plains and St Marys contains diverse business types. A provider may serve all of them, but that is not permission to manufacture dozens of interchangeable suburb pages. We focus on a coherent core service architecture, supplemented by location information that genuinely helps someone decide where to visit or whether a team can attend.',
             ],
             'subs' => [],
@@ -201,7 +201,7 @@ return [
                 [
                     'title' => 'Penrith as a regional catchment',
                     'paras' => [
-                        'Not every buyer in Penrith lives in the city centre. Businesses may serve nearby areas and travellers moving between Western Sydney and the Blue Mountains. Describe legitimate coverage or visitor catchment plainly. A business near St Marys should not pretend to have a Penrith city-centre office, and a tourism business should give accurate travel information rather than keyword-filled area lists.',
+                        'Not every buyer in Penrith lives in the city centre. Businesses may serve nearby areas and travellers moving between the Hawkesbury, the city and the Blue Mountains. Describe legitimate coverage or visitor catchment plainly. A business near St Marys should not pretend to have a Penrith city-centre office, and a tourism business should give accurate travel information rather than keyword-filled area lists.',
                     ],
                     'icon' => '',
                 ],
@@ -289,8 +289,8 @@ return [
             'a' => 'Yes. Visitors often need practical trip information before booking, while trade customers want service capability, coverage, timing and a quote route. Keyword research should separate these intentions. Both need usable mobile pages, but the page hierarchy, supporting content and conversion measures should reflect the real purchasing journey.',
         ],
         [
-            'q' => 'Should my business target Penrith or all of Western Sydney?',
-            'a' => 'Start with the places you genuinely serve and the customers most likely to convert. A Penrith service page can support precise local enquiries, while broader content may be appropriate if your operations cover more of Western Sydney. Avoid creating overlapping pages for the same service without a meaningful difference in content or audience.',
+            'q' => 'Should my business target Penrith or the wider Sydney region?',
+            'a' => 'Start with the places you genuinely serve and the customers most likely to convert. A Penrith service page can support precise local enquiries, while broader content may be appropriate if your operations cover a wider part of Sydney. Avoid creating overlapping pages for the same service without a meaningful difference in content or audience.',
         ],
         [
             'q' => 'Can local SEO support bookings for an attraction?',

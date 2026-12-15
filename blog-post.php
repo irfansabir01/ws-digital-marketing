@@ -39,8 +39,7 @@ if (!$post && $slug !== '') {
 if (!$post && $slug !== '') {
     require_once __DIR__ . '/includes/seo.php';
     seo_try_redirect(seo_normalize_path($_SERVER['REQUEST_URI'] ?? '/'));
-    seo_log_404(seo_normalize_path($_SERVER['REQUEST_URI'] ?? '/'));
-    seo_smart_redirect('/' . $slug, '/blog');
+    seo_smart_redirect('/' . $slug, '/blog', true);
 }
 
 if (!$post) {

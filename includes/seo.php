@@ -284,9 +284,46 @@ function seo_try_redirect(string $path): void
     exit;
 }
 
-// Records a 404 hit (best-effort) for the dashboard's 404 report.
-function seo_log_404(string $path): void
+// Paths only scanners ask for (this site never had them).
+function seo_is_scanner_path(string $path): bool
 {
+    if (preg_match('#^/(?:\.well-known|apple-app-site-association|assetlinks\.json|api|apis|h5|wap|mobile|app|im|kdata|user|home/index|s1|msg_gateway|checkcode|fepublicinfo|ccb|chatgoofish|cgi-bin|xmlrpc|phpmyadmin|vendor/phpunit|\.env|\.git)(?:[/.?]|$)#i', $path)) {
+        return true;
+    }
+    return (bool) preg_match('#\.(?:php\d?|aspx?|jsp|cgi|env|sql|bak|zip|tar|gz|ini|yml|yaml)$#i', $path);
+}
+
+// Hits that must never reach the admin 404 report:
+//  - opened from the admin panel itself (someone clicking "Open" on a row in
+//    admin -> SEO -> 404 Errors counts the same URL again, so the list fed itself);
+//  - automated scanner probes for things this site never had (/api/..., /h5/,
+//    .well-known/..., apple-app-site-association, *.php/.asp, wp-admin ...), which
+//    are noise, not broken links, and often "refer" to their own URL.
+function seo_is_ignorable_404(string $path): bool
+{
+    $ref = (string) ($_SERVER['HTTP_REFERER'] ?? '');
+    if ($ref !== '') {
+        $refPath = (string) parse_url($ref, PHP_URL_PATH);
+        $refHost = strtolower((string) parse_url($ref, PHP_URL_HOST));
+        $own = ($refHost === 'wsdigitalmarketing.com.au' || $refHost === 'www.wsdigitalmarketing.com.au');
+        if ($own && strpos($refPath, '/admin') === 0) {
+            return true;
+        }
+        if ($own && seo_normalize_path($refPath) === $path) {
+            return true;   // scanner "referring" to the URL it is requesting
+        }
+    }
+    return seo_is_scanner_path($path);
+}
+
+// Records a 404 hit (best-effort) for the dashboard's 404 report. Pass
+// $handled = true when the visitor is being sent to a relevant live page
+// anyway (an admin redirect or a smart 301): that is not a problem to chase.
+function seo_log_404(string $path, bool $handled = false): void
+{
+    if ($handled || seo_is_ignorable_404($path)) {
+        return;
+    }
     $pdo = seo_db();
     if (!$pdo || strlen($path) > 191) {
         return;
@@ -544,9 +581,13 @@ function seo_smart_redirect_target(string $path, string $fallback = '/'): string
 }
 
 // Sends a permanent (301) redirect to the most relevant live page and exits.
-function seo_smart_redirect(string $path, string $fallback = '/'): void
+function seo_smart_redirect(string $path, string $fallback = '/', bool $logMiss = false): void
 {
     $target = seo_smart_redirect_target($path, $fallback);
+    if ($logMiss) {
+        // Only a miss that found nothing relevant (fell back) is worth reporting.
+        seo_log_404(seo_normalize_path($_SERVER['REQUEST_URI'] ?? $path), $target !== $fallback);
+    }
     header('Cache-Control: no-cache, must-revalidate');
     header('Location: ' . SEO_SITE_BASE . $target, true, 301);
     exit;

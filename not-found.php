@@ -18,7 +18,15 @@ $requestedDirectly = ($_SERVER['REDIRECT_STATUS'] ?? '') !== '404';
 
 if (!$requestedDirectly) {
     seo_try_redirect($path);
-    seo_log_404($path);
+
+    // Scanner probes (/api/..., /.well-known/..., *.php ...) get a plain 404, not a
+    // redirect to the homepage, and are never logged.
+    if (seo_is_scanner_path($path)) {
+        http_response_code(404);
+        header('Content-Type: text/plain; charset=UTF-8');
+        echo 'Not found';
+        exit;
+    }
 
     $isAsset = (bool) preg_match('/\.(?:jpe?g|png|gif|webp|avif|svg|ico|css|js|map|woff2?|ttf|eot|mp4|webm|pdf|xml|txt)$/i', $path);
     // Leftover files from the old WordPress site (wp-content uploads etc.)
@@ -32,6 +40,8 @@ if (!$requestedDirectly) {
         // The "Unmatched 404" choice in admin -> SEO -> Site Settings still
         // applies to URLs with no relevant match (default: homepage).
         $target = seo_smart_redirect_target($path, '/');
+        // Logged only when nothing relevant was found (see seo_log_404()).
+        seo_log_404($path, $target !== '/');
         if ($target !== '/' || seo_setting('unmatched_404', 'redirect_home') !== 'show_404') {
             header('Cache-Control: no-cache, must-revalidate');
             header('Location: ' . SEO_SITE_BASE . $target, true, 301);
@@ -39,6 +49,7 @@ if (!$requestedDirectly) {
         }
     }
     if ($isAsset && !$isOldSiteFile) {
+        seo_log_404($path);
         http_response_code(404);
         header('Content-Type: text/plain; charset=UTF-8');
         echo 'Not found';

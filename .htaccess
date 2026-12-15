@@ -130,6 +130,11 @@ ErrorDocument 404 /not-found.php
     #       The trailing "?" drops the query string so ?replytocom=... isn't carried over.
     RewriteRule ^how-to-increase-your-roi-through-scientific-sem(-2)?/?$ /blog? [R=301,L,NC]
 
+    # 0.76) Font Awesome icon fonts asked for at /webfonts/... (a cached/old stylesheet
+    #       path) are served from the real vendor folder instead of 404ing.
+    RewriteCond %{DOCUMENT_ROOT}/vendor/fontawesome-6.4.2/webfonts/$1 -f
+    RewriteRule ^webfonts/([A-Za-z0-9_.-]+)$ vendor/fontawesome-6.4.2/webfonts/$1 [L]
+
     # 0.8) The six Sydney service pages: /seo/sydney, /website-development/sydney, ...
     #      One script (sydney-service.php) renders all of them. A trailing slash is
     #      collapsed to the canonical URL first. The suburb pages under

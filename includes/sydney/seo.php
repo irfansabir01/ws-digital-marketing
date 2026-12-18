@@ -29,6 +29,7 @@ return [
             'title' => 'What Does SEO for a Sydney Business Involve?',
             'kind' => 'prose',
             'paras' => [
+                'Businesses serving the wider region can read our guide to <a href="/seo/sydney/western-sydney">SEO in Western Sydney</a>.',
                 'Search engine optimisation improves the relevance, accessibility and usefulness of a website so potential customers can discover it through unpaid search results. For a Sydney service business, that may involve clearer service pages, a technically sound website, useful local information and a well-managed Google Business Profile. For an online retailer, product categories and commercial search intent often matter more than suburb pages.',
                 'The right starting point depends on the business model. A plumber with a defined service radius needs to explain the jobs undertaken and suburbs covered. An accountant may need separate, authoritative pages for distinct advisory services. A retailer may need customers to navigate hundreds of products without duplicate or confusing pages. A single template cannot solve those different problems.',
                 'SEO also cannot guarantee a first position. Search engines decide rankings, competition changes, and results vary by location, device and query. What a sound programme can offer is a traceable plan, priorities grounded in evidence and reporting that connects organic discovery to business outcomes.',

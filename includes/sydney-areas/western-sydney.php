@@ -14,8 +14,8 @@ return [
     'short' => 'SEO',
     'primary_keyword' => 'seo western sydney',
     'secondary_keywords' => ['seo agency western sydney', 'seo services western sydney', 'seo company western sydney', 'digital marketing western sydney', 'digital marketing agency western sydney', 'marketing agency western sydney', 'local seo western sydney', 'seo expert western sydney'],
-    'meta_title' => 'SEO Western Sydney | Reach Customers in the West',
-    'meta_description' => 'SEO across Western Sydney for trades, clinics, shops and B2B firms. A regional strategy with clearer local pages.',
+    'meta_title' => 'SEO Western Sydney | Local SEO Specialists | W&S',
+    'meta_description' => 'SEO specialists based in Melonba, Western Sydney. Local SEO for Blacktown, Penrith, Parramatta and Hills businesses. Free audit, month-to-month plans.',
     'og_description' => 'SEO across Western Sydney for trades, clinics, shops and B2B firms. Build a regional search strategy with clearer local pages and enquiries.',
     'h1_main' => 'SEO Services in',
     'h1_sub' => 'Western Sydney',
@@ -31,6 +31,16 @@ return [
     'neighbors' => ['blacktown', 'penrith', 'parramatta'],
     'blog' => ['local-seo-wins-for-small-business', 'how-much-does-seo-cost-australia', 'is-seo-worth-it-for-small-business'],
     'sections' => [
+        [
+            'id' => 'western-sydney-seo-specialists-based-in-melonba',
+            'title' => 'Western Sydney SEO specialists, based in Melonba',
+            'kind' => 'prose',
+            'paras' => [
+                'W&amp;S Digital Marketing is an SEO company based in Western Sydney, not a CBD agency covering the west from a distance. We help trades, clinics, retailers and B2B firms in Blacktown, Penrith, Parramatta, Rouse Hill, Marsden Park and the Hills District get found on Google Search and Google Maps, and we report on calls and enquiries, not just rankings.',
+                'Local SEO and Google Business Profile optimisation, service and suburb pages written for real customers, technical fixes, tracking and plain-English monthly reports, on month-to-month plans with no lock-in contracts. <a href="/contact">Get a free Western Sydney SEO audit</a>.',
+            ],
+            'subs' => [],
+        ],
         [
             'id' => 'western-sydney-is-a-region-not-a-single-local-search-result',
             'title' => 'Western Sydney is a region, not a single local search result',
@@ -152,7 +162,7 @@ return [
             'paras' => [
                 'A useful planning sheet lists each physical branch or operating area, the services available there, the customer type and the page that should answer the main question. A multi-site health business may distinguish clinician availability and appointment facilities. A service-area trades company may separate urgent call-outs from scheduled projects. A wholesaler may publish delivery zones and account conditions.',
                 'This matrix gives content editors a practical test for new URLs. If two proposed pages serve the same business need and can offer no distinct evidence, combine the information. If they involve different genuine service arrangements, explain that difference directly. The goal is a navigable website, not the largest possible collection of location names.',
-                'Parramatta service considerations are set out under <a href="/seo/sydney/marsden-park">Marsden Park local SEO</a>.',
+                'Parramatta service considerations are set out under <a href="/seo/sydney/parramatta">Parramatta local SEO</a>.',
             ],
             'subs' => [],
         ],
@@ -187,6 +197,24 @@ return [
             'subs' => [],
         ],
         [
+            'id' => 'seo-packages-for-western-sydney-businesses',
+            'title' => 'SEO packages for Western Sydney businesses',
+            'kind' => 'prose',
+            'paras' => [
+                'Most Western Sydney clients start with a focused local package: one Business Profile, the services that make you money and the suburbs you can actually reach. Larger firms with several branches or a big service area need more pages and technical work. See our <a href="/pricing">SEO packages</a> for typical inclusions, or read <a href="/blog/how-much-does-seo-cost-australia">how much SEO costs in Australia</a> for real price ranges.',
+            ],
+            'subs' => [],
+        ],
+        [
+            'id' => 'why-choose-a-western-sydney-seo-company',
+            'title' => 'Why choose a Western Sydney SEO company?',
+            'kind' => 'prose',
+            'paras' => [
+                'We work from Melonba in Sydney\'s north-west, so Blacktown, Penrith, Rouse Hill and Parramatta are our local market, not a line on a map. That matters for Google Maps work: we know which suburbs your customers search from, which competitors show up in the local pack and what it takes to win calls there.',
+            ],
+            'subs' => [],
+        ],
+        [
             'id' => 'the-regional-page-should-earn-its-place',
             'title' => 'The regional page should earn its place',
             'kind' => 'chapter',
@@ -204,6 +232,16 @@ return [
             'paras' => [
                 'Core work can include service and location mapping, technical URL review, useful regional navigation, accurate business details, relevant service pages and reporting by suitable enquiry type. A company with several real sites might need distinct branch pages. A travelling provider may need only one strong services architecture and an honest explanation of its territory.',
                 'Rather than producing every possible city combination, prioritise the places where customers can be served and the services that create sustainable value. Use evidence from the business and search performance to decide what deserves attention next.',
+            ],
+            'subs' => [],
+        ],
+        [
+            'id' => 'sydney-client-results',
+            'title' => 'Sydney client results',
+            'kind' => 'prose',
+            'paras' => [
+                '<strong>AI Appliance Repairs:</strong> Organic clicks grew from 40 to 524 and search impressions from 614 to 22,400 over six months. The Google Business Profile recorded 425 interactions, including 79 phone calls.',
+                '<strong>Fridge Repair Experts:</strong> 971 organic clicks from 162K impressions in six months, plus 334 Google Business Profile interactions.',
             ],
             'subs' => [],
         ],
@@ -235,6 +273,14 @@ return [
         [
             'q' => 'How can location pages avoid competing with one another?',
             'a' => 'Give each page a clear search intent and a practical user task. Regional pages should explain coverage and guide navigation; suburb pages should answer local operational questions; service pages should explain the work itself. Use consistent internal links and review Search Console queries periodically for unexpected overlap or weak performance.',
+        ],
+            [
+            'q' => 'How much does SEO cost in Western Sydney?',
+            'a' => 'Most local campaigns sit between A$750 and A$1,500 a month; larger multi-area campaigns cost more. We quote after a free audit, and every plan is month to month.',
+        ],
+        [
+            'q' => 'Do you only work with Western Sydney businesses?',
+            'a' => 'No. We are based in Western Sydney and work across Sydney and Australia, but we know the western suburbs best.',
         ],
     ],
 ];

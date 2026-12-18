@@ -36,8 +36,8 @@ $seoCaseStudies = service_page_case_studies('seo', $seoProjectSlugs);
 // Clicks") are combined into one box instead of shown per-business.
 $seoStats = combine_stats(collect_case_study_stats($seoCaseStudies));
 
-$page_title = 'SEO Services Australia | Get Found & Win Leads';
-$page_description = 'Rank higher where your customers search. Technical SEO, local SEO and content that brings real enquiries. Get your free SEO review today.';
+$page_title = 'SEO Services Australia | SEO Agency | W&S Digital';
+$page_description = 'SEO services for Australian businesses: technical SEO, content, ecommerce SEO and AI search with clear monthly reporting. Book a free SEO audit today.';
 $page_no_suffix = true; // the title already carries the brand/keyword, so no auto suffix
 include 'header.php';
 ?>
@@ -46,8 +46,8 @@ include 'header.php';
     <section class="hero" style="padding-bottom: clamp(40px, 8vw, 80px);">
         <div class="container hero-content">
             <span class="eyebrow fade-up">SEARCH ENGINE OPTIMISATION</span>
-            <h1 class="fade-up">HELP MORE CUSTOMERS <br><span class="text-gradient">FIND YOUR BUSINESS.</span></h1>
-            <p class="hero-subtitle fade-up">Make your business easier to discover with technical SEO, local search optimisation and useful content shaped around what your customers are looking for.</p>
+            <h1 class="fade-up">SEO SERVICES <br><span class="text-gradient">AUSTRALIA.</span></h1>
+            <p class="hero-subtitle fade-up">Make your business easier to discover with technical SEO, content and AI search optimisation shaped around what your customers are looking for. For suburb level work, see our <a href="/seo/sydney">local SEO in Sydney</a>.</p>
             <div class="hero-buttons fade-up">
                 <a href="#contact" class="btn-primary">GET MY FREE SEO AUDIT <i class="fa-solid fa-arrow-right" style="margin-left: 5px;"></i></a>
                 <a href="/services" class="btn-secondary">VIEW ALL SERVICES</a>
@@ -68,7 +68,7 @@ include 'header.php';
                     <p>Your customers use search to compare options, find answers and choose businesses. We help your website communicate what you offer, address technical obstacles and build a clearer local presence. Your SEO priorities are shaped around your services, target locations and the customers you want to reach.</p>
                     <ul class="agency-list" style="margin-top: 20px;">
                         <li><i class="fa-solid fa-check"></i> Technical Website Reviews &amp; Improvements</li>
-                        <li><i class="fa-solid fa-check"></i> Local SEO &amp; Google Business Profile Optimisation</li>
+                        <li><i class="fa-solid fa-check"></i> Ecommerce SEO &amp; AI Search Visibility</li>
                         <li><i class="fa-solid fa-check"></i> Search-Focused Content &amp; Relevant Outreach</li>
                     </ul>
                     <a href="#contact" class="btn-primary" style="margin-top: 10px;">Speak With An SEO Strategist</a>
@@ -97,8 +97,8 @@ include 'header.php';
                 </div>
                 <div class="industry-tile">
                     <div class="industry-tile-icon"><i class="fa-solid fa-location-dot"></i></div>
-                    <h3>Local SEO &amp; Maps</h3>
-                    <p>Refine your Google Business Profile, service information and business listings to support discovery in relevant local searches.</p>
+                    <h3>AI Search &amp; Ecommerce SEO</h3>
+                    <p>Optimise product and category pages and build visibility in AI search results, so buyers find you wherever they search. Local work lives on our <a href="/seo/sydney">local SEO in Sydney</a> page.</p>
                 </div>
                 <div class="industry-tile">
                     <div class="industry-tile-icon"><i class="fa-solid fa-link"></i></div>

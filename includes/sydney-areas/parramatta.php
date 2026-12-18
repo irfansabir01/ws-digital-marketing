@@ -36,6 +36,7 @@ return [
             'title' => 'Parramatta has several search markets within one postcode conversation',
             'kind' => 'chapter',
             'paras' => [
+                'Businesses serving the wider region can read our guide to <a href="/seo/sydney/western-sydney">SEO in Western Sydney</a>.',
                 'Parramatta\'s CBD contains office workers comparing professional suppliers, commuters choosing restaurants, residents booking everyday services and visitors organising appointments. The commercial precinct around Parramatta Square is not the same market as healthcare searches around Westmead or an urgent household repair in North Parramatta. The website needs to state which customers it serves and why its offer fits their situation.',
                 'A simple city-name strategy often misses the deciding detail. An accountant might be evaluated on specialist capability; a restaurant on food, opening hours and reservations; a repairer on arrival coverage and scope. Search pages should reflect those criteria. Geographic context earns its place only where it reduces confusion for the customer.',
             ],

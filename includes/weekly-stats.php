@@ -65,8 +65,10 @@ function parse_weekly_number(?string $v): ?float
 function format_weekly_value(string $metric, float $v): string
 {
     $abs = abs($v);
-    if ($abs < 10000) {
+    if ($abs < 1000) {
         $text = number_format($v, $v == floor($v) ? 0 : 2);
+    } elseif ($abs < 10000) {
+        $text = rtrim(rtrim(number_format($v / 1000, 2, '.', ''), '0'), '.') . 'K';
     } elseif ($abs < 1000000) {
         $text = rtrim(rtrim(number_format($v / 1000, 1, '.', ''), '0'), '.') . 'K';
     } else {

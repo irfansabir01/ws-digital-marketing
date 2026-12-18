@@ -221,14 +221,11 @@ include 'header.php';
                 <p style="color: rgba(255,255,255,0.75); margin-top: 10px;"><?php echo htmlspecialchars($weekly['latest_period'], ENT_QUOTES, 'UTF-8'); ?></p>
             </div>
             <div class="stats-4-grid" style="margin-bottom: clamp(50px, 7vw, 80px);">
-                <?php foreach ($weeklyLatestBoxes as [$value, $label, $change]): ?>
+                <?php foreach ($weeklyLatestBoxes as [$value, $label]): ?>
                 <div class="stat-box">
                     <div class="stat-icon"><i class="fa-solid fa-calendar-week"></i></div>
                     <h3><?php echo htmlspecialchars($value, ENT_QUOTES, 'UTF-8'); ?></h3>
                     <p><?php echo htmlspecialchars($label, ENT_QUOTES, 'UTF-8'); ?></p>
-                    <?php if ($change !== null): ?>
-                    <p style="margin-top: 8px; color: <?php echo $change >= 0 ? '#4ade80' : '#f87171'; ?>; text-transform: none; letter-spacing: normal;"><i class="fa-solid <?php echo $change >= 0 ? 'fa-arrow-trend-up' : 'fa-arrow-trend-down'; ?>"></i> <?php echo ($change >= 0 ? '+' : '') . htmlspecialchars(number_format($change, 1), ENT_QUOTES, 'UTF-8'); ?>% vs previous week</p>
-                    <?php endif; ?>
                 </div>
                 <?php endforeach; ?>
             </div>

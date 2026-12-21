@@ -199,6 +199,38 @@ Easy Content Management for the Team
 Scalable Platform for Future Growth
 SERVICES_LIST,
         ],
+        'scarlet-homes' => [
+            'name' => 'Scarlet Homes',
+            'slug' => 'scarlet-homes',
+            'tag' => 'Home Building',
+            'image_path' => '/images/case-studies/scarlet-homes-case-study.webp',
+            'image_alt' => 'Scarlet Homes, custom home builder in Hornsby, Sydney',
+            'meta_title' => 'Scarlet Homes Case Study | SEO for a Sydney Home Builder – WS Digital',
+            'meta_description' => 'How WS Digital Marketing built a search marketing strategy for Scarlet Homes, a Hornsby custom home builder, to grow local visibility and quality enquiries.',
+            'no_suffix' => true,
+            'summary' => <<<'SUMMARY_HTML'
+<p>Scarlet Homes is a Sydney custom home builder based in Hornsby, specialising in single and double-storey homes with granny flats, duplex construction and knockdown rebuilds. The objective of this project was to build a strong online presence that helps homeowners across Hornsby and greater Sydney find Scarlet Homes, understand its services and get in touch with confidence.</p>
+<p>A professional search marketing strategy was developed to strengthen the Scarlet Homes brand online, increase visibility and generate quality enquiries from homeowners planning their next build.</p>
+
+<h3>How We Work</h3>
+<p>Our team works closely with Scarlet Homes to understand its builds, its customers and the suburbs it serves. Each service, from duplexes to knockdown rebuilds and granny flats, is presented clearly so homeowners can quickly find the right build for their family and their block.</p>
+<p>Special attention is given to local visibility, mobile experience and a clear path from first visit to enquiry, so homeowners can easily explore the builds on offer and get in touch on any device.</p>
+<p>The project combines search best practices with a consistent, results-focused approach to support long-term growth for Scarlet Homes.</p>
+
+<h3>Results &amp; Outcomes</h3>
+<p>The project gives Scarlet Homes a professional, trusted online presence that reflects the quality of its homes. Stronger visibility helps more homeowners discover the business, feel confident in the brand and take the next step towards their new home.</p>
+<p>By combining search expertise with a focus on quality leads, the website serves as a reliable platform for business growth. Live results are shown below and updated as the project progresses.</p>
+SUMMARY_HTML,
+            'services' => <<<'SERVICES_LIST'
+Custom SEO Strategy for a Sydney Home Builder
+Local Search Visibility Across Hornsby & Sydney
+Clear Service Pages for Every Build Type
+Strong Presence in AI Search Results
+Optimised Local Business Listing
+Lead-Focused User Journey
+Ongoing Performance Tracking
+SERVICES_LIST,
+        ],
     ];
 }
 

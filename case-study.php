@@ -127,7 +127,7 @@ $page_og_image = $study['image_path'] ?? '';
 // The summary field allows HTML (edited via the admin panel), so the meta
 // description -- which must be plain text -- strips tags rather than
 // echoing the markup itself.
-$page_description = ($study['meta_description'] ?? '') !== '' ? $study['meta_description'] : trim(strip_tags($study['summary']));
+$page_description = ($study['meta_description'] ?? '') !== '' ? $study['meta_description'] : trim(strip_tags((string) $study['summary']));
 
 // Click-through-optimised title + description for the known case studies
 // (includes/case-study-meta.php); the brand is already in the title.
@@ -387,7 +387,7 @@ include 'header.php';
                     </div>
                     <div class="case-content">
                         <div>
-                            <p><?php echo htmlspecialchars(strip_tags($item['summary']), ENT_QUOTES, 'UTF-8'); ?></p>
+                            <p><?php echo htmlspecialchars(strip_tags((string) $item['summary']), ENT_QUOTES, 'UTF-8'); ?></p>
                         </div>
                         <div>
                             <a href="/case-studies/<?php echo htmlspecialchars($moreSlug, ENT_QUOTES, 'UTF-8'); ?>" class="service-link" aria-label="View Details &ndash; <?php echo htmlspecialchars($item['name'], ENT_QUOTES, 'UTF-8'); ?>">View Details <i class="fa-solid fa-arrow-right"></i></a>

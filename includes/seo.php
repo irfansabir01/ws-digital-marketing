@@ -177,7 +177,58 @@ function seo_robots_with_required(string $txt): string
 
 function seo_default_robots(): string
 {
-    return "User-agent: *\nDisallow: /admin/\nAllow: /\n\nSitemap: " . SEO_SITE_BASE . "/sitemap.xml\n";
+    // The approved robots.txt (Google + AI/GEO crawlers). Served by robots.php.
+    return <<<'TXT'
+# robots.txt for https://wsdigitalmarketing.com.au
+# One sitemap, and an AI-readable site guide at /llms.txt.
+
+# ---------------------------------------------------------------
+# Search engines and everyone else
+# ---------------------------------------------------------------
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /cache-reset.php
+Disallow: /*?replytocom=
+# Old WordPress feed URLs (the site no longer has feeds)
+Disallow: /feed$
+Disallow: /feed/$
+Disallow: /comments/feed
+Disallow: /*/feed$
+Disallow: /*/feed/$
+Disallow: /tag/*/feed
+Disallow: /product/*/feed
+
+# ---------------------------------------------------------------
+# AI search and answer engines (GEO): explicitly welcome, so the
+# business can be cited in ChatGPT, Perplexity, Claude, Gemini,
+# Copilot and Apple Intelligence answers. A bot-specific group
+# replaces the group above, so the private paths are repeated.
+# ---------------------------------------------------------------
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: Amazonbot
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /admin/
+Disallow: /cache-reset.php
+
+# Aggressive scraper that ignores crawl etiquette
+User-agent: Bytespider
+Disallow: /
+
+TXT
+        . "\nSitemap: " . SEO_SITE_BASE . "/sitemap.xml\n";
 }
 
 // ----------------------------------------------------------- JSON-LD / HTML
@@ -294,6 +345,14 @@ function seo_is_scanner_path(string $path): bool
     return (bool) preg_match('#\.(?:php\d?|aspx?|jsp|cgi|env|sql|bak|zip|tar|gz|ini|yml|yaml)$#i', $path);
 }
 
+// Paths of the previous WordPress site (wp-content uploads, wp-json, feeds,
+// category/tag/author/date archives, ?p= style posts...). Search engines and old
+// backlinks keep asking for them for months; they are expected, not broken links.
+function seo_is_legacy_wp_path(string $path): bool
+{
+    return (bool) preg_match('#^/(?:wp-[a-z-]+|xmlrpc|feed|comments/feed|category|tag|author|page/\d+|\d{4}/\d{2}(?:/|$)|\d{4}/?$|product-category|product-tag|attachment|embed|trackback)(?:[/.?]|$)|/(?:feed|trackback|embed)/?$#i', $path);
+}
+
 // Hits that must never reach the admin 404 report:
 //  - opened from the admin panel itself (someone clicking "Open" on a row in
 //    admin -> SEO -> 404 Errors counts the same URL again, so the list fed itself);
@@ -314,7 +373,7 @@ function seo_is_ignorable_404(string $path): bool
             return true;   // scanner "referring" to the URL it is requesting
         }
     }
-    return seo_is_scanner_path($path);
+    return seo_is_scanner_path($path) || seo_is_legacy_wp_path($path);
 }
 
 // Records a 404 hit (best-effort) for the dashboard's 404 report. Pass

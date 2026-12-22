@@ -7,7 +7,7 @@ seo_require_tables();
 $pdo = get_db();
 
 $saved = seo_setting('robots_txt');
-$content = ($saved !== null && trim($saved) !== '') ? $saved : seo_default_robots();
+$content = seo_default_robots();   // robots.txt is managed in code now (see robots.php)
 
 // A "Disallow: /" that applies to every crawler would remove the whole site from Google.
 function robots_blocks_everything(string $txt): bool
@@ -60,8 +60,7 @@ include __DIR__ . '/includes/layout-header.php';
 flash_render();
 ?>
 <div class="help-box">
-    This is the live file at <a href="/robots.txt" target="_blank" rel="noopener"><?php echo h(SEO_SITE_BASE); ?>/robots.txt</a>. Changes apply immediately.
-    <code>Disallow</code> stops well-behaved crawlers fetching a path (it does <em>not</em> remove an already-indexed page &mdash; use <strong>noindex</strong> in Pages SEO for that).
+    This is the live file at <a href="/robots.txt" target="_blank" rel="noopener"><?php echo h(SEO_SITE_BASE); ?>/robots.txt</a>. It is now managed in the website code (Google + AI/GEO crawler rules), so it is shown here for reference only &mdash; saving in this box no longer changes the live file. To change a rule, ask the developer.
 </div>
 <?php foreach ($warnings as $w): ?><div class="alert alert-warning"><?php echo $w; ?></div><?php endforeach; ?>
 
@@ -69,13 +68,13 @@ flash_render();
     <form method="post" class="admin-form">
         <?php echo csrf_field(); ?>
         <label for="robots_txt">robots.txt</label>
-        <textarea id="robots_txt" name="robots_txt" class="mono tall" rows="16" spellcheck="false"><?php echo h($content); ?></textarea>
+        <textarea id="robots_txt" name="robots_txt" class="mono tall" rows="30" spellcheck="false" readonly><?php echo h($content); ?></textarea>
         <div class="hint">Example rules: <code>User-agent: *</code> &middot; <code>Disallow: /private/</code> &middot; <code>Allow: /</code> &middot; <code>Sitemap: <?php echo h(SEO_SITE_BASE); ?>/sitemap.xml</code></div>
         <?php if (robots_blocks_everything($content)): ?>
             <label class="check"><input type="checkbox" name="confirm_block" value="1"> I understand this blocks the whole site from search engines</label>
         <?php endif; ?>
         <div style="margin-top:20px; display:flex; gap:10px;">
-            <button type="submit" class="btn btn-primary">Save robots.txt</button>
+            
             <?php if ($saved !== null && trim($saved) !== ''): ?>
                 <button type="submit" name="action" value="reset" class="btn btn-danger" onclick="return confirm('Replace the file with the default rules?');">Reset to default</button>
             <?php endif; ?>

@@ -28,6 +28,16 @@ if (!$requestedDirectly) {
         exit;
     }
 
+    // The previous WordPress site's technical URLs (wp-content, wp-json, wp-admin,
+    // feeds, xmlrpc ...) are gone for good: 410 Gone, so search engines drop them
+    // quickly. Never logged (see seo_is_legacy_wp_path()).
+    if (preg_match('#^/(?:wp-[a-z-]+|xmlrpc|feed|comments/feed)(?:[/.?]|$)|/(?:feed|trackback|embed)/?$#i', $path)) {
+        http_response_code(410);
+        header('Content-Type: text/plain; charset=UTF-8');
+        echo 'Gone';
+        exit;
+    }
+
     $isAsset = (bool) preg_match('/\.(?:jpe?g|png|gif|webp|avif|svg|ico|css|js|map|woff2?|ttf|eot|mp4|webm|pdf|xml|txt)$/i', $path);
     // Leftover files from the old WordPress site (wp-content uploads etc.)
     // and old sitemap URLs are treated as pages, not broken assets: they get

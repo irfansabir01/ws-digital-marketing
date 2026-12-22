@@ -17,6 +17,14 @@ require_once __DIR__ . '/includes/site-pages.php';
 require_once __DIR__ . '/includes/seo.php';
 require_once __DIR__ . '/includes/blog-slugs.php';
 
+// Only ONE sitemap URL exists: /sitemap.xml. Reached any other way (/sitemap,
+// /sitemap.php), send a 301 there so crawlers never see two copies.
+$sitemapReqPath = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
+if (PHP_SAPI !== 'cli' && is_string($sitemapReqPath) && $sitemapReqPath !== '/sitemap.xml') {
+    header('Location: https://wsdigitalmarketing.com.au/sitemap.xml', true, 301);
+    exit;
+}
+
 header('Content-Type: application/xml; charset=UTF-8');
 // Always built fresh: stop the web server's page cache (LiteSpeed on Hostinger),
 // a CDN or a browser from serving an old copy.

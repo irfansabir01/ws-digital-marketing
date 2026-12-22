@@ -52,25 +52,58 @@ try {
     $excluded = [];
 }
 
-// <lastmod> of a static page = when its own source file last changed.
-function sitemap_page_mtime(string $path): int
+// <lastmod> of a static page = when its own source file's content last changed.
+// File times on the server are only the FTP upload time, so the content hash is
+// compared with a git-derived baseline (includes/sitemap-lastmod-seed.php); a
+// changed file gets the date it was first seen changed, remembered in a small
+// cache file.
+function sitemap_page_source(string $path): string
 {
     $root = __DIR__;
     if ($path === '/') {
-        $file = $root . '/index.php';
-    } elseif ($path === '/llms.txt') {
-        $file = $root . '/llms.php';
-    } elseif (preg_match('#^/seo/sydney/([a-z-]+)$#', $path, $m)) {
-        $file = $root . '/includes/sydney-areas/' . $m[1] . '.php';
-    } elseif (preg_match('#^/website-development/sydney/([a-z-]+)$#', $path, $m)) {
-        $file = $root . '/includes/webdesign-areas/' . $m[1] . '.php';
-    } elseif (preg_match('#^/([a-z-]+)/sydney$#', $path, $m)) {
-        $file = $root . '/includes/sydney/' . $m[1] . '.php';
-    } else {
-        $file = $root . $path . '.php';
+        return $root . '/index.php';
     }
-    $t = is_file($file) ? @filemtime($file) : false;
-    return $t ?: time();
+    if ($path === '/llms.txt') {
+        return $root . '/llms.php';
+    }
+    if (preg_match('#^/seo/sydney/([a-z-]+)$#', $path, $m)) {
+        return $root . '/includes/sydney-areas/' . $m[1] . '.php';
+    }
+    if (preg_match('#^/website-development/sydney/([a-z-]+)$#', $path, $m)) {
+        return $root . '/includes/webdesign-areas/' . $m[1] . '.php';
+    }
+    if (preg_match('#^/([a-z-]+)/sydney$#', $path, $m)) {
+        return $root . '/includes/sydney/' . $m[1] . '.php';
+    }
+    return $root . $path . '.php';
+}
+
+function sitemap_page_mtime(string $path): int
+{
+    static $seed = null, $cache = null, $dirty = false;
+    $cacheFile = rtrim(sys_get_temp_dir(), '/\\') . '/ws-sitemap-lastmod-' . md5(__DIR__) . '.json';
+    if ($seed === null) {
+        $seed = is_file(__DIR__ . '/includes/sitemap-lastmod-seed.php') ? (include __DIR__ . '/includes/sitemap-lastmod-seed.php') : [];
+        $cache = is_file($cacheFile) ? (json_decode((string) @file_get_contents($cacheFile), true) ?: []) : [];
+        register_shutdown_function(function () use (&$cache, &$dirty, $cacheFile) {
+            if ($dirty) {
+                @file_put_contents($cacheFile, json_encode($cache), LOCK_EX);
+            }
+        });
+    }
+    $file = sitemap_page_source($path);
+    if (!is_file($file)) {
+        return time();
+    }
+    $hash = md5_file($file);
+    if (isset($seed[$path]) && $seed[$path][0] === $hash) {
+        return strtotime($seed[$path][1]) ?: time();
+    }
+    if (!isset($cache[$path]) || $cache[$path][0] !== $hash) {
+        $cache[$path] = [$hash, time()];
+        $dirty = true;
+    }
+    return (int) $cache[$path][1];
 }
 
 function sitemap_iso(?int $time): string

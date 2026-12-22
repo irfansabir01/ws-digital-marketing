@@ -25,34 +25,13 @@ try {
     $post = null;
 }
 
-// An old or hand-written link to a post whose slug has since changed (e.g.
-// re-saved from the admin with a new title): if exactly one published post
-// starts with the same first few words, send visitors there permanently
-// instead of showing "Not Found".
-$requestedPath = '/blog/' . $publicSlug;
-if (!$post && $slug !== '' && !in_array($publicSlug, BLOG_SLUG_PUBLIC, true)) {
-    $leadWords = implode('-', array_slice(explode('-', $slug), 0, 4));
-    try {
-        $stmt = get_db()->prepare('SELECT slug FROM blog_posts WHERE is_published = 1 AND slug LIKE ?');
-        $stmt->execute([str_replace(['%', '_'], ['\\%', '\\_'], $leadWords) . '%']);
-        $matches = $stmt->fetchAll(PDO::FETCH_COLUMN);
-    } catch (PDOException $e) {
-        $matches = [];
-    }
-    $dest = count($matches) === 1 ? (blog_old_to_public()[$matches[0]] ?? $matches[0]) : '';
-    if ($dest !== '' && $dest !== $publicSlug) {
-        header('Location: /blog/' . rawurlencode($dest), true, 301);
-        exit;
-    }
-}
-
-// Still no match: an admin redirect for this exact URL wins first, then a
-// permanent (301) redirect to the most relevant live page, falling back to
-// /blog -- a removed URL should never be left as a 404.
+// No post with this address: an admin -> SEO -> Redirects entry for this exact URL
+// still applies, otherwise it is a real 404 (below). Nothing is guessed or sent to
+// a "similar" page or to /blog.
 if (!$post && $slug !== '') {
     require_once __DIR__ . '/includes/seo.php';
     seo_try_redirect(seo_normalize_path($_SERVER['REQUEST_URI'] ?? '/'));
-    seo_smart_redirect('/' . $slug, '/blog', true);
+    seo_log_404(seo_normalize_path($_SERVER['REQUEST_URI'] ?? '/'));
 }
 
 if (!$post) {

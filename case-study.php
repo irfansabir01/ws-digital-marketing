@@ -14,13 +14,13 @@ try {
     $study = null;
 }
 
-// Still no match: an admin redirect for this exact URL wins first, then a
-// permanent (301) redirect to the most relevant live page, falling back to
-// /case-studies -- a removed URL should never be left as a 404.
+// No case study with this address: an admin -> SEO -> Redirects entry for this exact
+// URL still applies, otherwise it is a real 404 (below). Nothing is guessed or sent
+// to a "similar" page or to /case-studies.
 if (!$study && $slug !== '') {
     require_once __DIR__ . '/includes/seo.php';
     seo_try_redirect(seo_normalize_path($_SERVER['REQUEST_URI'] ?? '/'));
-    seo_smart_redirect('/' . $slug, '/case-studies', true);
+    seo_log_404(seo_normalize_path($_SERVER['REQUEST_URI'] ?? '/'));
 }
 
 if (!$study) {

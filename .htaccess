@@ -37,6 +37,12 @@ AddCharset UTF-8 .txt .md .json
     Header always set X-Content-Type-Options "nosniff"
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # HSTS: browsers use https:// for this domain for a year. (No includeSubDomains
+    # or preload on purpose.) Only sent over https, which the rules below enforce.
+    Header always set Strict-Transport-Security "max-age=31536000"
+    # Do not announce the PHP version.
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
     <FilesMatch "\.(css|js|webp|png|jpe?g|svg|ico|woff2?|ttf)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
@@ -55,16 +61,25 @@ AddCharset UTF-8 .txt .md .json
 </IfModule>
 
 # === Missing pages: handled by not-found.php ===
-# Any URL that doesn't match a real file or route goes to not-found.php,
-# which (1) applies any redirect set up in admin -> SEO -> Redirects,
-# (2) logs the miss for admin -> SEO -> 404 Errors, and (3) then, by
-# default, sends the visitor to the homepage exactly as before -- or shows a
-# real 404 page if "Unmatched 404" is switched to that in Site Settings.
-# This only fires for genuine server-level 404s -- the dedicated "Not Found"
-# pages blog-post.php and case-study.php render for an unknown slug are full
-# responses those scripts generate themselves, so they're unaffected (they
-# still honour redirects, through header.php).
+# Any URL that doesn't match a real file or route goes to not-found.php, which
+# (1) applies any redirect set up in admin -> SEO -> Redirects, (2) 301s the few
+# retired URLs listed in includes/seo.php (/about-us, /contact-us, /shop ...),
+# (3) answers 410 Gone for old WordPress / shop URLs, and (4) otherwise returns a
+# real 404 status with the "Page Not Found" page (and logs it for admin -> SEO ->
+# 404 Errors). Missing URLs are never redirected to the homepage or a similar page.
+# The "Not Found" pages blog-post.php and case-study.php render for an unknown
+# slug are full 404 responses those scripts generate themselves.
 ErrorDocument 404 /not-found.php
+# 410 Gone (old WordPress / shop URLs, see the rules below): a plain "Gone".
+ErrorDocument 410 "Gone"
+
+# === Security: the database config is never served to a browser ===
+# /config and /config.php used to answer 200 with an empty page. Now they are
+# refused (403). The site's own PHP files still include config.php from disk as
+# before -- this only stops requests that come in over the web.
+<FilesMatch "^config(\.sample)?\.php$">
+    Require all denied
+</FilesMatch>
 
 # === Security: block direct download of the raw SQL import file ===
 # database.sql only needs to exist here long enough to import through
@@ -104,6 +119,22 @@ ErrorDocument 404 /not-found.php
     #       duplicate-content copy of the site.
     RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
     RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+    # -0.2) Old WordPress / WooCommerce URLs this site never had and will not have
+    #       again answer 410 Gone straight away (one hop, no redirect first):
+    #       /wp-content/*, /wp-includes/*, /wp-admin/*, /wp-login.php, /xmlrpc.php,
+    #       /product/*, /cart, /my-account, /hello-world, /sample-page, /tag/*,
+    #       /category/*, /comments/feed. None of these is a route of the current site.
+    #       (not-found.php also answers 410 for them and for the other old wp-* and feed
+    #       URLs, as a second line of defence.)
+    RewriteRule ^(?:wp-content|wp-includes|wp-admin)(?:/|$) - [G,L]
+    RewriteRule ^(?:wp-login|xmlrpc)\.php$ - [G,L]
+    RewriteRule ^(?:product|tag|category)(?:/|$) - [G,L]
+    RewriteRule ^(?:cart|my-account|hello-world|sample-page)/?$ - [G,L]
+    RewriteRule ^comments/feed(?:/|$) - [G,L]
+
+    # -0.1) /config and /config.php: refused (see the FilesMatch block near the top).
+    RewriteRule ^config(?:\.php)?$ - [F,L]
 
     # 0) The homepage is canonically "/" -- collapse both "/index" and
     #    "/index.php" straight to it instead of leaving "/index" as a second,

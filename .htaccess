@@ -128,7 +128,7 @@ ErrorDocument 410 "Gone"
     #       (not-found.php also answers 410 for them and for the other old wp-* and feed
     #       URLs, as a second line of defence.)
     RewriteRule ^(?:wp-content|wp-includes|wp-admin)(?:/|$) - [G,L]
-    RewriteRule ^(?:wp-login|xmlrpc)\.php$ - [G,L]
+    RewriteRule ^(?:wp-login|xmlrpc)(?:\.php)?/?$ - [G,L]
     RewriteRule ^(?:product|tag|category)(?:/|$) - [G,L]
     RewriteRule ^(?:cart|my-account|hello-world|sample-page)/?$ - [G,L]
     RewriteRule ^comments/feed(?:/|$) - [G,L]

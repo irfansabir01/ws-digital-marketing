@@ -64,7 +64,7 @@ flash_render();
 ?>
 <div class="help-box">
     <strong>sitemap.xml</strong> is generated live from your pages, case studies and published blog posts &mdash; new ones appear automatically.
-    Use the table to leave a page out, or change its priority / change frequency. Pages set to <strong>noindex</strong> are always left out.
+    Use the table to leave a page out. Priority and change frequency are set automatically (home 1.0, pages 0.8, recent posts 0.8, older posts and case studies 0.64; <em>changefreq</em> is no longer output) &mdash; changing them here has no effect. Pages set to <strong>noindex</strong> are always left out.
     View it at <a href="/sitemap.xml" target="_blank" rel="noopener"><?php echo h(SEO_SITE_BASE); ?>/sitemap.xml</a> &middot; <strong><?php echo $included; ?></strong> of <?php echo count($entries); ?> URLs are currently included.
     To get new pages crawled faster, submit the sitemap in Google Search Console &rarr; Sitemaps.
 </div>

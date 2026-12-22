@@ -10,6 +10,7 @@
 // and blog posts are pulled live from the database, so new ones appear here
 // automatically with nothing to edit.
 require_once __DIR__ . '/includes/seo.php';
+require_once __DIR__ . '/includes/blog-slugs.php';
 
 header('Content-Type: text/plain; charset=UTF-8');
 header('Cache-Control: public, max-age=3600');
@@ -169,8 +170,8 @@ $updated = date('Y-m-d');
 ## Blog
 
 - [Blog](<?php echo $base; ?>/blog): Digital marketing, SEO and advertising guides for Australian businesses.
-<?php foreach ($blogPosts as $post): $desc = llms_short((string) ($post['excerpt'] ?? '')); ?>
-- [<?php echo llms_line($post['title']); ?>](<?php echo $base . '/blog/' . rawurlencode($post['slug']); ?>)<?php echo $desc !== '' ? ': ' . $desc : ''; ?>
+<?php foreach ($blogPosts as $post): if (isset(BLOG_SLUG_ALIASES[$post['slug']])) continue; $desc = llms_short((string) ($post['excerpt'] ?? '')); ?>
+- [<?php echo llms_line($post['title']); ?>](<?php echo $base . '/blog/' . rawurlencode(blog_public_slug($post['slug'])); ?>)<?php echo $desc !== '' ? ': ' . $desc : ''; ?>
 
 <?php endforeach; ?>
 

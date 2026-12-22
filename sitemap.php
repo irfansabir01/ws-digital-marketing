@@ -6,6 +6,7 @@
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/includes/site-pages.php';
 require_once __DIR__ . '/includes/seo.php';
+require_once __DIR__ . '/includes/blog-slugs.php';
 
 header('Content-Type: application/xml; charset=UTF-8');
 // Always build from the live database: stop the web server's page cache
@@ -79,7 +80,7 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
         <priority><?php echo htmlspecialchars(sitemap_value($seoOverrides, $csPath, 'sitemap_priority', '0.7'), ENT_QUOTES, 'UTF-8'); ?></priority>
     </url>
 <?php endforeach; ?>
-<?php foreach ($blogPosts as $post): $postPath = '/blog/' . $post['slug']; if (!sitemap_included($seoOverrides, $postPath)) continue; ?>
+<?php foreach ($blogPosts as $post): if (isset(BLOG_SLUG_ALIASES[$post['slug']])) continue; $postPath = '/blog/' . blog_public_slug($post['slug']); if (!sitemap_included($seoOverrides, $postPath) || !sitemap_included($seoOverrides, '/blog/' . $post['slug'])) continue; ?>
     <url>
         <loc><?php echo htmlspecialchars($base . $postPath, ENT_QUOTES, 'UTF-8'); ?></loc>
         <lastmod><?php echo sitemap_lastmod($post['updated_at'] ?? null); ?></lastmod>

@@ -3,8 +3,19 @@ require_once __DIR__ . '/includes/cta-form-handler.php';
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/includes/blog-seo.php';
 require_once __DIR__ . '/includes/sydney-pages.php';
+require_once __DIR__ . '/includes/blog-slugs.php';
 
 $slug = $_GET['slug'] ?? '';
+// An old long slug (or an old alias) goes to the short primary-keyword URL in
+// ONE 301. A short URL is looked up under the slug the post is stored with.
+$oldToPublic = blog_old_to_public();
+if (isset($oldToPublic[$slug])) {
+    header('Cache-Control: no-cache, must-revalidate');
+    header('Location: /blog/' . rawurlencode($oldToPublic[$slug]), true, 301);
+    exit;
+}
+$publicSlug = $slug;
+$slug = blog_db_slug($slug);
 $post = null;
 try {
     $stmt = get_db()->prepare('SELECT * FROM blog_posts WHERE slug = ? AND is_published = 1');
@@ -18,7 +29,8 @@ try {
 // re-saved from the admin with a new title): if exactly one published post
 // starts with the same first few words, send visitors there permanently
 // instead of showing "Not Found".
-if (!$post && $slug !== '') {
+$requestedPath = '/blog/' . $publicSlug;
+if (!$post && $slug !== '' && !in_array($publicSlug, BLOG_SLUG_PUBLIC, true)) {
     $leadWords = implode('-', array_slice(explode('-', $slug), 0, 4));
     try {
         $stmt = get_db()->prepare('SELECT slug FROM blog_posts WHERE is_published = 1 AND slug LIKE ?');
@@ -27,8 +39,9 @@ if (!$post && $slug !== '') {
     } catch (PDOException $e) {
         $matches = [];
     }
-    if (count($matches) === 1 && $matches[0] !== $slug) {
-        header('Location: /blog/' . rawurlencode($matches[0]), true, 301);
+    $dest = count($matches) === 1 ? (blog_old_to_public()[$matches[0]] ?? $matches[0]) : '';
+    if ($dest !== '' && $dest !== $publicSlug) {
+        header('Location: /blog/' . rawurlencode($dest), true, 301);
         exit;
     }
 }
@@ -96,7 +109,7 @@ try {
 // full 50-60 characters work as the headline in search results.
 $page_no_suffix = true;
 $page_og_image_alt = $postImageAlt;
-$postUrl = SEO_SITE_BASE . '/blog/' . $post['slug'];
+$postUrl = SEO_SITE_BASE . '/blog/' . blog_public_slug($post['slug']);
 $postFaqs = blog_extract_faqs((string) $post['content']);
 $postBody = blog_prepare_content((string) $post['content']);
 $postSchemaImage = seo_abs_url((string) ($post['image_path'] ?: (seo_setting('default_og_image') ?: '/images/logo-ws.webp')));

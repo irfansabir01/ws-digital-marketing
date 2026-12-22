@@ -229,7 +229,8 @@ function seo_clean_extra_html(string $html): string
 
 function seo_redirect_destination(string $to): string
 {
-    return seo_abs_url($to);
+    require_once __DIR__ . '/blog-slugs.php';
+    return blog_slug_rewrite_url(seo_abs_url($to));
 }
 
 // If an active redirect matches $path, sends it (or a 410) and exits.
@@ -396,6 +397,16 @@ function seo_context(bool $skipRedirect = false): array
             $stmt = $pdo->prepare('SELECT * FROM page_seo WHERE path = ? LIMIT 1');
             $stmt->execute([$path]);
             $row = $stmt->fetch();
+            // Title/meta/schema an admin saved for a post under its long URL still apply
+            // to the short /blog/<public-slug> URL.
+            if (!$row && strpos($path, '/blog/') === 0) {
+                require_once __DIR__ . '/blog-slugs.php';
+                $dbPath = '/blog/' . blog_db_slug(substr($path, 6));
+                if ($dbPath !== $path) {
+                    $stmt->execute([$dbPath]);
+                    $row = $stmt->fetch();
+                }
+            }
             $ctx['page'] = $row ?: null;
         } catch (Throwable $e) {
             $ctx['page'] = null;
@@ -583,7 +594,13 @@ function seo_smart_redirect_target(string $path, string $fallback = '/'): string
 // Sends a permanent (301) redirect to the most relevant live page and exits.
 function seo_smart_redirect(string $path, string $fallback = '/', bool $logMiss = false): void
 {
+    require_once __DIR__ . '/blog-slugs.php';
     $target = seo_smart_redirect_target($path, $fallback);
+    $target = blog_slug_rewrite_url($target);
+    // Never send a URL to itself (would loop): a rewritten target equal to the current path falls back.
+    if (seo_normalize_path($target) === seo_normalize_path($_SERVER['REQUEST_URI'] ?? '')) {
+        $target = $fallback;
+    }
     if ($logMiss) {
         // Only a miss that found nothing relevant (fell back) is worth reporting.
         seo_log_404(seo_normalize_path($_SERVER['REQUEST_URI'] ?? $path), $target !== $fallback);

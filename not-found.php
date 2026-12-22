@@ -39,7 +39,8 @@ if (!$requestedDirectly) {
         // industry, blog or case study URLs), otherwise to the homepage.
         // The "Unmatched 404" choice in admin -> SEO -> Site Settings still
         // applies to URLs with no relevant match (default: homepage).
-        $target = seo_smart_redirect_target($path, '/');
+        require_once __DIR__ . '/includes/blog-slugs.php';
+        $target = blog_slug_rewrite_url(seo_smart_redirect_target($path, '/'));
         // Logged only when nothing relevant was found (see seo_log_404()).
         seo_log_404($path, $target !== '/');
         if ($target !== '/' || seo_setting('unmatched_404', 'redirect_home') !== 'show_404') {

@@ -14,6 +14,8 @@
 //
 // Everything is best-effort: on any error the original HTML is returned.
 
+require_once __DIR__ . '/blog-slugs.php';
+
 const SEO_SINGLETON_LD_TYPES = [
     'FAQPage', 'BreadcrumbList', 'Organization', 'LocalBusiness',
     'ProfessionalService', 'WebSite', 'Service', 'ItemList',
@@ -303,6 +305,7 @@ function seo_output_filter(string $html): string
         $out = seo_dedupe_json_ld($html);
         $out = seo_fix_contact_anchor($out);
         $out = seo_fix_null_urls($out);
+        $out = blog_slug_rewrite_html($out);
         $out = seo_add_image_dimensions($out);
         return $out !== '' ? $out : $html;
     } catch (Throwable $e) {

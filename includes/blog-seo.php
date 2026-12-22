@@ -6,6 +6,7 @@
 // content, so the visible FAQ and the FAQPage markup can never disagree, and
 // every post (existing or future) gets the same treatment automatically.
 
+require_once __DIR__ . '/blog-slugs.php';
 require_once __DIR__ . '/seo.php';
 
 function blog_slugify(string $text): string
@@ -162,7 +163,7 @@ function blog_post_schema_tag(array $post, string $url, string $imageUrl, string
 
     $nodes = [
         $article,
-        seo_breadcrumb_schema([['Home', '/'], ['Blog', '/blog'], [$title, '/blog/' . $post['slug']]]),
+        seo_breadcrumb_schema([['Home', '/'], ['Blog', '/blog'], [$title, '/blog/' . blog_public_slug($post['slug'])]]),
     ];
     if ($faqs) {
         $nodes[] = seo_faq_schema($faqs);

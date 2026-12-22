@@ -159,18 +159,25 @@ try {
 // Related blog posts (only those that exist and are published).
 $syPosts = [];
 try {
-    $in = implode(',', array_fill(0, count($sy['blog']), '?'));
+    // The configured slugs may be an old alias or a public short slug: resolve each to the slug the post is stored under.
+    require_once __DIR__ . '/blog-slugs.php';
+    $syBlogSlugs = [];
+    foreach ($sy['blog'] as $b) {
+        $syBlogSlugs[] = blog_db_slug(blog_old_to_public()[$b] ?? $b);
+    }
+    $syBlogSlugs = array_values(array_unique($syBlogSlugs));
+    $in = implode(',', array_fill(0, count($syBlogSlugs), '?'));
     try {
         $st = get_db()->prepare('SELECT title, slug, category, excerpt, image_path, image_alt, created_at FROM blog_posts WHERE is_published = 1 AND slug IN (' . $in . ')');
     } catch (PDOException $ex) {
         $st = get_db()->prepare('SELECT title, slug, category, excerpt, image_path, created_at FROM blog_posts WHERE is_published = 1 AND slug IN (' . $in . ')');
     }
-    $st->execute($sy['blog']);
+    $st->execute($syBlogSlugs);
     $bySlug = [];
     foreach ($st->fetchAll() as $row) {
         $bySlug[$row['slug']] = $row;
     }
-    foreach ($sy['blog'] as $slug) {
+    foreach ($syBlogSlugs as $slug) {
         if (isset($bySlug[$slug])) {
             $syPosts[] = $bySlug[$slug];
         }

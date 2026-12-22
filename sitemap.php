@@ -10,8 +10,8 @@
 //   * blog posts          -- straight from the database (published ones), using the
 //                            short public /blog/<slug> URL
 //   * case studies        -- straight from the database
-// Format: xmlns + xhtml namespace, <loc>, an ISO-8601 <lastmod> and a
-// four-decimal <priority> (no <changefreq>, which Google ignores).
+// Format follows Google's guidance: only <loc> and an accurate ISO-8601 <lastmod>
+// (<priority> and <changefreq> are ignored by Google, so they are not output).
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/includes/site-pages.php';
 require_once __DIR__ . '/includes/seo.php';
@@ -84,16 +84,16 @@ function sitemap_stamp($timestamp): ?int
     return $t ?: null;
 }
 
-$urls = [];   // [path, lastmod unix, priority]
+$urls = [];   // [path, lastmod unix]
 foreach (site_static_pages() as $page) {
     $path = $page['path'];
     if (isset($excluded[$path])) {
         continue;
     }
-    $urls[] = [$path, sitemap_page_mtime($path), $path === '/' ? '1.0000' : '0.8000'];
+    $urls[] = [$path, sitemap_page_mtime($path)];
     if ($path === '/') {
         // the AI-assistant guide sits right after the homepage
-        $urls[] = ['/llms.txt', sitemap_page_mtime('/llms.txt'), '0.8000'];
+        $urls[] = ['/llms.txt', sitemap_page_mtime('/llms.txt')];
     }
 }
 foreach ($blogPosts as $post) {
@@ -105,25 +105,23 @@ foreach ($blogPosts as $post) {
         continue;
     }
     $mod = sitemap_stamp($post['updated_at'] ?? null) ?: $now;
-    // posts touched in the last two weeks are the freshest content: higher priority
-    $urls[] = [$publicPath, $mod, ($now - $mod) <= 14 * 86400 ? '0.8000' : '0.6400'];
+    $urls[] = [$publicPath, $mod];
 }
 foreach ($caseStudies as $cs) {
     $csPath = '/case-studies/' . $cs['slug'];
     if (isset($excluded[$csPath])) {
         continue;
     }
-    $urls[] = [$csPath, sitemap_stamp($cs['updated_at'] ?? null) ?: $now, '0.6400'];
+    $urls[] = [$csPath, sitemap_stamp($cs['updated_at'] ?? null) ?: $now];
 }
 
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 ?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-<?php foreach ($urls as [$path, $mod, $priority]): ?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<?php foreach ($urls as [$path, $mod]): ?>
   <url>
     <loc><?php echo htmlspecialchars($base . $path, ENT_QUOTES, 'UTF-8'); ?></loc>
     <lastmod><?php echo sitemap_iso($mod); ?></lastmod>
-    <priority><?php echo $priority; ?></priority>
   </url>
 <?php endforeach; ?>
 </urlset>

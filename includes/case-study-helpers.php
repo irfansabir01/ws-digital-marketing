@@ -19,6 +19,82 @@ function case_study_tag_has(string $tag, string $keyword): bool
     return false;
 }
 
+// A short plain-text excerpt of a case study's HTML summary for the cards on the
+// Case Studies page, the service pages and the "More client work" rows: tags are
+// removed, entities decoded (so "&amp;" in the stored HTML is NOT escaped a second
+// time when the caller runs htmlspecialchars()), whitespace collapsed, and the text
+// cut at a word boundary at about $max characters. The caller still escapes it.
+function case_study_excerpt($html, int $max = 160): string
+{
+    $text = str_ireplace(['</p>', '</h1>', '</h2>', '</h3>', '</h4>', '</li>', '<br>', '<br/>', '<br />'], ' ', (string) $html);
+    $text = html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $text = trim((string) preg_replace('/\s+/u', ' ', $text));
+    if (mb_strlen($text, 'UTF-8') <= $max) {
+        return $text;
+    }
+    $cut = mb_substr($text, 0, $max, 'UTF-8');
+    $space = mb_strrpos($cut, ' ', 0, 'UTF-8');
+    if ($space !== false && $space > (int) ($max * 0.6)) {
+        $cut = mb_substr($cut, 0, $space, 'UTF-8');
+    }
+    return rtrim($cut, " \t.,;:-\u{2013}\u{2014}") . '…';
+}
+
+// Structured data for a case study page: BreadcrumbList (Home > Case Studies > name)
+// and Article. Printed through $extra_head as code-origin JSON-LD, so a schema typed
+// into admin -> SEO for the same URL still wins (see includes/output-filter.php).
+// Dates are the case study's real created_at / updated_at; a date the database does
+// not hold is left out rather than guessed.
+function case_study_schema_tag(array $study, string $description, string $imageUrl): string
+{
+    require_once __DIR__ . '/seo.php';
+    $url = SEO_SITE_BASE . '/case-studies/' . $study['slug'];
+    $name = html_entity_decode((string) $study['name'], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $logo = __DIR__ . '/../images/logo-ws.webp';
+    $size = is_file($logo) ? @getimagesize($logo) : false;
+    $org = [
+        '@type' => 'Organization',
+        '@id' => SEO_SITE_BASE . '/#organization',
+        'name' => 'W&S Digital Marketing',
+        'url' => SEO_SITE_BASE . '/',
+    ];
+    $logoNode = ['@type' => 'ImageObject', 'url' => SEO_SITE_BASE . '/images/logo-ws.webp'];
+    if ($size) {
+        $logoNode['width'] = $size[0];
+        $logoNode['height'] = $size[1];
+    }
+    $iso = static function ($ts): ?string {
+        $time = $ts ? strtotime((string) $ts) : false;
+        return $time ? date('c', $time) : null;
+    };
+    $published = $iso($study['created_at'] ?? null);
+    $modified = $iso($study['updated_at'] ?? null) ?: $published;
+
+    $article = [
+        '@type' => 'Article',
+        '@id' => $url . '#article',
+        'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $url],
+        'headline' => mb_substr($name, 0, 110, 'UTF-8'),
+        'description' => $description,
+        'inLanguage' => 'en-AU',
+        'author' => $org,
+        'publisher' => $org + ['logo' => $logoNode],
+    ];
+    if ($imageUrl !== '') {
+        $article['image'] = [$imageUrl];
+    }
+    if ($published) {
+        $article['datePublished'] = $published;
+    }
+    if ($modified) {
+        $article['dateModified'] = $modified;
+    }
+    return seo_graph_tag([
+        $article,
+        seo_breadcrumb_schema([['Home', '/'], ['Case Studies', '/case-studies'], [$name, '/case-studies/' . $study['slug']]]),
+    ]);
+}
+
 // Classifies a stat's raw display string so identically-labelled stats only
 // ever get combined when they're actually the same kind of measurement --
 // e.g. "10/18" (a ratio) and "36" (a plain count) might both be labelled

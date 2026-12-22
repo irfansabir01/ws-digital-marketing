@@ -127,7 +127,7 @@ $page_og_image = $study['image_path'] ?? '';
 // The summary field allows HTML (edited via the admin panel), so the meta
 // description -- which must be plain text -- strips tags rather than
 // echoing the markup itself.
-$page_description = ($study['meta_description'] ?? '') !== '' ? $study['meta_description'] : trim(strip_tags((string) $study['summary']));
+$page_description = ($study['meta_description'] ?? '') !== '' ? $study['meta_description'] : trim(html_entity_decode(strip_tags((string) $study['summary']), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
 
 // Click-through-optimised title + description for the known case studies
 // (includes/case-study-meta.php); the brand is already in the title.
@@ -171,6 +171,11 @@ try {
     $more = [];
 }
 
+// Article + BreadcrumbList structured data (see case_study_schema_tag()).
+require_once __DIR__ . '/includes/seo.php';
+$csSchemaImage = seo_abs_url((string) (($study['image_path'] ?? '') !== '' ? $study['image_path'] : (seo_setting('default_og_image') ?: '/images/logo-ws.webp')));
+$extra_head = ($extra_head ?? '') . case_study_schema_tag($study, (string) $page_description, $csSchemaImage);
+
 include 'header.php';
 ?>
 
@@ -187,7 +192,7 @@ include 'header.php';
         <div class="container">
             <div class="agency-grid case-study-feature">
                 <div class="agency-image-wrapper">
-                    <img loading="lazy" decoding="async" src="<?php echo htmlspecialchars($study['image_path'], ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($study['image_alt'], ENT_QUOTES, 'UTF-8'); ?>" onerror="this.remove()">
+                    <img fetchpriority="high" decoding="async" src="<?php echo htmlspecialchars($study['image_path'], ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($study['image_alt'], ENT_QUOTES, 'UTF-8'); ?>" onerror="this.remove()">
                 </div>
                 <div class="agency-text">
                     <span class="eyebrow">
@@ -387,7 +392,7 @@ include 'header.php';
                     </div>
                     <div class="case-content">
                         <div>
-                            <p><?php echo htmlspecialchars(strip_tags((string) $item['summary']), ENT_QUOTES, 'UTF-8'); ?></p>
+                            <p><?php echo htmlspecialchars(case_study_excerpt($item['summary']), ENT_QUOTES, 'UTF-8'); ?></p>
                         </div>
                         <div>
                             <a href="/case-studies/<?php echo htmlspecialchars($moreSlug, ENT_QUOTES, 'UTF-8'); ?>" class="service-link" aria-label="View Details &ndash; <?php echo htmlspecialchars($item['name'], ENT_QUOTES, 'UTF-8'); ?>">View Details <i class="fa-solid fa-arrow-right"></i></a>

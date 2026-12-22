@@ -316,7 +316,7 @@ function seo_try_redirect(string $path): void
     if ($code === 410) {
         http_response_code(410);
         header('Content-Type: text/html; charset=UTF-8');
-        echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>Gone</title></head>'
+        echo '<!DOCTYPE html><html lang="en-AU"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>Gone</title></head>'
             . '<body style="font-family:sans-serif;text-align:center;padding:80px 20px"><h1>This page has been removed</h1>'
             . '<p><a href="/">Back to the W&amp;S Digital Marketing homepage</a></p></body></html>';
         exit;

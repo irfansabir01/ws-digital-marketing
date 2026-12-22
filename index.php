@@ -56,8 +56,8 @@ $extra_head = <<<'HTML'
     "@type": "ImageObject",
     "url": "https://wsdigitalmarketing.com.au/images/logo-ws.webp",
     "contentUrl": "https://wsdigitalmarketing.com.au/images/logo-ws.webp",
-    "width": 766,
-    "height": 326
+    "width": 480,
+    "height": 204
   },
   "telephone": "+61403889630",
   "email": "info@wsdigitalmarketing.com.au",
@@ -120,7 +120,7 @@ include 'header.php';
     <section id="hero" class="hero">
         <div class="container hero-content">
             <span class="eyebrow fade-up">YOUR BUSINESS. OUR FOCUS.</span>
-            <h1 class="fade-up">DIGITAL MARKETING <br><span class="text-gradient">BUILT TO GROW YOUR BUSINESS.</span></h1>
+            <h1>DIGITAL MARKETING <br><span class="text-gradient">BUILT TO GROW YOUR BUSINESS.</span></h1>
             <p class="hero-subtitle fade-up">SEO, Google Ads, social media and website design that help Australian businesses attract the right customers, generate more enquiries and increase online sales.</p>
 
             <div class="hero-buttons fade-up">
@@ -192,14 +192,14 @@ include 'header.php';
                                 </a>
                             </div>
                             <div class="serp-item">
-                                <a href="https://wsdigitalmarketing.com.au/ppc" target="_blank" rel="noopener noreferrer" class="serp-link">
+                                <a href="https://wsdigitalmarketing.com.au/ppc-advertising" target="_blank" rel="noopener noreferrer" class="serp-link">
                                     <div class="serp-url"><img loading="lazy" decoding="async" src="https://wsdigitalmarketing.com.au/favicon.ico" alt="W&amp;S Digital Marketing favicon" onerror="this.style.display='none'"> wsdigitalmarketing.com.au › ppc</div>
                                     <div class="serp-title">Google Ads & PPC Management</div>
                                     <div class="serp-desc">Maximize your ROAS and get instant high-converting calls.</div>
                                 </a>
                             </div>
                             <div class="serp-item">
-                                <a href="https://wsdigitalmarketing.com.au/web-design" target="_blank" rel="noopener noreferrer" class="serp-link">
+                                <a href="https://wsdigitalmarketing.com.au/website-development" target="_blank" rel="noopener noreferrer" class="serp-link">
                                     <div class="serp-url"><img loading="lazy" decoding="async" src="https://wsdigitalmarketing.com.au/favicon.ico" alt="W&amp;S Digital Marketing favicon" onerror="this.style.display='none'"> wsdigitalmarketing.com.au › web-design</div>
                                     <div class="serp-title">Web Design & CRO Solutions</div>
                                     <div class="serp-desc">Fast, responsive websites engineered specifically to convert.</div>

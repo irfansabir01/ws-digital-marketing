@@ -298,7 +298,7 @@
         .blog-sidebar-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
         .blog-sidebar-item:hover .blog-sidebar-thumb img { transform: scale(1.08); }
         .blog-sidebar-item-text { min-width: 0; }
-        .blog-sidebar-tag { display: block; color: var(--magenta-neon); font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .blog-sidebar-tag { display: block; color: #E60072; /* darker magenta: 4.56:1 on white (WCAG AA) */ font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
         .blog-sidebar-item-text h5, .blog-sidebar-item-text h3 {
             font-size: 0.9rem; font-weight: 700; color: var(--navy); line-height: 1.4;
             transition: color 0.25s ease;
@@ -918,7 +918,7 @@
         }
 
         .team-card-info { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 18px 20px; }
-        .team-card-info h5 { font-size: 1.05rem; font-weight: 800; color: #fff; margin-bottom: 3px; }
+        .team-card-info h5, .team-card-info h3 { font-size: 1.05rem; font-weight: 800; color: #fff; margin-bottom: 3px; }
         .team-role { display: block; font-size: 0.78rem; color: var(--cyan-neon); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
         .team-card-desc {
             max-height: 0; opacity: 0; overflow: hidden; margin-top: 0;

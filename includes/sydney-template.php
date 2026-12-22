@@ -4,6 +4,7 @@
 // consistent design: hero, intro, jump list, content sections, service-area map, case
 // studies, FAQ, related links and the enquiry form.
 
+require_once __DIR__ . '/case-study-helpers.php';
 $e = static fn($v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $base = SEO_SITE_BASE;
 $reg = $sy['reg'];
@@ -551,7 +552,7 @@ foreach ($sy['sections'] as $i => $sec):
                         <h3><?php echo $e(strtoupper($cs['name'])); ?></h3>
                     </div>
                     <div class="case-content">
-                        <div><p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 15px;"><?php echo $e(strip_tags($cs['summary'])); ?></p></div>
+                        <div><p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 15px;"><?php echo $e(case_study_excerpt($cs['summary'])); ?></p></div>
                         <div><a href="/case-studies/<?php echo $e($cs['slug']); ?>" class="service-link">View Project <i class="fa-solid fa-arrow-right"></i></a></div>
                     </div>
                 </article>

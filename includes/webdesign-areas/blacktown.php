@@ -21,7 +21,7 @@ return [
     'og_description' => 'Blacktown websites built to make the phone ring. Fast, mobile ready WordPress sites for trades, clinics and local businesses, from W&S Digital Marketing.',
     'h1_main' => 'Web Design',
     'h1_sub' => 'Blacktown',
-    'lead' => 'Web design for a Blacktown business should be judged by one test: does it bring in calls, quote requests and bookings? A website can look modern and still fail that test if the phone number is hard to find, the pages are slow, or the services are buried in a single long list. W&amp;S Digital Marketing designs and builds websites for Blacktown, Seven Hills, Prospect, Kings Langley and the surrounding suburbs that are planned around how local customers actually choose a business.',
+    'lead' => 'Web design for a Blacktown business should be judged by one test: does it bring in calls, quote requests and bookings? A website can look modern and still fail that test if the phone number is hard to find, the pages are slow, or the services are buried in a single long list. W&S Digital Marketing designs and builds websites for Blacktown, Seven Hills, Prospect, Kings Langley and the surrounding suburbs that are planned around how local customers actually choose a business.',
     'intro' => [
         'We are based in Melonba, about fifteen minutes from Blacktown, and we have built and grown websites for local service businesses including our own Fridge Repair Blacktown project. We know what a site in this area needs to do, because we have done it here.',
         'Every project starts with a free website plan and a fixed, itemised quote, and you own the domain, hosting and website files in your name from day one.',

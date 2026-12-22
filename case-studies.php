@@ -2,6 +2,7 @@
 require_once __DIR__ . '/includes/cta-form-handler.php';
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/includes/case-study-seeds.php';
+require_once __DIR__ . '/includes/case-study-helpers.php';
 try {
     ensure_case_study_seeds(get_db());
     $caseStudies = get_db()->query('SELECT slug, name, tag, image_path, image_alt, summary FROM case_studies ORDER BY display_order ASC, name ASC')->fetchAll();
@@ -44,7 +45,7 @@ include 'header.php';
                     </div>
                     <div class="case-content">
                         <div>
-                            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 15px;"><?php echo htmlspecialchars(strip_tags((string) $cs['summary']), ENT_QUOTES, 'UTF-8'); ?></p>
+                            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 15px;"><?php echo htmlspecialchars(case_study_excerpt($cs['summary']), ENT_QUOTES, 'UTF-8'); ?></p>
                         </div>
                         <div>
                             <a href="/case-studies/<?php echo htmlspecialchars($cs['slug'], ENT_QUOTES, 'UTF-8'); ?>" class="service-link" aria-label="View Details &ndash; <?php echo htmlspecialchars($cs['name'], ENT_QUOTES, 'UTF-8'); ?>">View Details <i class="fa-solid fa-arrow-right"></i></a>

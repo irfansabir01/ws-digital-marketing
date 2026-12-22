@@ -20,7 +20,7 @@ return [
     'og_description' => 'Websites for Rouse Hill, Kellyville and Beaumont Hills businesses: built for phones, easy bookings and real enquiries, from W&S Digital Marketing.',
     'h1_main' => 'Web Design',
     'h1_sub' => 'Rouse Hill',
-    'lead' => 'Good web design in Rouse Hill starts with one fact about the people who live here: most of them are busy parents, searching on a phone, often with a child in the other arm. If your website makes them pinch, zoom, hunt for a phone number or fill in a twelve field form, they will try the next business on the list. W&amp;S Digital Marketing designs and builds websites for Rouse Hill, Kellyville, Kellyville Ridge, Beaumont Hills and Box Hill businesses that make booking, enrolling and enquiring quick and simple.',
+    'lead' => 'Good web design in Rouse Hill starts with one fact about the people who live here: most of them are busy parents, searching on a phone, often with a child in the other arm. If your website makes them pinch, zoom, hunt for a phone number or fill in a twelve field form, they will try the next business on the list. W&S Digital Marketing designs and builds websites for Rouse Hill, Kellyville, Kellyville Ridge, Beaumont Hills and Box Hill businesses that make booking, enrolling and enquiring quick and simple.',
     'intro' => [
         'We are a Sydney web design and development team based in nearby Melonba, roughly fifteen minutes from Rouse Hill Town Centre. We work with established businesses that have outgrown their first website, and with new businesses opening in one of the fastest growing parts of Sydney.',
     ],

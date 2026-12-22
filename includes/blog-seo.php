@@ -137,8 +137,8 @@ function blog_post_schema_tag(array $post, string $url, string $imageUrl, string
     $publisher = $org + ['logo' => [
         '@type' => 'ImageObject',
         'url' => SEO_SITE_BASE . '/images/logo-ws.webp',
-        'width' => 766,
-        'height' => 326,
+        'width' => 480,
+        'height' => 204,
     ]];
 
     $article = [

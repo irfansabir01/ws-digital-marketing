@@ -62,7 +62,7 @@ $seo_og_image = seo_abs_url((string) $seo_og_image);
 $seo_og_type = !empty($page_og_type) ? $page_og_type : 'website';
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

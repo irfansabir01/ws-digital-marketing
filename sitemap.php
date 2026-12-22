@@ -71,9 +71,6 @@ function sitemap_page_source(string $path): string
     if ($path === '/') {
         return $root . '/index.php';
     }
-    if ($path === '/llms.txt') {
-        return $root . '/llms.php';
-    }
     if (preg_match('#^/seo/sydney/([a-z-]+)$#', $path, $m)) {
         return $root . '/includes/sydney-areas/' . $m[1] . '.php';
     }
@@ -132,10 +129,6 @@ foreach (site_static_pages() as $page) {
         continue;
     }
     $urls[] = [$path, sitemap_page_mtime($path)];
-    if ($path === '/') {
-        // the AI-assistant guide sits right after the homepage
-        $urls[] = ['/llms.txt', sitemap_page_mtime('/llms.txt')];
-    }
 }
 foreach ($blogPosts as $post) {
     if (isset(BLOG_SLUG_ALIASES[$post['slug']])) {

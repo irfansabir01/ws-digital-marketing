@@ -1,0 +1,78 @@
+name: Optimise Two Live-Only Images (FTP)
+
+# Manual only. Two images exist only on the live server (uploaded through the admin
+# panel, so they are not in this repo) and are far too heavy:
+#   * images/team/azhar-rasheed-4fc885e1.png                       1.7 MB  -> WebP, about 100 KB
+#   * images/videos/brisbane-islamic-centre-bic--poster-ca762388.jpg  320 KB -> compressed JPEG
+#
+# The team photo is written as a NEW file (.webp) next to the PNG; the PNG is NOT
+# deleted, so nothing breaks until the database is pointed at the new file (run
+# team-photo-webp.sql in phpMyAdmin afterwards). The poster keeps its name, so it
+# needs no database change.
+#
+# Nothing else on the server is touched.
+on:
+  workflow_dispatch: {}
+
+jobs:
+  optimise:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install lftp and ImageMagick
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp imagemagick webp
+
+      - name: Download the two originals
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          mkdir -p work
+          # Paths are relative to the FTP session's own root (this account logs in
+          # chrooted into public_html -- see deploy.yml).
+          lftp -c "
+            set ftp:ssl-allow no;
+            set ftp:passive-mode true;
+            set net:max-retries 2;
+            set net:reconnect-interval-base 5;
+            set net:timeout 30;
+            open -u \"$FTP_USERNAME\",\"$FTP_PASSWORD\" \"$FTP_SERVER\";
+            get -O work images/team/azhar-rasheed-4fc885e1.png;
+            get -O work images/videos/brisbane-islamic-centre-bic--poster-ca762388.jpg;
+          "
+          ls -la work
+
+      - name: Convert and compress
+        run: |
+          cd work
+          # Team photo: WebP aimed at about 100 KB, never wider than 1200 px.
+          convert azhar-rasheed-4fc885e1.png -auto-orient -strip -resize '1200x>' \
+            -define webp:method=6 -define webp:target-size=102400 azhar-rasheed-4fc885e1.webp
+          # Poster: same file name and format, no wider than 1280 px, quality 78.
+          convert brisbane-islamic-centre-bic--poster-ca762388.jpg -auto-orient -strip -resize '1280x>' \
+            -sampling-factor 4:2:0 -interlace Plane -quality 78 poster-small.jpg
+          ls -la
+          identify azhar-rasheed-4fc885e1.webp poster-small.jpg
+          # Safety checks: refuse to upload anything that did not get smaller.
+          test "$(stat -c %s azhar-rasheed-4fc885e1.webp)" -lt "$(stat -c %s azhar-rasheed-4fc885e1.png)"
+          test "$(stat -c %s poster-small.jpg)" -lt "$(stat -c %s brisbane-islamic-centre-bic--poster-ca762388.jpg)"
+          mv poster-small.jpg brisbane-islamic-centre-bic--poster-ca762388.jpg
+
+      - name: Upload the results
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          lftp -c "
+            set ftp:ssl-allow no;
+            set ftp:passive-mode true;
+            set net:max-retries 2;
+            set net:reconnect-interval-base 5;
+            set net:timeout 30;
+            open -u \"$FTP_USERNAME\",\"$FTP_PASSWORD\" \"$FTP_SERVER\";
+            put -O images/team work/azhar-rasheed-4fc885e1.webp;
+            put -O images/videos work/brisbane-islamic-centre-bic--poster-ca762388.jpg;
+          "

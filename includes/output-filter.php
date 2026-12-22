@@ -237,6 +237,76 @@ function seo_dedupe_json_ld(string $html): string
     }, $html) ?? $html;
 }
 
+// A blog post must carry ONE article node, a BlogPosting. Where a page has both an
+// "Article" and a "BlogPosting" (a schema typed into admin -> SEO plus the one the
+// page builds), the Article is dropped. A BlogPosting with no image gets the
+// page's own og:image, which is the post's cover image (or the site default).
+function seo_fix_article_ld(string $html): string
+{
+    $re = '#<script\b([^>]*type\s*=\s*["\']application/ld\+json["\'][^>]*)>(.*?)</script>#is';
+    if (stripos($html, 'BlogPosting') === false || !preg_match_all($re, $html, $all, PREG_SET_ORDER)) {
+        return $html;
+    }
+    $hasBlogPosting = false;
+    foreach ($all as $m) {
+        foreach (seo_ld_nodes(json_decode(trim($m[2]), true)) as $node) {
+            if (in_array('BlogPosting', seo_ld_node_types($node), true)) {
+                $hasBlogPosting = true;
+            }
+        }
+    }
+    if (!$hasBlogPosting) {
+        return $html;
+    }
+    $og = '';
+    if (preg_match('#<meta\b[^>]*\bproperty=["\']og:image["\'][^>]*\bcontent=["\']([^"\']+)["\']#i', $html, $om)
+        || preg_match('#<meta\b[^>]*\bcontent=["\']([^"\']+)["\'][^>]*\bproperty=["\']og:image["\']#i', $html, $om)) {
+        $og = html_entity_decode($om[1], ENT_QUOTES, 'UTF-8');
+    }
+    return preg_replace_callback($re, function (array $m) use ($og) {
+        $data = json_decode(trim($m[2]), true);
+        if (!is_array($data)) {
+            return $m[0];
+        }
+        $keep = [];
+        $changed = false;
+        foreach (seo_ld_nodes($data) as $node) {
+            $types = seo_ld_node_types($node);
+            if (in_array('Article', $types, true)) {
+                $rest = array_values(array_diff($types, ['Article']));
+                if ($rest === []) {
+                    $changed = true;
+                    continue;          // a plain Article next to the BlogPosting: dropped
+                }
+                $node['@type'] = count($rest) === 1 ? $rest[0] : $rest;
+                $types = $rest;
+                $changed = true;
+            }
+            if (in_array('BlogPosting', $types, true) && $og !== ''
+                && (!isset($node['image']) || $node['image'] === '' || $node['image'] === [] || $node['image'] === null)) {
+                $node['image'] = [$og];
+                $changed = true;
+            }
+            $keep[] = $node;
+        }
+        if (!$changed) {
+            return $m[0];
+        }
+        if ($keep === []) {
+            return '';
+        }
+        if (isset($data['@graph'])) {
+            $data['@graph'] = $keep;
+        } elseif (array_keys($data) === range(0, count($data) - 1)) {
+            $data = $keep;
+        } else {
+            $data = $keep[0];
+        }
+        $json = str_replace('</', '<\\/', (string) json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+        return '<script' . $m[1] . '>' . $json . '</script>';
+    }, $html) ?? $html;
+}
+
 function seo_add_image_dimensions(string $html): string
 {
     $root = realpath(__DIR__ . '/..');
@@ -303,6 +373,7 @@ function seo_output_filter(string $html): string
             return $html;   // not a full page (redirect stub, JSON, fragment)
         }
         $out = seo_dedupe_json_ld($html);
+        $out = seo_fix_article_ld($out);
         $out = seo_fix_contact_anchor($out);
         $out = seo_fix_null_urls($out);
         $out = blog_slug_rewrite_html($out);

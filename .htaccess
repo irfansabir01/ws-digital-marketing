@@ -125,6 +125,13 @@ ErrorDocument 404 /not-found.php
     RewriteRule ^ppc/?$ /ppc-advertising [R=301,L]
     RewriteRule ^google-business-profile-optimisation/?$ /seo/sydney [R=301,L]
 
+    # 0.71) One sitemap only: /sitemap.xml. /sitemap and /sitemap.php (which would
+    #       otherwise serve the same XML under another URL) 301 to it. THE_REQUEST
+    #       is the URL the visitor asked for, so the internal rewrite of
+    #       /sitemap.xml to sitemap.php (rule 2.5) can never loop back here.
+    RewriteCond %{THE_REQUEST} ^[A-Z]+\s/sitemap(\.php)?/?(\?|\s)
+    RewriteRule ^sitemap(\.php)?/?$ /sitemap.xml [R=301,L]
+
     # 0.8) The six Sydney service pages: /seo/sydney, /website-development/sydney, ...
     #      One script (sydney-service.php) renders all of them. A trailing slash is
     #      collapsed to the canonical URL first. The suburb pages under

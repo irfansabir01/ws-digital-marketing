@@ -181,6 +181,13 @@ ErrorDocument 410 "Gone"
     RewriteCond %{THE_REQUEST} ^[A-Z]+\s/(header|footer|blog-post|case-study|sydney-area|sydney-service|webdesign-area|default)(\.php)?/?(\?|\s)
     RewriteRule ^ - [R=404,L]
 
+    # 0.74) /includes/ holds code the pages load from disk, never pages of their own.
+    RewriteRule ^includes(/|$) - [R=404,L]
+
+    # 0.75) Double slashes (//faq, /blog//x) -> the same URL with single slashes.
+    RewriteCond %{THE_REQUEST} ^[A-Z]+\s([^?\s]*?)/{2,}([^?\s]*)
+    RewriteRule ^ %1/%2 [R=301,L,NE]
+
     # 0.8) The six Sydney service pages: /seo/sydney, /website-development/sydney, ...
     #      One script (sydney-service.php) renders all of them. A trailing slash is
     #      collapsed to the canonical URL first. The suburb pages under

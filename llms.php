@@ -12,6 +12,13 @@
 require_once __DIR__ . '/includes/seo.php';
 require_once __DIR__ . '/includes/blog-slugs.php';
 
+// Only ONE URL exists for this file: /llms.txt. Reached any other way (/llms, /llms.php) it 301s there.
+$reqPath = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
+if (PHP_SAPI !== 'cli' && is_string($reqPath) && $reqPath !== '/llms.txt') {
+    header('Location: https://wsdigitalmarketing.com.au/llms.txt', true, 301);
+    exit;
+}
+
 header('Content-Type: text/plain; charset=UTF-8');
 header('Cache-Control: public, max-age=3600');
 header('X-Content-Type-Options: nosniff');

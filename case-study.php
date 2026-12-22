@@ -14,6 +14,14 @@ try {
     $study = null;
 }
 
+// The database matches slugs case-insensitively; only the exact stored slug is the
+// real URL, any other spelling (/case-studies/Freak-Eats) 301s to it.
+if ($study && (string) $study['slug'] !== (string) $slug) {
+    header('Cache-Control: no-cache, must-revalidate');
+    header('Location: /case-studies/' . rawurlencode((string) $study['slug']), true, 301);
+    exit;
+}
+
 // No case study with this address: an admin -> SEO -> Redirects entry for this exact
 // URL still applies, otherwise it is a real 404 (below). Nothing is guessed or sent
 // to a "similar" page or to /case-studies.

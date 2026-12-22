@@ -163,6 +163,24 @@ ErrorDocument 410 "Gone"
     RewriteCond %{THE_REQUEST} ^[A-Z]+\s/sitemap(\.php)?/?(\?|\s)
     RewriteRule ^sitemap(\.php)?/?$ /sitemap.xml [R=301,L]
 
+    # 0.72) One URL per file: /llms and /llms.php -> /llms.txt, /robots and
+    #       /robots.php -> /robots.txt (THE_REQUEST = what the visitor asked for,
+    #       so the internal rewrites in rules 2.6/2.7 can never loop back here).
+    RewriteCond %{THE_REQUEST} ^[A-Z]+\s/llms(\.php)?/?(\?|\s)
+    RewriteRule ^llms(\.php)?/?$ /llms.txt [R=301,L]
+    RewriteCond %{THE_REQUEST} ^[A-Z]+\s/robots(\.php)?/?(\?|\s)
+    RewriteRule ^robots(\.php)?/?$ /robots.txt [R=301,L]
+
+    # 0.73) Internal template/helper scripts are not pages. Asked for directly
+    #       (/header, /footer, /blog-post, /case-study, /sydney-area,
+    #       /sydney-service, /webdesign-area, /default ... with or without .php)
+    #       they answer 404 (not-found.php then sends the visitor to the closest
+    #       real page), so they can never exist as a second copy of a page.
+    #       /blog-post?slug=x was already sent to /blog/x by rule 0.5 above.
+    RewriteCond %{REQUEST_URI} !^/not-found\.php$
+    RewriteCond %{THE_REQUEST} ^[A-Z]+\s/(header|footer|blog-post|case-study|sydney-area|sydney-service|webdesign-area|default)(\.php)?/?(\?|\s)
+    RewriteRule ^ - [R=404,L]
+
     # 0.8) The six Sydney service pages: /seo/sydney, /website-development/sydney, ...
     #      One script (sydney-service.php) renders all of them. A trailing slash is
     #      collapsed to the canonical URL first. The suburb pages under

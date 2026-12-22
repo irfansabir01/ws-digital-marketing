@@ -6,6 +6,12 @@ require_once __DIR__ . '/includes/sydney-pages.php';
 require_once __DIR__ . '/includes/blog-slugs.php';
 
 $slug = $_GET['slug'] ?? '';
+// Slugs are lower-case: /blog/SEO-Cost-Australia is the same post under another spelling.
+if ($slug !== '' && $slug !== strtolower($slug)) {
+    header('Cache-Control: no-cache, must-revalidate');
+    header('Location: /blog/' . rawurlencode(strtolower($slug)), true, 301);
+    exit;
+}
 // An old long slug (or an old alias) goes to the short primary-keyword URL in
 // ONE 301. A short URL is looked up under the slug the post is stored with.
 $oldToPublic = blog_old_to_public();
@@ -23,6 +29,13 @@ try {
     $post = $stmt->fetch();
 } catch (PDOException $e) {
     $post = null;
+}
+
+// The same post under another spelling (e.g. the stored long slug): one 301 to the real URL.
+if ($post && blog_public_slug((string) $post['slug']) !== $publicSlug) {
+    header('Cache-Control: no-cache, must-revalidate');
+    header('Location: /blog/' . rawurlencode(blog_public_slug((string) $post['slug'])), true, 301);
+    exit;
 }
 
 // No post with this address: an admin -> SEO -> Redirects entry for this exact URL

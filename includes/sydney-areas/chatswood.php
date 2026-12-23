@@ -199,7 +199,7 @@ return [
             'kind' => 'callout',
             'paras' => [
                 'The appropriate budget depends on the website and the competitive market for your services. A focused local campaign for one practice has different requirements from an ecommerce website with hundreds of products and several customer segments. Content creation, development and ongoing measurement can each require a different level of effort.',
-                'When speaking to an SEO company, ask whether the quote includes implementation, content revisions, technical review and reporting. A low monthly figure is not necessarily poor value, but a proposal should be clear about its limitations. You can use our <a href="/pricing">published pricing plans</a> as a starting point for a discussion about scope and the work your business actually needs.',
+                'When speaking to an SEO company, ask whether the quote includes implementation, content revisions, technical review and reporting. A low monthly figure is not necessarily poor value, but a proposal should be clear about its limitations. You can use our <a href="/pricing">published pricing plans</a> as a starting point for a discussion about scope and the work your business actually needs, or compare quotes against our <a href="/blog/seo-cost-australia">Australian SEO pricing guide</a>.',
             ],
             'subs' => [],
         ],

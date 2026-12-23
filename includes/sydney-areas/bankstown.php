@@ -200,7 +200,7 @@ return [
             'paras' => [
                 'The scope should reflect the website\'s needs and the work your business wants to attract. Ask which pages will be reviewed, who will make technical changes, how new content will be checked and what information is needed from your staff. A report listing many keywords is not the same as a plan to improve important pages.',
                 'We recommend discussing access arrangements at the outset. The business should understand who controls its website, domain and measurement accounts. The agency should be given appropriate permissions for agreed work rather than taking unnecessary ownership of essential assets.',
-                'Our <a href="/pricing">pricing plans</a> can provide a starting point for discussing services. The correct investment depends on your market, website condition, implementation requirements and available budget. We would rather establish a manageable scope than propose work that cannot be maintained after publication.',
+                'Our <a href="/pricing">pricing plans</a> can provide a starting point for discussing services, and our <a href="/blog/seo-cost-australia">guide to SEO costs in Australia</a> shows what different budgets usually buy. The correct investment depends on your market, website condition, implementation requirements and available budget. We would rather establish a manageable scope than propose work that cannot be maintained after publication.',
             ],
             'subs' => [],
         ],

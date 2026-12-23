@@ -262,7 +262,7 @@ return [
                 'Who owns the website, content and profile access? The answer should always be you.',
                 'What will you do if results stall at month four? A considered answer shows they have seen it happen and handled it.',
                 'Can we see work for comparable businesses? Our case studies sit mainly in appliance repair and service industries, where local search decides who wins the job.',
-                'Avoid guaranteed ranking claims, long lock in contracts signed before any audit, and reporting that counts keywords instead of enquiries. Our <a href="/blog/how-to-choose-an-seo-agency">guide on how to choose an SEO agency</a> covers the warning signs in more detail.',
+                'Avoid guaranteed ranking claims, long lock in contracts signed before any audit, and reporting that counts keywords instead of enquiries. Our <a href="/blog/how-to-choose-an-seo-agency">guide on how to choose an SEO agency</a> covers the warning signs in more detail, and our breakdown of <a href="/blog/seo-cost-australia">SEO cost in Australia</a> helps you judge whether a quote is fair.',
             ],
             'subs' => [],
         ],

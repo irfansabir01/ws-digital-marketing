@@ -65,7 +65,7 @@ include 'header.php';
                 <div class="agency-text">
                     <span class="eyebrow">WHY SEO</span>
                     <h2>Connect With Customers When They Search</h2>
-                    <p>Your customers use search to compare options, find answers and choose businesses. We help your website communicate what you offer, address technical obstacles and build a clearer local presence. Your SEO priorities are shaped around your services, target locations and the customers you want to reach.</p>
+                    <p>Your customers use search to compare options, find answers and choose businesses. We help your website communicate what you offer, address technical obstacles and build a clearer local presence. Your SEO priorities are shaped around your services, target locations and the customers you want to reach. Comparing quotes? See <a href="/blog/seo-cost-australia">what SEO costs in Australia</a> and what each budget covers.</p>
                     <ul class="agency-list" style="margin-top: 20px;">
                         <li><i class="fa-solid fa-check"></i> Technical Website Reviews &amp; Improvements</li>
                         <li><i class="fa-solid fa-check"></i> Ecommerce SEO &amp; AI Search Visibility</li>

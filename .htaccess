@@ -156,6 +156,13 @@ ErrorDocument 410 "Gone"
     RewriteRule ^ppc/?$ /ppc-advertising [R=301,L]
     RewriteRule ^google-business-profile-optimisation/?$ /seo/sydney [R=301,L]
 
+    # 0.705) Old theme / portfolio URLs that Google still shows, each to its real
+    #        equivalent in one hop (with or without the trailing slash).
+    RewriteRule ^(?:home-10|home-02|home-leads)/?$ / [R=301,L]
+    RewriteRule ^pricing-plans/?$ /pricing [R=301,L]
+    RewriteRule ^portfolio/freak-eats/?$ /case-studies/freak-eats-australia [R=301,L]
+    RewriteRule ^portfolio/commercial-fridge-repairs-sydney/?$ /case-studies/commercial-fridge-repairs-sydney [R=301,L]
+
     # 0.71) One sitemap only: /sitemap.xml. /sitemap and /sitemap.php (which would
     #       otherwise serve the same XML under another URL) 301 to it. THE_REQUEST
     #       is the URL the visitor asked for, so the internal rewrite of

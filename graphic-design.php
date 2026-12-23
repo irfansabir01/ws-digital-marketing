@@ -122,6 +122,9 @@ include 'header.php';
 
     <?php sydney_parent_section('graphic-design'); ?>
 
+    <!-- FAQ -->
+    <?php $faq_path = '/graphic-design'; $faq_heading = 'Logo &amp; Design Questions, Answered'; include __DIR__ . '/includes/page-faq-section.php'; ?>
+
     <!-- FINAL CTA -->
     <section class="cta-section" id="contact">
         <div class="container">

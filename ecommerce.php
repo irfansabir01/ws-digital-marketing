@@ -199,6 +199,9 @@ include 'header.php';
 
     <?php sydney_parent_section('ecommerce'); ?>
 
+    <!-- FAQ -->
+    <?php $faq_path = '/ecommerce'; $faq_heading = 'Ecommerce Questions, Answered'; include __DIR__ . '/includes/page-faq-section.php'; ?>
+
     <!-- FINAL CTA -->
     <section class="cta-section" id="contact">
         <div class="container">

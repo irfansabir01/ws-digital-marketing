@@ -74,6 +74,9 @@ include 'header.php';
         </div>
     </section>
 
+    <!-- FAQ -->
+    <?php $faq_path = '/ndis'; $faq_heading = 'NDIS Marketing Questions, Answered'; include __DIR__ . '/includes/page-faq-section.php'; ?>
+
     <!-- FINAL CTA -->
     <section class="cta-section" id="contact">
         <div class="container">

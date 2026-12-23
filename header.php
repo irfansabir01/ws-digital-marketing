@@ -164,6 +164,7 @@ $seo_og_type = !empty($page_og_type) ? $page_og_type : 'website';
     // wins -- includes/output-filter.php drops the duplicate types.
     if (!empty($extra_head)) echo $extra_head;
     echo seo_auto_breadcrumb_tag($canonical_path);
+    echo seo_page_schema_tag($canonical_path, $page_title, $page_description, $seo_og_image);
     // Custom code from admin -> SEO -> Site Code (Analytics, Search Console
     // verification, etc.) -- printed as-is, it's trusted admin-entered markup.
     if (($seo_settings['head_code'] ?? '') !== '') echo "\n" . $seo_settings['head_code'] . "\n";

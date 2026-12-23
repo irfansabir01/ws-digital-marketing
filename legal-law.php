@@ -73,6 +73,9 @@ include 'header.php';
         </div>
     </section>
 
+    <!-- FAQ -->
+    <?php $faq_path = '/legal-law'; $faq_heading = 'Law Firm Marketing Questions'; include __DIR__ . '/includes/page-faq-section.php'; ?>
+
     <!-- FINAL CTA -->
     <section class="cta-section" id="contact">
         <div class="container">

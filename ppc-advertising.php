@@ -122,6 +122,9 @@ include 'header.php';
 
     <?php sydney_parent_section('ppc-advertising'); ?>
 
+    <!-- FAQ -->
+    <?php $faq_path = '/ppc-advertising'; $faq_heading = 'Google Ads Questions, Answered'; include __DIR__ . '/includes/page-faq-section.php'; ?>
+
     <!-- FINAL CTA -->
     <section class="cta-section" id="contact">
         <div class="container">

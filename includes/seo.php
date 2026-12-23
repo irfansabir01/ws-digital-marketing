@@ -501,7 +501,7 @@ function seo_faq_schema(array $faqs): array
         $items[] = [
             '@type' => 'Question',
             'name' => $f['q'],
-            'acceptedAnswer' => ['@type' => 'Answer', 'text' => trim(strip_tags($f['a']))],
+            'acceptedAnswer' => ['@type' => 'Answer', 'text' => trim(html_entity_decode(strip_tags($f['a']), ENT_QUOTES, 'UTF-8'))],
         ];
     }
     return ['@type' => 'FAQPage', 'mainEntity' => $items];
@@ -523,6 +523,119 @@ function seo_graph_tag(array $nodes): string
         ['@context' => 'https://schema.org', '@graph' => $nodes],
         JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
     ), true);
+}
+
+// FAQs of a service/industry page (includes/page-faqs.php); [] when it has none.
+function seo_page_faqs(string $path): array
+{
+    static $all = null;
+    $all ??= require __DIR__ . '/page-faqs.php';
+    return $all[$path] ?? [];
+}
+
+// Schema for the static pages that don't build their own: the right WebPage type,
+// the Service offered (service + industry pages) and the FAQPage behind the visible
+// accordion. Returns '' for every other path.
+function seo_page_schema_tag(string $path, string $title, string $description, string $image): string
+{
+    // path => [name, serviceType, description, audience ('' = general)]
+    static $services = [
+        '/seo' => ['SEO Services', 'Search engine optimisation', 'Technical SEO, on-page optimisation, content, ecommerce SEO and AI search visibility for Australian businesses.', ''],
+        '/ppc-advertising' => ['Google Ads & PPC Management', 'Pay-per-click advertising', 'Google Ads management, paid social campaigns, landing page improvements, conversion tracking and reporting.', ''],
+        '/ecommerce' => ['Ecommerce Website Development', 'Ecommerce development', 'Online store development and migration, product and catalogue structure, checkout improvements, shopping ads and product feeds.', ''],
+        '/website-development' => ['Website Design & Development', 'Website design and development', 'Website design, responsive development, speed and technical setup, enquiry forms and analytics for Australian businesses.', ''],
+        '/social-media' => ['Social Media Management', 'Social media marketing', 'Social media planning, content, community management and paid social campaigns for Australian businesses.', ''],
+        '/graphic-design' => ['Graphic Design Services', 'Graphic design', 'Logo design, brand identity, social media graphics and print design for Australian businesses.', ''],
+        '/ndis' => ['NDIS Provider Marketing', 'Digital marketing', 'Websites, local SEO, coordinator information and enquiry pathways for NDIS providers.', 'NDIS providers'],
+        '/automotive' => ['Automotive Digital Marketing', 'Digital marketing', 'SEO, Google Ads and websites for mechanics, workshops, dealers and detailers.', 'Automotive businesses'],
+        '/dental' => ['Dental Marketing', 'Digital marketing', 'Local SEO, Google Ads and websites for dental practices.', 'Dental practices'],
+        '/trades' => ['Digital Marketing for Trades', 'Digital marketing', 'Local SEO, Google Ads and websites for plumbers, electricians and other trade businesses.', 'Trade businesses'],
+        '/construction-building' => ['Construction & Building Marketing', 'Digital marketing', 'Local SEO, project portfolio websites and advertising for builders and construction companies.', 'Builders and construction companies'],
+        '/healthcare-medical' => ['Healthcare & Medical Marketing', 'Digital marketing', 'Local SEO and websites for medical, allied health and other healthcare practices.', 'Healthcare and medical practices'],
+        '/legal-law' => ['Law Firm Marketing', 'Digital marketing', 'Local SEO, practice area pages and websites for law firms.', 'Law firms'],
+        '/real-estate' => ['Real Estate Marketing', 'Digital marketing', 'SEO, websites and advertising for real estate agencies and property managers.', 'Real estate agencies'],
+        '/accounting-finance' => ['Accounting & Finance Marketing', 'Digital marketing', 'SEO, content and websites for accounting firms and finance businesses.', 'Accounting and finance businesses'],
+        '/hospitality-tourism' => ['Hospitality & Tourism Marketing', 'Digital marketing', 'Local SEO, Google Ads and websites for restaurants, cafes, venues and tourism operators.', 'Hospitality and tourism businesses'],
+        '/hotel-motel' => ['Hotel & Motel Marketing', 'Digital marketing', 'Local SEO, websites and advertising that support direct bookings for hotels and motels.', 'Hotels and motels'],
+        '/franchise' => ['Franchise Digital Marketing', 'Digital marketing', 'Location pages, local SEO and coordinated campaigns for franchise networks.', 'Franchise networks'],
+        '/ecommerce-industry' => ['Digital Marketing for Online Stores', 'Digital marketing', 'SEO, shopping ads and store improvements for ecommerce and retail brands.', 'Ecommerce and retail businesses'],
+        '/small-business-digital-marketing' => ['Small Business Digital Marketing', 'Digital marketing', 'SEO, Google Ads, websites and social media for Australian small businesses.', 'Small businesses'],
+    ];
+    static $pageTypes = [
+        '/about' => 'AboutPage',
+        '/our-team' => 'AboutPage',
+        '/contact' => 'ContactPage',
+        '/case-studies' => 'CollectionPage',
+        '/reviews' => 'WebPage',
+        '/pricing' => 'WebPage',
+        '/privacy-policy' => 'WebPage',
+        '/terms-of-service' => 'WebPage',
+    ];
+    if (!isset($services[$path]) && !isset($pageTypes[$path])) {
+        return '';
+    }
+    $url = SEO_SITE_BASE . $path;
+    $org = [
+        '@type' => 'Organization',
+        '@id' => SEO_SITE_BASE . '/#organization',
+        'name' => 'W&S Digital Marketing',
+        'url' => SEO_SITE_BASE . '/',
+    ];
+    $page = [
+        '@type' => $pageTypes[$path] ?? 'WebPage',
+        '@id' => $url . '#webpage',
+        'url' => $url,
+        'name' => $title,
+        'description' => $description,
+        'inLanguage' => 'en-AU',
+        'isPartOf' => ['@id' => SEO_SITE_BASE . '/#website'],
+        'primaryImageOfPage' => ['@type' => 'ImageObject', 'url' => $image],
+    ];
+    if ($path === '/contact') {
+        $page['mainEntity'] = [
+            '@type' => ['Organization', 'ProfessionalService'],
+            'image' => SEO_SITE_BASE . '/images/og-default.jpg',
+            'telephone' => '+61403889630',
+            'email' => 'info@wsdigitalmarketing.com.au',
+            'address' => [
+                '@type' => 'PostalAddress',
+                'streetAddress' => '3 Weebill St',
+                'addressLocality' => 'Melonba',
+                'addressRegion' => 'NSW',
+                'postalCode' => '2765',
+                'addressCountry' => 'AU',
+            ],
+        ] + $org;
+    } elseif ($path === '/about' || $path === '/our-team') {
+        $page['mainEntity'] = $org;
+    } elseif (isset($services[$path])) {
+        $page['mainEntity'] = ['@id' => $url . '#service'];
+    } else {
+        $page['publisher'] = $org;
+    }
+    $nodes = [$page];
+    if (isset($services[$path])) {
+        [$name, $type, $text, $audience] = $services[$path];
+        $service = [
+            '@type' => 'Service',
+            '@id' => $url . '#service',
+            'name' => $name,
+            'serviceType' => $type,
+            'description' => $text,
+            'url' => $url,
+            'image' => $image,
+            'areaServed' => ['@type' => 'Country', 'name' => 'Australia'],
+            'provider' => $org,
+        ];
+        if ($audience !== '') {
+            $service['audience'] = ['@type' => 'BusinessAudience', 'audienceType' => $audience];
+        }
+        $nodes[] = $service;
+    }
+    if ($faqs = seo_page_faqs($path)) {
+        $nodes[] = seo_faq_schema($faqs);
+    }
+    return seo_graph_tag($nodes);
 }
 
 // BreadcrumbList for a static page, derived from the page catalogue (hub

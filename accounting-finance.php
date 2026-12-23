@@ -73,6 +73,9 @@ include 'header.php';
         </div>
     </section>
 
+    <!-- FAQ -->
+    <?php $faq_path = '/accounting-finance'; $faq_heading = 'Accounting &amp; Finance Marketing Questions'; include __DIR__ . '/includes/page-faq-section.php'; ?>
+
     <!-- FINAL CTA -->
     <section class="cta-section" id="contact">
         <div class="container">

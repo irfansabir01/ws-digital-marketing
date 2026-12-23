@@ -70,11 +70,19 @@ function case_study_schema_tag(array $study, string $description, string $imageU
     $published = $iso($study['created_at'] ?? null);
     $modified = $iso($study['updated_at'] ?? null) ?: $published;
 
+    // "Clever Beavers Shopify Case Study" rather than just the client's name.
+    require_once __DIR__ . '/case-study-meta.php';
+    $metaTitle = case_study_meta_override((string) $study['slug'])[0] ?? (string) ($study['meta_title'] ?? '');
+    $headline = trim(explode(' | ', html_entity_decode($metaTitle, ENT_QUOTES, 'UTF-8'))[0]);
+    if ($headline === '') {
+        $headline = $name . ' Case Study';
+    }
+
     $article = [
         '@type' => 'Article',
         '@id' => $url . '#article',
         'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $url],
-        'headline' => mb_substr($name, 0, 110, 'UTF-8'),
+        'headline' => mb_substr($headline, 0, 110, 'UTF-8'),
         'description' => $description,
         'inLanguage' => 'en-AU',
         'author' => $org,

@@ -20,6 +20,7 @@ const SEO_SINGLETON_LD_TYPES = [
     'FAQPage', 'BreadcrumbList', 'Organization', 'LocalBusiness',
     'ProfessionalService', 'WebSite', 'Service', 'ItemList',
     'Article', 'BlogPosting', 'NewsArticle', 'Blog',
+    'WebPage', 'AboutPage', 'ContactPage', 'CollectionPage',
 ];
 
 // One business entity, however many of these types it carries.

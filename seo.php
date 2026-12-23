@@ -211,6 +211,9 @@ include 'header.php';
 
     <?php sydney_parent_section('seo'); ?>
 
+    <!-- FAQ -->
+    <?php $faq_path = '/seo'; $faq_heading = 'SEO Questions, Answered'; include __DIR__ . '/includes/page-faq-section.php'; ?>
+
     <!-- FINAL CTA -->
     <section class="cta-section" id="contact">
         <div class="container">

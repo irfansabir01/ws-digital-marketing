@@ -198,6 +198,9 @@ include 'header.php';
 
     <?php sydney_parent_section('website-development'); ?>
 
+    <!-- FAQ -->
+    <?php $faq_path = '/website-development'; $faq_heading = 'Website Questions, Answered'; include __DIR__ . '/includes/page-faq-section.php'; ?>
+
     <!-- FINAL CTA -->
     <section class="cta-section" id="contact">
         <div class="container">

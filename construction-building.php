@@ -73,6 +73,9 @@ include 'header.php';
         </div>
     </section>
 
+    <!-- FAQ -->
+    <?php $faq_path = '/construction-building'; $faq_heading = 'Marketing Questions From Builders'; include __DIR__ . '/includes/page-faq-section.php'; ?>
+
     <!-- FINAL CTA -->
     <section class="cta-section" id="contact">
         <div class="container">

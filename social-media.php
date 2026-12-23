@@ -158,6 +158,9 @@ include 'header.php';
 
     <?php sydney_parent_section('social-media'); ?>
 
+    <!-- FAQ -->
+    <?php $faq_path = '/social-media'; $faq_heading = 'Social Media Questions, Answered'; include __DIR__ . '/includes/page-faq-section.php'; ?>
+
     <!-- FINAL CTA -->
     <section class="cta-section" id="contact">
         <div class="container">

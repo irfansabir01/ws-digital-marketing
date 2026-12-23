@@ -132,6 +132,8 @@ ErrorDocument 410 "Gone"
     RewriteRule ^(?:product|tag|category)(?:/|$) - [G,L]
     RewriteRule ^(?:cart|my-account|hello-world|sample-page)/?$ - [G,L]
     RewriteRule ^comments/feed(?:/|$) - [G,L]
+    # An old WordPress post (two copies, also asked for with ?replytocom=N).
+    RewriteRule ^how-to-increase-your-roi-through-scientific-sem(?:-2)?(?:/|$) - [G,L]
 
     # -0.1) /config and /config.php: refused (see the FilesMatch block near the top).
     RewriteRule ^config(?:\.php)?$ - [F,L]

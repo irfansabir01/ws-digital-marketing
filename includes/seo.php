@@ -142,42 +142,11 @@ function asset_version(string $relPath): string
     return $cache[$relPath] = $hash ? substr($hash, 0, 10) : '1';
 }
 
-// Rules every robots.txt must carry (also when the text saved in admin -> SEO
-// -> Robots.txt predates them): the old WordPress feed URLs.
-function seo_robots_required_rules(): array
-{
-    return [
-        'Disallow: /feed$',
-        'Disallow: /feed/$',
-        'Disallow: /comments/feed',
-        'Disallow: /*/feed$',
-        'Disallow: /*/feed/$',
-        'Disallow: /tag/*/feed',
-        'Disallow: /product/*/feed',
-    ];
-}
-
-// Adds any missing required rule right after the first "User-agent: *" line
-// (or appends a group when there is none).
-function seo_robots_with_required(string $txt): string
-{
-    $missing = [];
-    foreach (seo_robots_required_rules() as $rule) {
-        if (stripos($txt, $rule) === false) {
-            $missing[] = $rule;
-        }
-    }
-    if (!$missing) {
-        return $txt;
-    }
-    $block = implode("\n", $missing);
-    $out = preg_replace('/^(User-agent:\s*\*[^\S\n]*)$/mi', "$1\n" . $block, $txt, 1, $count);
-    return $count ? $out : rtrim($txt) . "\n\nUser-agent: *\n" . $block . "\n";
-}
-
 function seo_default_robots(): string
 {
     // The approved robots.txt (Google + AI/GEO crawlers). Served by robots.php.
+    // Old feed / ?replytocom= URLs are deliberately NOT disallowed: they answer 410,
+    // and a crawler can only see that (and drop them) if it may fetch them.
     return <<<'TXT'
 # robots.txt for https://wsdigitalmarketing.com.au
 # One sitemap, and an AI-readable site guide at /llms.txt.
@@ -189,15 +158,6 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /cache-reset.php
-Disallow: /*?replytocom=
-# Old WordPress feed URLs (the site no longer has feeds)
-Disallow: /feed$
-Disallow: /feed/$
-Disallow: /comments/feed
-Disallow: /*/feed$
-Disallow: /*/feed/$
-Disallow: /tag/*/feed
-Disallow: /product/*/feed
 
 # ---------------------------------------------------------------
 # AI search and answer engines (GEO): explicitly welcome, so the
@@ -526,7 +486,7 @@ function seo_is_gone_path(string $path): bool
         return false;   // an old sitemap: 301 to /sitemap.xml instead
     }
     return (bool) preg_match(
-        '#^/(?:wp-[a-z-]+|xmlrpc|feed|comments/feed|product|cart|my-account|hello-world|sample-page|tag|category)(?:[/.?]|$)|/(?:feed|trackback|embed)/?$#',
+        '#^/(?:wp-[a-z-]+|xmlrpc|feed|comments/feed|product|cart|my-account|hello-world|sample-page|tag|category|how-to-increase-your-roi-through-scientific-sem(?:-2)?)(?:[/.?]|$)|/(?:feed|trackback|embed)/?$#',
         $path
     );
 }

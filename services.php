@@ -69,7 +69,7 @@ include 'header.php';
             <h1 class="fade-up">FULL-SERVICE DIGITAL MARKETING <br><span class="text-gradient">BUILT TO CONVERT.</span></h1>
             <p class="hero-subtitle fade-up">From search engine optimisation and paid ads to websites, ecommerce and brand content, every service is planned around your goals and the customers you want to reach.</p>
             <div class="hero-buttons fade-up">
-                <a href="#contact" class="btn-primary">GET MY FREE GROWTH PLAN <i class="fa-solid fa-arrow-right" style="margin-left: 5px;"></i></a>
+                <a href="#contact" class="btn-primary">GET OUR FREE GROWTH PLAN <i class="fa-solid fa-arrow-right" style="margin-left: 5px;"></i></a>
                 <a href="/case-studies" class="btn-secondary">VIEW OUR WORK</a>
             </div>
         </div>
@@ -157,7 +157,7 @@ include 'header.php';
                     </div>
                 </div>
                 <div class="cta-form-wrap">
-                    <?php $cta_button_label = 'GET MY FREE GROWTH PLAN'; include __DIR__ . '/includes/cta-form.php'; ?>
+                    <?php $cta_button_label = 'GET OUR FREE GROWTH PLAN'; include __DIR__ . '/includes/cta-form.php'; ?>
                 </div>
             </div>
         </div>

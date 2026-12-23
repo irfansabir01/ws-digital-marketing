@@ -100,7 +100,7 @@ include 'header.php';
                     </div>
                 </div>
                 <div class="cta-form-wrap">
-                    <?php $cta_button_label = 'GET MY FREE GROWTH PLAN'; include __DIR__ . '/includes/cta-form.php'; ?>
+                    <?php $cta_button_label = 'GET OUR FREE GROWTH PLAN'; include __DIR__ . '/includes/cta-form.php'; ?>
                 </div>
             </div>
         </div>

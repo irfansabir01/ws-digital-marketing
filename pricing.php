@@ -86,7 +86,7 @@ include 'header.php';
                 </div>
                 <div class="cta-form-wrap">
                     <?php
-                    $cta_button_label = 'GET MY FREE GROWTH PLAN';
+                    $cta_button_label = 'GET OUR FREE GROWTH PLAN';
                     $cta_plan = $selected_plan;
                     $cta_prefill_message = $selected_plan !== '' ? "I'm interested in the {$selected_plan} plan and would like to learn more." : '';
                     include __DIR__ . '/includes/cta-form.php';

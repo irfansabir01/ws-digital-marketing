@@ -41,7 +41,7 @@ $whyChoose = [
     // the top); the fallback is only used if that total is not available.
     'results'      => [['782K', 'search impressions', 'search impressions'], ['6.54K', 'organic clicks', 'organic clicks'], ['4.19K', 'Google Business Profile interactions', 'gbp interactions'], ['1.07K', 'calls from Google', 'calls from gbp']],
     'results_note' => 'Combined client results, May–September 2026',
-    'cta_primary'   => ['Get My Free Growth Plan', '/contact'],
+    'cta_primary'   => ['Get Our Free Growth Plan', '/contact'],
     'cta_secondary' => ['See Our Case Studies', '/case-studies'],
 ];
 

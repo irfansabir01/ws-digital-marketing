@@ -13,7 +13,7 @@ include 'header.php';
             <h1 class="fade-up">PRACTICAL MARKETING. <br><span class="text-gradient">CLEAR PRIORITIES FOR YOUR BUSINESS.</span></h1>
             <p class="hero-subtitle fade-up">Digital marketing for small and local businesses &mdash; bringing together websites, search and advertising in a plan shaped around your customers, goals and budget.</p>
             <div class="hero-buttons fade-up">
-                <a href="#contact" class="btn-primary">GET MY FREE GROWTH PLAN <i class="fa-solid fa-arrow-right" style="margin-left: 5px;"></i></a>
+                <a href="#contact" class="btn-primary">GET OUR FREE GROWTH PLAN <i class="fa-solid fa-arrow-right" style="margin-left: 5px;"></i></a>
                 <a href="/industries" class="btn-secondary">VIEW ALL INDUSTRIES</a>
             </div>
         </div>
@@ -88,7 +88,7 @@ include 'header.php';
                     </div>
                 </div>
                 <div class="cta-form-wrap">
-                    <?php $cta_button_label = 'GET MY FREE GROWTH PLAN'; include __DIR__ . '/includes/cta-form.php'; ?>
+                    <?php $cta_button_label = 'GET OUR FREE GROWTH PLAN'; include __DIR__ . '/includes/cta-form.php'; ?>
                 </div>
             </div>
         </div>

@@ -124,7 +124,7 @@ include 'header.php';
             <p class="hero-subtitle fade-up">SEO, Google Ads, social media and website design that help Australian businesses attract the right customers, generate more enquiries and increase online sales.</p>
 
             <div class="hero-buttons fade-up">
-                <a href="#contact" class="btn-primary">GET MY FREE GROWTH PLAN <i class="fa-solid fa-arrow-right" style="margin-left: 5px;"></i></a>
+                <a href="#contact" class="btn-primary">GET OUR FREE GROWTH PLAN <i class="fa-solid fa-arrow-right" style="margin-left: 5px;"></i></a>
                 <a href="/case-studies" class="btn-secondary">VIEW OUR WORK</a>
             </div>
         </div>

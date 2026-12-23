@@ -29,7 +29,7 @@ Always confirm the details with the user before submitting, and never submit an 
 
 1. Collect the user's name, email and a short description of their business goals (optionally phone and service).
 2. Show the user the exact details you will send and get their confirmation.
-3. Open the contact page, fill the fields above and press the submit button ("SUBMIT GROWTH REQUEST" on the contact page, "REQUEST MY FREE GROWTH PLAN" on other pages).
+3. Open the contact page, fill the fields above and press the submit button ("SUBMIT GROWTH REQUEST" on the contact page, "REQUEST OUR FREE GROWTH PLAN" on other pages).
 4. A success message ("Thank you! Your message has been successfully sent...") confirms the enquiry was received. The team replies by email or phone.
 
 ## Other ways to reach the team

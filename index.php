@@ -385,7 +385,7 @@ foreach (sydney_registry() as $syKey => $syReg): ?>
                     </div>
                 </div>
                 <div class="cta-form-wrap">
-                    <?php $cta_button_label = 'REQUEST MY FREE GROWTH PLAN'; include __DIR__ . '/includes/cta-form.php'; ?>
+                    <?php $cta_button_label = 'REQUEST OUR FREE GROWTH PLAN'; include __DIR__ . '/includes/cta-form.php'; ?>
                 </div>
             </div>
         </div>

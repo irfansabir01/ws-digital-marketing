@@ -7,7 +7,7 @@
 // carried as a hidden field, e.g. from pricing.php's plan buttons) and
 // $cta_prefill_message (starting text for the message box) before including
 // this file.
-$cta_button_label = $cta_button_label ?? 'REQUEST MY FREE GROWTH PLAN';
+$cta_button_label = $cta_button_label ?? 'REQUEST OUR FREE GROWTH PLAN';
 $cta_default_service = $cta_default_service ?? '';
 $cta_selected_service = $_POST['service'] ?? $cta_default_service;
 $cta_plan = $_POST['plan'] ?? $cta_plan ?? '';

@@ -24,7 +24,7 @@ return [
         'Both may begin on Google, yet they need different pages, evidence and reasons to make contact. W&amp;S Digital Marketing helps businesses plan search visibility around those real decisions. Our team is based in nearby Melonba, and our approach starts with the services you deliver, the customers you want, and the work your website can realistically support.',
         'If you are comparing an SEO agency in Marsden Park, the useful question is not whether an agency can repeat your suburb name. It is whether the work will help real customers find, understand and contact your business. This page explains the practical decisions, the work involved and how to compare a proposal.',
     ],
-    'cta_label' => 'GET MY FREE SEO REVIEW',
+    'cta_label' => 'GET MY FREE SEO AUDIT',
     'cta_service' => 'Search Engine Optimisation',
     'nearby' => ['Melonba', 'Riverstone', 'Schofields', 'Box Hill'],
     'nearby_text' => 'Melonba, Riverstone, Schofields and Box Hill',

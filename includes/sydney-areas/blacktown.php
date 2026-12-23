@@ -24,7 +24,7 @@ return [
         'W&amp;S Digital Marketing approaches Blacktown SEO by examining the services customers need, the information that earns trust and the parts of a website that prevent an enquiry. The aim is a discoverable, useful service website rather than a collection of suburb keywords.',
         'If you are comparing an SEO agency in Blacktown, the useful question is not whether an agency can repeat your suburb name. It is whether the work will help real customers find, understand and contact your business. This page explains the practical decisions, the work involved and how to compare a proposal.',
     ],
-    'cta_label' => 'GET MY FREE SEO REVIEW',
+    'cta_label' => 'GET MY FREE SEO AUDIT',
     'cta_service' => 'Search Engine Optimisation',
     'nearby' => ['Seven Hills', 'Prospect', 'Kings Langley'],
     'nearby_text' => 'Seven Hills, Prospect and Kings Langley',

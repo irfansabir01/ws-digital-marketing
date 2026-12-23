@@ -231,7 +231,7 @@ $registry = sydney_registry();
                         <li><i class="fa-solid fa-bullseye"></i><span><strong>Service</strong> <?php echo $e(html_entity_decode($sy['service'], ENT_QUOTES, 'UTF-8')); ?> for <?php echo $isArea ? $e($sy['suburb']) : 'Sydney'; ?> businesses</span></li>
                         <li><i class="fa-solid fa-location-dot"></i><span><strong><?php echo $isArea ? 'Nearby areas' : 'Coverage'; ?></strong> <?php echo $isArea ? $e($sy['nearby_text']) : 'Greater Sydney, from our office in Melonba'; ?></span></li>
                         <li><i class="fa-solid fa-file-contract"></i><span><strong>Plans</strong> Month-to-month, no lock-in contracts</span></li>
-                        <li><i class="fa-solid fa-comments"></i><span><strong>Next step</strong> A zero-obligation review of what you have now</span></li>
+                        <li><i class="fa-solid fa-comments"></i><span><strong>Next step</strong> A zero-obligation <?php echo stripos($sy['cta_label'], 'audit') !== false ? 'audit' : 'review'; ?> of what you have now</span></li>
                     </ul>
                 </div>
                 <div class="agency-image-wrapper agency-image-natural"><?php echo $syImg('a', '(max-width: 900px) 92vw, 560px'); ?></div>
@@ -674,7 +674,7 @@ foreach ($sy['sections'] as $i => $sec):
         <div class="container">
             <div class="cta-box cta-box-split fade-up">
                 <div class="cta-info">
-                    <div class="cta-badge"><i class="fa-solid fa-rocket"></i> Free <?php echo $e($short); ?> Review</div>
+                    <div class="cta-badge"><i class="fa-solid fa-rocket"></i> Free <?php echo $e($short), stripos($sy['cta_label'], 'audit') !== false ? ' Audit' : ' Review'; ?></div>
                     <h2><?php echo $e($sy['cta']['title']); ?></h2>
                     <div class="sy-cta-copy"><?php echo $paras($sy['cta']['paras']); ?></div>
                     <div class="cta-features">

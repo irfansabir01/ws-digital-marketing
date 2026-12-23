@@ -11,8 +11,8 @@ return [
     'short' => 'SEO',
     'primary_keyword' => 'seo sydney',
     'secondary_keywords' => ['seo agency sydney', 'seo services sydney', 'seo company sydney', 'seo consultant sydney', 'local seo sydney', 'seo specialist sydney', 'seo expert sydney', 'affordable seo sydney'],
-    'meta_title' => 'SEO Sydney | Local SEO That Brings Leads | W&S',
-    'meta_description' => 'Get found in Sydney searches. W&S Digital Marketing builds local SEO plans around calls, quotes and sales.',
+    'meta_title' => 'SEO Agency Sydney | Local SEO for More Calls & Leads',
+    'meta_description' => 'Sydney SEO agency helping local businesses get found, called and chosen on Google. Clear reports and no lock-in contracts. Get your free SEO audit.',
     'og_description' => 'Get found for relevant Sydney searches. W&S Digital Marketing plans technical SEO, local visibility and service content around real enquiries.',
     'h1_main' => 'SEO Sydney',
     'h1_sub' => 'Turn Local Searches Into Real Enquiries',
@@ -21,7 +21,7 @@ return [
         'Potential customers are finding competitors at the moment they are ready to enquire. W&amp;S Digital Marketing helps Sydney businesses improve how their websites are discovered, understood and used, with search work connected to phone calls, quote requests and sales rather than rankings in isolation.',
         'Our office is in Melonba, in Sydney\'s north-west, and we work with businesses throughout Greater Sydney. Whether you serve customers in Blacktown, the Hills District, Parramatta, the CBD or several regions, we can assess where demand exists and build a search plan around the customers you actually want.',
     ],
-    'cta_label' => 'GET MY FREE SEO REVIEW',
+    'cta_label' => 'GET MY FREE SEO AUDIT',
     'cta_service' => 'Search Engine Optimisation',
     'sections' => [
         [

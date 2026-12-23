@@ -14,17 +14,17 @@ return [
     'short' => 'SEO',
     'primary_keyword' => 'seo surry hills',
     'secondary_keywords' => ['seo agency surry hills', 'seo services surry hills', 'seo company surry hills', 'digital marketing surry hills', 'digital marketing agency surry hills', 'marketing agency surry hills', 'local seo surry hills', 'seo expert surry hills'],
-    'meta_title' => 'SEO Surry Hills | Local SEO Agency Inner Sydney',
-    'meta_description' => 'Competing in Surry Hills search takes more than a suburb page. We build local and B2B SEO for venues, studios and startups. Free review, no lock in.',
+    'meta_title' => 'SEO Surry Hills | SEO Agency for Ambitious Businesses',
+    'meta_description' => 'Surry Hills SEO agency for venues, studios, startups and professional firms. Stand out in a tough market with no lock-in. Get your free SEO audit.',
     'og_description' => 'Competing in Surry Hills search takes more than a suburb page. We build local and B2B SEO for venues, studios and startups from W&S Digital Marketing.',
     'h1_main' => 'SEO',
     'h1_sub' => 'Surry Hills',
     'lead' => 'Surry Hills is one of the more demanding places in Sydney to compete in search. Within a few blocks you have restaurants, small bars and cafes fighting for immediate local attention, design studios and agencies selling nationally, startups working out of co working floors, and professional firms chasing high value clients. Those businesses need different campaigns, and the common mistake is running the same playbook for all of them.',
     'intro' => [
         'W&amp;S Digital Marketing builds SEO campaigns for Surry Hills businesses with that distinction made clear from the start. If your customers walk in, we work on map visibility, reviews and the handful of pages that answer practical questions. If your clients find you through research, we work on content depth, topical relevance and the pages that win a comparison. Often it is both, in a deliberate order.',
-        'Built for hospitality venues, creative studios and agencies, startups and software businesses, allied health, boutique professional services, fitness and personal services, showrooms and retail. There are two campaign types: local visibility for walk in demand, and research driven SEO for clients who compare before they contact. Core work covers technical repairs, content that answers real buyer questions, Google Business Profile optimisation, review strategy, internal linking and local credibility. This is a competitive market, so we set expectations against your category rather than a general promise. The start point is a free review of where you appear now and what we would change first.',
+        'Built for hospitality venues, creative studios and agencies, startups and software businesses, allied health, boutique professional services, fitness and personal services, showrooms and retail. There are two campaign types: local visibility for walk in demand, and research driven SEO for clients who compare before they contact. Core work covers technical repairs, content that answers real buyer questions, Google Business Profile optimisation, review strategy, internal linking and local credibility. This is a competitive market, so we set expectations against your category rather than a general promise. The start point is a free audit of where you appear now and what we would change first.',
     ],
-    'cta_label' => 'GET MY FREE SEO REVIEW',
+    'cta_label' => 'GET MY FREE SEO AUDIT',
     'cta_service' => 'Search Engine Optimisation',
     'nearby' => ['Darlinghurst', 'Redfern', 'Chippendale'],
     'nearby_text' => 'Darlinghurst, Redfern and Chippendale',
@@ -366,9 +366,9 @@ return [
         ],
     ],
     'cta' => [
-        'title' => 'Request a free SEO review for your Surry Hills business',
+        'title' => 'Request a free SEO audit for your Surry Hills business',
         'paras' => [
-            'Send through your website and what you want more of, whether that is bookings, qualified enquiries or better quality leads. We will come back with a short review: where you appear now, who is ahead of you and why, and the position we would recommend competing for first. No obligation and no lock in contract. <a href="/contact">Contact W&amp;S Digital Marketing</a> to request your free SEO review.',
+            'Send through your website and what you want more of, whether that is bookings, qualified enquiries or better quality leads. We will come back with a short audit: where you appear now, who is ahead of you and why, and the position we would recommend competing for first. No obligation and no lock in contract. <a href="/contact">Contact W&amp;S Digital Marketing</a> to request your free SEO audit.',
         ],
     ],
     'faqs' => [

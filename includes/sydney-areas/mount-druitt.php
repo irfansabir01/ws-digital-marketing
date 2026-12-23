@@ -24,7 +24,7 @@ return [
         'W&amp;S Digital Marketing helps Mount Druitt businesses improve their visibility in organic search and turn relevant visits into useful enquiries. We look at the services you want to sell, the jobs you can accommodate and the information prospective customers need before they decide to contact you.',
         'Our team is based in Melonba and works with businesses across Sydney. Whether you run a workshop, a property maintenance company, a local shop or a professional practice, we examine your current search presence and propose sensible improvements that fit your capacity and your budget.',
     ],
-    'cta_label' => 'GET MY FREE SEO REVIEW',
+    'cta_label' => 'GET MY FREE SEO AUDIT',
     'cta_service' => 'Search Engine Optimisation',
     'nearby' => ['Rooty Hill', 'Doonside', 'Minchinbury'],
     'nearby_text' => 'Rooty Hill, Doonside and Minchinbury',

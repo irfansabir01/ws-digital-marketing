@@ -24,7 +24,7 @@ return [
         'W&amp;S Digital Marketing approaches North Sydney SEO as a commercial decision, not a visibility exercise. The work starts with the market a firm wants to serve, the engagements it is qualified to undertake, and the evidence that helps a prospective client understand what it can do.',
         'If you are comparing an SEO agency in North Sydney, the useful question is not whether an agency can repeat your suburb name. It is whether the work will help the right organisations find your firm, assess its capabilities fairly, and start a conversation that is worth your team\'s time. This page explains the practical decisions, the work involved, and how to compare a proposal.',
     ],
-    'cta_label' => 'GET MY FREE SEO REVIEW',
+    'cta_label' => 'GET MY FREE SEO AUDIT',
     'cta_service' => 'Search Engine Optimisation',
     'nearby' => ['Crows Nest', 'St Leonards', 'Neutral Bay'],
     'nearby_text' => 'Crows Nest, St Leonards and Neutral Bay',

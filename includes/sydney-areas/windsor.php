@@ -23,9 +23,9 @@ return [
     'intro' => [
         'W&amp;S Digital Marketing is based in Melonba, around twenty minutes from Windsor along Richmond Road, so this is genuinely our part of Sydney. We build local search campaigns for businesses across Windsor, South Windsor, Richmond, McGraths Hill, Bligh Park, Wilberforce, Pitt Town and the rural areas beyond them.',
         'Built for trades, earthmoving and plant, rural and agricultural suppliers, equestrian services, tourism and venues, allied health, retail and professional services. The core work is technical repairs, service pages written for real searches, Google Business Profile optimisation, service area setup, reviews, citations and content that answers buyer questions.',
-        'Being based nearby helps for in person meetings and for understanding how far customers here will actually travel. Reporting covers enquiries with the source attached, rankings by town, map performance and the pages producing results. The start point is a free review showing where you appear now and the first three changes worth making.',
+        'Being based nearby helps for in person meetings and for understanding how far customers here will actually travel. Reporting covers enquiries with the source attached, rankings by town, map performance and the pages producing results. The start point is a free audit showing where you appear now and the first three changes worth making.',
     ],
-    'cta_label' => 'GET MY FREE SEO REVIEW',
+    'cta_label' => 'GET MY FREE SEO AUDIT',
     'cta_service' => 'Search Engine Optimisation',
     'nearby' => ['Richmond', 'McGraths Hill', 'Wilberforce'],
     'nearby_text' => 'Richmond, McGraths Hill and Wilberforce',
@@ -324,9 +324,9 @@ return [
         ],
     ],
     'cta' => [
-        'title' => 'Get a free SEO review for your Windsor business',
+        'title' => 'Get a free SEO audit for your Windsor business',
         'paras' => [
-            'Send us your website and the towns and services you most want enquiries from. We will reply with a short review: where you appear now, which local businesses are ahead of you and why, and the first three changes we would make. No obligation, and we will tell you if SEO is not the right next step for you. <a href="/contact">Request your free SEO review</a>.',
+            'Send us your website and the towns and services you most want enquiries from. We will reply with a short audit: where you appear now, which local businesses are ahead of you and why, and the first three changes we would make. No obligation, and we will tell you if SEO is not the right next step for you. <a href="/contact">Request your free SEO audit</a>.',
         ],
     ],
     'faqs' => [

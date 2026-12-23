@@ -24,7 +24,7 @@ return [
         'W&amp;S Digital Marketing provides SEO for Wetherill Park manufacturers, wholesalers, distributors and industrial service companies that want more relevant organic visibility. The work is shaped around the products and services the business actually sells, the buyers it wants to reach and the information those buyers need before they request a price.',
         'The agency is based in Melonba and works with businesses across Sydney. There is no Wetherill Park office, and no need for one: the campaign is built on the business\'s catalogue, capabilities and service area, not on a local shopfront. This page explains how an industrial SEO campaign is planned, what it covers and how its results are measured.',
     ],
-    'cta_label' => 'GET MY FREE SEO REVIEW',
+    'cta_label' => 'GET MY FREE SEO AUDIT',
     'cta_service' => 'Search Engine Optimisation',
     'nearby' => ['Smithfield', 'Fairfield', 'Bossley Park'],
     'nearby_text' => 'Smithfield, Fairfield and Bossley Park',

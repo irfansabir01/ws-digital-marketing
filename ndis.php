@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/cta-form-handler.php';
-$page_title = 'NDIS Provider Marketing | Reach More Participants';
-$page_description = 'Help participants and families find your NDIS service with local SEO and a clear, compliant website. Request a free marketing review.';
+$page_title = 'NDIS Marketing Agency | Get More Participant Enquiries';
+$page_description = 'NDIS marketing for providers who want more genuine enquiries. Local SEO, clear websites and ads that build trust. Get your free marketing audit now.';
 $page_no_suffix = true; // the title already carries the brand/keyword, so no auto suffix
 include 'header.php';
 ?>

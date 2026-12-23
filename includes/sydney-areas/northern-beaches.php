@@ -24,7 +24,7 @@ return [
         'W&amp;S Digital Marketing provides SEO for Northern Beaches businesses that want a better connection between online discovery and real customer demand. The work starts with the market you serve, the condition of your website and the actions your customers should take — then shapes search visibility around how your business actually operates, whether the goal is more bookings, better local service enquiries or helping shoppers discover your products.',
         'Our team is based in Melonba and works with businesses across Sydney. This page explains the regional decisions that matter on the Northern Beaches: the catchment to target, the services to be discovered for, the local search and Maps basics, the different needs of trades, hospitality and retail, and how to judge whether a campaign is working — without promising a fixed ranking or a fixed date for results.',
     ],
-    'cta_label' => 'GET MY FREE SEO REVIEW',
+    'cta_label' => 'GET MY FREE SEO AUDIT',
     'cta_service' => 'Search Engine Optimisation',
     'nearby' => ['Brookvale', 'Dee Why', 'Manly'],
     'nearby_text' => 'Brookvale, Dee Why and Manly',

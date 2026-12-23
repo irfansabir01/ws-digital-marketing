@@ -15,7 +15,7 @@ return [
     'primary_keyword' => 'seo eastern suburbs',
     'secondary_keywords' => ['seo agency eastern suburbs', 'seo services eastern suburbs', 'seo company eastern suburbs', 'digital marketing eastern suburbs', 'digital marketing agency eastern suburbs', 'marketing agency eastern suburbs', 'local seo eastern suburbs', 'seo expert eastern suburbs'],
     'meta_title' => 'SEO Eastern Suburbs Sydney | Get More Local Customers',
-    'meta_description' => 'Eastern Suburbs SEO specialists helping clinics, cafes and trades get found from Bondi to Maroubra. No lock-in contracts. Get your free SEO review.',
+    'meta_description' => 'Eastern Suburbs SEO specialists helping clinics, cafes and trades get found from Bondi to Maroubra. No lock-in contracts. Get your free SEO audit.',
     'og_description' => 'Want more Bondi, Randwick and Coogee enquiries? W&S builds local SEO that ranks you in Google Maps and search, with clear reporting from W&S Digital Marketing.',
     'h1_main' => 'SEO Services in',
     'h1_sub' => 'Eastern Suburbs',
@@ -23,7 +23,7 @@ return [
     'intro' => [
         'We are a Sydney SEO team based in the city\'s north west, and we work with Eastern Suburbs clients remotely and on site. That matters less than what we can prove: a clear plan, work you can see in your own analytics, and reporting that talks about enquiries rather than vanity numbers.',
     ],
-    'cta_label' => 'GET MY FREE SEO REVIEW',
+    'cta_label' => 'GET MY FREE SEO AUDIT',
     'cta_service' => 'Search Engine Optimisation',
     'nearby' => ['Bondi', 'Randwick', 'Coogee'],
     'nearby_text' => 'Bondi, Randwick and Coogee',
@@ -39,7 +39,7 @@ return [
                 'What you get: technical fixes, suburb pages written properly, Google Business Profile work, local citations, review strategy and content planned around real questions',
                 'Who it suits: clinics, hospitality venues, trades, professional services, retail and premium service providers in the 2021 to 2035 postcode range',
                 'How we report: calls, form enquiries, direction requests and ranking movement by suburb, not a single site wide average',
-                'Start point: a free review of your current visibility, with the three changes that would make the biggest difference',
+                'Start point: a free audit of your current visibility, with the three changes that would make the biggest difference',
             ],
             'subs' => [],
             'image' => 'b',
@@ -372,7 +372,7 @@ return [
     'cta' => [
         'title' => 'Talk to Us About SEO in the Eastern Suburbs',
         'paras' => [
-            'Send through your website and the suburbs that matter most to you, and we will reply with a short review: where you currently appear, who is beating you and why, and the three changes worth making first. There is no obligation and we will tell you if we think SEO is not your best next step. <a href="/contact">Request your free SEO review</a>.',
+            'Send through your website and the suburbs that matter most to you, and we will reply with a short audit: where you currently appear, who is beating you and why, and the three changes worth making first. There is no obligation and we will tell you if we think SEO is not your best next step. <a href="/contact">Request your free SEO audit</a>.',
         ],
     ],
     'faqs' => [
@@ -390,7 +390,7 @@ return [
         ],
         [
             'q' => 'How much should an Eastern Suburbs business budget for SEO?',
-            'a' => 'Budget depends on competition, how many services and suburbs you target, and how much content and technical work the site needs. A single location clinic needs far less than a multi service trade covering the whole region. We quote after a review rather than from a package list, so the scope matches the result you need.',
+            'a' => 'Budget depends on competition, how many services and suburbs you target, and how much content and technical work the site needs. A single location clinic needs far less than a multi service trade covering the whole region. We quote after an audit rather than from a package list, so the scope matches the result you need.',
         ],
         [
             'q' => 'Can SEO bring bookings for a Bondi cafe or restaurant?',

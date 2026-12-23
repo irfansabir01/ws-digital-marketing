@@ -15,16 +15,16 @@ return [
     'primary_keyword' => 'seo hurstville',
     'secondary_keywords' => ['seo agency hurstville', 'seo services hurstville', 'seo company hurstville', 'digital marketing hurstville', 'digital marketing agency hurstville', 'marketing agency hurstville', 'local seo hurstville', 'seo expert hurstville'],
     'meta_title' => 'SEO Hurstville | Local SEO Agency St George NSW',
-    'meta_description' => 'Reach Hurstville, Kogarah and Rockdale customers in search. W&S builds local and bilingual SEO for St George clinics, retail and trades. Free review.',
+    'meta_description' => 'Reach Hurstville, Kogarah and Rockdale customers in search. W&S builds local and bilingual SEO for St George clinics, retail and trades. Free audit.',
     'og_description' => 'Reach Hurstville, Kogarah and Rockdale customers with local and bilingual SEO for St George clinics, retail and trades from W&S Digital Marketing.',
     'h1_main' => 'SEO Services in',
     'h1_sub' => 'Hurstville',
     'lead' => 'Hurstville is one of the busiest commercial centres in southern Sydney, and it is also one of the most competitive places to be found online. SEO in Hurstville means ranking in two directions at once: for the customers typing in English, and for the large share of local residents who search, read reviews and compare businesses in another language, most often Chinese.',
     'intro' => [
         'W&amp;S Digital Marketing builds local search campaigns for Hurstville and the wider St George area, covering Kogarah, Rockdale, Beverly Hills, Penshurst, Mortdale, Carlton and Allawah. We work on the website, the Google Business Profile and the local signals that decide who appears when someone nearby is ready to book.',
-        'Built for: medical and dental clinics, allied health, tutoring and education, retail, restaurants, property services, migration and accounting practices. Core work: technical repairs, service pages written for real searches, Google Business Profile optimisation, review systems, local citations, and content planned for a bilingual audience where that applies. Area covered: Hurstville, Kogarah, Rockdale, Beverly Hills, Penshurst, Mortdale, Bexley, Carlton, Allawah, Oatley, Peakhurst, Riverwood, Narwee and Kingsgrove. Reporting: enquiries with the source attached, suburb level rankings, map performance and the pages carrying the result. Start point: a free review of where you appear now and the three changes worth making first.',
+        'Built for: medical and dental clinics, allied health, tutoring and education, retail, restaurants, property services, migration and accounting practices. Core work: technical repairs, service pages written for real searches, Google Business Profile optimisation, review systems, local citations, and content planned for a bilingual audience where that applies. Area covered: Hurstville, Kogarah, Rockdale, Beverly Hills, Penshurst, Mortdale, Bexley, Carlton, Allawah, Oatley, Peakhurst, Riverwood, Narwee and Kingsgrove. Reporting: enquiries with the source attached, suburb level rankings, map performance and the pages carrying the result. Start point: a free audit of where you appear now and the three changes worth making first.',
     ],
-    'cta_label' => 'GET MY FREE SEO REVIEW',
+    'cta_label' => 'GET MY FREE SEO AUDIT',
     'cta_service' => 'Search Engine Optimisation',
     'nearby' => ['Kogarah', 'Rockdale', 'Beverly Hills'],
     'nearby_text' => 'Kogarah, Rockdale and Beverly Hills',
@@ -448,9 +448,9 @@ return [
         ],
     ],
     'cta' => [
-        'title' => 'Request a Free SEO Review for Your Hurstville Business',
+        'title' => 'Request a Free SEO Audit for Your Hurstville Business',
         'paras' => [
-            'Send through your website and the services and suburbs you most want to be found for. We will reply with a short review covering where you appear now, which local competitors are ahead of you and why, and the three changes we would make first. No obligation, and no pitch for work you do not need. <a href="/contact">Request your free SEO review</a>.',
+            'Send through your website and the services and suburbs you most want to be found for. We will reply with a short audit covering where you appear now, which local competitors are ahead of you and why, and the three changes we would make first. No obligation, and no pitch for work you do not need. <a href="/contact">Request your free SEO audit</a>.',
         ],
     ],
     'faqs' => [

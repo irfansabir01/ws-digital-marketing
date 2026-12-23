@@ -15,7 +15,7 @@ return [
     'primary_keyword' => 'seo sutherland shire',
     'secondary_keywords' => ['seo agency sutherland shire', 'seo services sutherland shire', 'seo company sutherland shire', 'digital marketing sutherland shire', 'digital marketing agency sutherland shire', 'marketing agency sutherland shire', 'local seo sutherland shire', 'seo expert sutherland shire'],
     'meta_title' => 'SEO Sutherland Shire | Win More Local Calls & Enquiries',
-    'meta_description' => 'Local SEO for Sutherland Shire businesses that want more calls. Get found from Cronulla to Miranda, with no lock-in. Claim your free SEO review now.',
+    'meta_description' => 'Local SEO for Sutherland Shire businesses that want more calls. Get found from Cronulla to Miranda, with no lock-in. Claim your free SEO audit now.',
     'og_description' => 'Get found by Cronulla, Miranda and Sutherland customers with local SEO for Shire trades, clinics and venues from W&S Digital Marketing.',
     'h1_main' => 'SEO Services in',
     'h1_sub' => 'Sutherland Shire',
@@ -26,9 +26,9 @@ return [
         'Core work: technical repairs, service pages written for real searches, Google Business Profile optimisation, review systems, local citations and content that answers buyer questions',
         'Strong fit for: service area businesses that travel to the customer and need visibility across multiple suburbs from one base',
         'Reporting: enquiry volume and source, suburb by suburb ranking, map performance and the pages doing the work',
-        'Starting point: a free review showing where you sit against the businesses currently taking your enquiries',
+        'Starting point: a free audit showing where you sit against the businesses currently taking your enquiries',
     ],
-    'cta_label' => 'GET MY FREE SEO REVIEW',
+    'cta_label' => 'GET MY FREE SEO AUDIT',
     'cta_service' => 'Search Engine Optimisation',
     'nearby' => ['Cronulla', 'Miranda', 'Sutherland'],
     'nearby_text' => 'Cronulla, Miranda and Sutherland',
@@ -290,9 +290,9 @@ return [
         ],
     ],
     'cta' => [
-        'title' => 'Get a free SEO review for your Shire business',
+        'title' => 'Get a free SEO audit for your Shire business',
         'paras' => [
-            'Send us your website and the suburbs you want to win, and we will come back with a short, direct review: where you appear now, which local competitors are ahead and why, and the three changes that would make the most difference. No obligation, and no pressure to buy something you do not need. <a href="/contact">Request your free SEO review</a>.',
+            'Send us your website and the suburbs you want to win, and we will come back with a short, direct audit: where you appear now, which local competitors are ahead and why, and the three changes that would make the most difference. No obligation, and no pressure to buy something you do not need. <a href="/contact">Request your free SEO audit</a>.',
         ],
     ],
     'faqs' => [

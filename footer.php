@@ -76,6 +76,7 @@
     <div id="scroll-progress"></div>
     <a href="https://wa.me/61403889630" target="_blank" rel="noopener noreferrer" id="whatsapp-chat" aria-label="Chat with us on WhatsApp" title="Chat with us on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
     <button id="back-to-top" aria-label="Back to top" title="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+    <?php include __DIR__ . '/includes/chatbot-widget.php'; ?>
 
     <!-- Site JS: nav, scroll effects, GSAP animations, and stat counters -- loads and
          runs as soon as gsap/ScrollTrigger are ready, independent of Three.js below.

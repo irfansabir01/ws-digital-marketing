@@ -25,6 +25,7 @@ jobs:
           npx --yes clean-css-cli@5.6.3 -o css/style.css css/style.css
           npx --yes terser@5.36.0 js/main.js -c -m -o js/main.js
           npx --yes terser@5.36.0 js/bg-animation.js -c -m -o js/bg-animation.js
+          npx --yes terser@5.36.0 js/chatbot.js -c -m -o js/chatbot.js
 
       - name: Deploy via lftp (FTP, explicit passive mode)
         env:

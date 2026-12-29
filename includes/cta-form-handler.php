@@ -52,6 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['name'], $_POST['email
 
         $cta_mailed = mail($cta_to, $cta_subject, $cta_body, $cta_headers);
         enquiry_mark_emailed($cta_enquiry_id, $cta_mailed);
+        enquiry_send_autoreply($cta_enquiry_id, $cta_name, $cta_email);
         // The enquiry counts as received if it was emailed OR saved to the tracker.
         if ($cta_mailed || $cta_enquiry_id) {
             $cta_email_sent = true;

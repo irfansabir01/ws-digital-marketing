@@ -52,10 +52,19 @@ function enquiry_ensure_table(PDO $pdo): bool
     }
     try {
         $pdo->exec(enquiry_create_table_sql());
-        return $ok = true;
     } catch (Throwable $e) {
         return $ok = false;
     }
+    // Added later: whether the automatic "we received your enquiry" email went out.
+    try {
+        $has = $pdo->query("SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'enquiries' AND COLUMN_NAME = 'autoreply_sent'")->fetchColumn();
+        if (!(int) $has) {
+            $pdo->exec('ALTER TABLE enquiries ADD COLUMN autoreply_sent TINYINT(1) NOT NULL DEFAULT 0');
+        }
+    } catch (Throwable $e) {
+        // the auto-reply simply stays off until the column can be added
+    }
+    return $ok = true;
 }
 
 // Saves one enquiry. $d keys: name, email, phone, service, plan, source,
@@ -110,4 +119,71 @@ function enquiry_mark_emailed(?int $id, bool $sent): void
     } catch (Throwable $e) {
         // best-effort
     }
+}
+
+
+// Automatic "we received your enquiry" email to the person who filled in a form.
+// Called by the contact page and the CTA forms right after the notification email
+// to the team. Fail-safe like the rest of this file: a failure here never affects
+// the form or the notification email.
+//
+// Abuse guards (a form that emails whatever address it is given can be misused):
+//   * the email never repeats what the visitor typed apart from their first name;
+//   * one auto-reply per enquiry, and none to an address that already got one in the
+//     last hour;
+//   * at most 30 auto-replies an hour across the whole site.
+function enquiry_send_autoreply(?int $enquiryId, string $name, string $email): bool
+{
+    $pdo = seo_db();
+    if (!$enquiryId || !$pdo || !filter_var($email, FILTER_VALIDATE_EMAIL) || !enquiry_ensure_table($pdo)) {
+        return false;
+    }
+    try {
+        $row = $pdo->prepare('SELECT autoreply_sent FROM enquiries WHERE id = ?');
+        $row->execute([$enquiryId]);
+        $done = $row->fetchColumn();
+        if ($done === false || (int) $done === 1) {
+            return false;
+        }
+        $recent = $pdo->prepare('SELECT COUNT(*) FROM enquiries WHERE email = ? AND autoreply_sent = 1 AND updated_at > (NOW() - INTERVAL 1 HOUR)');
+        $recent->execute([$email]);
+        if ((int) $recent->fetchColumn() > 0) {
+            return false;
+        }
+        if ((int) $pdo->query('SELECT COUNT(*) FROM enquiries WHERE autoreply_sent = 1 AND updated_at > (NOW() - INTERVAL 1 HOUR)')->fetchColumn() >= 30) {
+            return false;
+        }
+    } catch (Throwable $e) {
+        return false;
+    }
+
+    $first = trim((string) preg_replace('/[^\p{L}\p{N}\' .\-]/u', '', strtok(trim($name), " \t")));
+    $first = function_exists('mb_substr') ? mb_substr($first, 0, 40) : substr($first, 0, 40);
+    $hello = $first !== '' ? 'Hi ' . $first . ',' : 'Hi,';
+
+    $subject = 'We have received your enquiry - W&S Digital Marketing';
+    $body = $hello . "\n\n"
+        . "Thank you for contacting W&S Digital Marketing. We have received your enquiry and a member of our team will get back to you. "
+        . "We typically respond within 2 business hours.\n\n"
+        . "If your enquiry is urgent, you can call us on +61 403 889 630 or reply to this email.\n\n"
+        . "Kind regards,\n"
+        . "W&S Digital Marketing\n"
+        . "https://wsdigitalmarketing.com.au\n"
+        . "info@wsdigitalmarketing.com.au\n";
+
+    $headers = "From: W&S Digital Marketing <info@wsdigitalmarketing.com.au>\r\n";
+    $headers .= "Reply-To: info@wsdigitalmarketing.com.au\r\n";
+    $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
+    $headers .= "Auto-Submitted: auto-replied\r\n";
+    $headers .= 'X-Mailer: PHP/' . phpversion();
+
+    $sent = @mail($email, $subject, $body, $headers);
+    if ($sent) {
+        try {
+            $pdo->prepare('UPDATE enquiries SET autoreply_sent = 1 WHERE id = ?')->execute([$enquiryId]);
+        } catch (Throwable $e) {
+            // best-effort
+        }
+    }
+    return $sent;
 }

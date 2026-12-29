@@ -55,6 +55,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         $mailed = mail($to, $subject, $email_content, $headers);
         enquiry_mark_emailed($enquiry_id, $mailed);
+        enquiry_send_autoreply($enquiry_id, $name, $email);
         // The enquiry counts as received if it was emailed OR saved to the tracker.
         if ($mailed || $enquiry_id) {
             $email_sent = true;

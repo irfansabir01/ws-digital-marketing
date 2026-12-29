@@ -9,6 +9,7 @@
 // team ("Get a free growth plan" form, phone, email, WhatsApp).
 
 require_once __DIR__ . '/enquiries.php';
+require_once __DIR__ . '/chatbot-kb.php';
 
 // [name, description (homepage wording), page]
 function chatbot_services(): array
@@ -61,7 +62,15 @@ function chatbot_config(): array
     return [
         'services' => array_map(fn($s) => ['name' => $s[0], 'text' => $s[1], 'page' => $s[2]], chatbot_services()),
         'pricing' => chatbot_pricing(),
-        'faqs' => array_map(fn($f) => ['q' => $f[0], 'a' => $f[1]], chatbot_faqs()),
+        // the /faq questions, then any Q&A marked "show as a button" in admin -> Chatbot Q&A
+        'faqs' => array_merge(
+            array_map(fn($f) => ['q' => $f[0], 'a' => $f[1]], chatbot_faqs()),
+            array_map(
+                fn($r) => ['q' => $r['question'], 'a' => chatbot_plain((string) $r['answer'], 1500), 'link' => $r['link_url'] !== '' ? [$r['link_label'] !== '' ? $r['link_label'] : 'Read more', $r['link_url']] : null],
+                array_values(array_filter(chatbot_admin_qas(), fn($r) => (int) $r['show_in_menu'] === 1))
+            )
+        ),
+        'askEndpoint' => '/chat-answer',
         'phone' => '+61 403 889 630',
         'phoneHref' => 'tel:+61403889630',
         'whatsapp' => 'https://wa.me/61403889630',

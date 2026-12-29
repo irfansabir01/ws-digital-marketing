@@ -35,6 +35,7 @@ if (admin_has_role('admin')) {
         <a href="case-weekly-all.php" class="<?php echo $current === 'case-weekly-all.php' ? 'active' : ''; ?>" style="padding-left:38px; font-size:0.9em;">&rsaquo; Weekly Update (all)</a>
         <a href="review-list.php" class="<?php echo in_array($current, ['review-list.php', 'review-form.php'], true) ? 'active' : ''; ?>">Reviews</a>
         <a href="video-list.php" class="<?php echo in_array($current, ['video-list.php', 'video-form.php'], true) ? 'active' : ''; ?>">Video Testimonials</a>
+        <a href="chat-qa.php" class="<?php echo in_array($current, ['chat-qa.php', 'chat-qa-form.php'], true) ? 'active' : ''; ?>">Chatbot Q&amp;A</a>
 <?php endif; ?>
         <div class="admin-nav-section">SEO</div>
         <a href="seo-pages.php" class="<?php echo in_array($current, ['seo-pages.php', 'seo-page-form.php'], true) ? 'active' : ''; ?>">Pages SEO</a>

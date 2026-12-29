@@ -147,7 +147,7 @@
     function topicFaq(f) {
         bot({
             text: f.a,
-            links: [{ label: 'More questions and answers', href: '/faq' }],
+            links: [f.link ? { label: f.link[0], href: f.link[1] } : { label: 'More questions and answers', href: '/faq' }],
             chips: backChips([
                 { label: 'Other questions', run: topicFaqs },
                 { label: 'Get a free growth plan', run: function () { topicLead(''); } }
@@ -178,7 +178,16 @@
         });
     }
 
-    function topicFallback() {
+    // A question nobody could answer is remembered (admin -> Chatbot Q&A -> Unanswered)
+    // so a real answer can be added.
+    function logUnanswered(raw) {
+        if (!cfg.askEndpoint || !raw) { return; }
+        var d = new FormData(); d.append('action', 'log'); d.append('q', raw);
+        try { fetch(cfg.askEndpoint, { method: 'POST', body: d, credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+    }
+
+    function topicFallback(raw) {
+        logUnanswered(raw);
         bot({
             text: 'I am not sure about that one. I can help with our services, plans and common questions, or you can leave your details and the team will get back to you personally.',
             chips: [
@@ -290,7 +299,7 @@
         return null;
     }
 
-    function answer(raw) {
+    function localAnswer(raw) {
         var t = ' ' + raw.toLowerCase().replace(/[^a-z0-9&\-\/ ]+/g, ' ') + ' ';
         var f;
 
@@ -321,7 +330,36 @@
         if (has(t, ['call', 'phone', 'ring ', 'email', 'whatsapp', 'contact', 'speak', 'talk to', 'human', 'someone', 'person', 'address', 'location', 'where are you'])) { return topicContact(); }
         if (has(t, [' faq', 'question'])) { return topicFaqs(); }
         if (/^ *(hi|hello|hey|g'?day|good (morning|afternoon|evening))\b/.test(t.trim() + ' ')) { return bot({ text: 'Hello! What would you like to know?', chips: MENU() }); }
-        return topicFallback();
+        return topicFallback(raw);
+    }
+
+    // The website's own answers first (admin Q&As, the FAQ page, service and suburb FAQs),
+    // then the built-in topics above, then "not sure" (which logs the question).
+    function topicKb(res) {
+        bot({
+            text: res.answer,
+            links: res.linkUrl ? [{ label: res.linkLabel || 'Read more', href: res.linkUrl }] : [],
+            chips: backChips([{ label: 'Get a free growth plan', run: function () { topicLead(''); } }])
+        });
+    }
+
+    function ask(raw) {
+        if (!cfg.askEndpoint || !window.fetch) { localAnswer(raw); return; }
+        var finished = false;
+        var data = new FormData(); data.append('action', 'ask'); data.append('q', raw);
+        var timer = window.setTimeout(function () { if (!finished) { finished = true; localAnswer(raw); } }, 4000);
+        fetch(cfg.askEndpoint, { method: 'POST', body: data, credentials: 'same-origin' })
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+                if (finished) { return; }
+                finished = true; window.clearTimeout(timer);
+                if (res && res.found && res.answer) { topicKb(res); } else { localAnswer(raw); }
+            })
+            .catch(function () {
+                if (finished) { return; }
+                finished = true; window.clearTimeout(timer);
+                localAnswer(raw);
+            });
     }
 
     // ---------------------------------------------------------------- open / close
@@ -351,6 +389,6 @@
         if (!text) { return; }
         input.value = '';
         say('user', { text: text });
-        answer(text);
+        ask(text);
     });
 })();

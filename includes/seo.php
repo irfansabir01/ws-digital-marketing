@@ -333,6 +333,14 @@ function seo_is_ignorable_404(string $path): bool
             return true;   // scanner "referring" to the URL it is requesting
         }
     }
+    // Browser dev tools asking for source maps (.map) and bots guessing config files or
+    // mis-reading tel:/mailto: links are noise, not broken links.
+    if (preg_match('#\.map$#i', $path)
+        || preg_match('#/(?:tel|mailto):#i', $path)
+        || preg_match('#^/(?:\.[a-z]+/)?(?:config|env|env-config|runtime-config|appsettings|settings|manifest|asset-manifest|firebase-config|swagger|openapi|package|composer|meta|products)\.(?:js|json)$#i', $path)
+        || preg_match('#^/(?:error_log|ipfs/)#i', $path)) {
+        return true;
+    }
     return seo_is_scanner_path($path) || seo_is_legacy_wp_path($path);
 }
 
@@ -472,7 +480,8 @@ function seo_fixed_redirect_target(string $path): ?string
     if (isset($fixed[$path])) {
         return $fixed[$path];
     }
-    if ($path !== '/sitemap.xml' && preg_match('#^/[^/]*sitemap[^/]*\.xml$#', $path)) {
+    // sitemap_index.xml, wp-sitemap.xml, post-sitemap.xml, /fr/sitemap.xml, /blog/sitemap_index.xml ...
+    if ($path !== '/sitemap.xml' && preg_match('#sitemap[^/]*\.xml$#', $path)) {
         return '/sitemap.xml';
     }
     return null;

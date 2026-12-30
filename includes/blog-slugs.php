@@ -75,7 +75,9 @@ function blog_slug_rewrite_html(string $html): string
     }
     $map = blog_old_to_public();
     $alt = implode('|', array_map(function ($s) { return preg_quote($s, '#'); }, array_keys($map)));
-    return preg_replace_callback('#(/blog/)(' . $alt . ')(?![a-z0-9-])#', function ($m) use ($map) {
+    // Never touch image paths: /images/blog/is-seo-worth-it-for-small-business.webp is a
+    // real file and must keep its name (the slug there is part of a file name, not a URL).
+    return preg_replace_callback('#(?<!/images)(/blog/)(' . $alt . ')(?![a-z0-9-]|\.(?:webp|jpe?g|png|gif|svg|avif))#', function ($m) use ($map) {
         return $m[1] . $map[$m[2]];
     }, $html) ?? $html;
 }

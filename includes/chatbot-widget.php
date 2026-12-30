@@ -10,13 +10,13 @@ $chatConfig = json_encode(chatbot_config(), JSON_UNESCAPED_UNICODE | JSON_UNESCA
             <i class="fa-solid fa-comments" aria-hidden="true"></i><span>Chat with us</span>
         </button>
         <section id="ws-chat-panel" class="ws-chat-panel" role="dialog" aria-label="Chat with W&amp;S Digital Marketing" hidden>
-            <header class="ws-chat-head">
+            <div class="ws-chat-head">
                 <div>
                     <strong>W&amp;S Digital Marketing</strong>
                     <span>Ask a question or get a free growth plan</span>
                 </div>
                 <button type="button" id="ws-chat-close" class="ws-chat-close" aria-label="Close chat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-            </header>
+            </div>
             <div id="ws-chat-log" class="ws-chat-log" role="log" aria-live="polite"></div>
             <form id="ws-chat-form" class="ws-chat-input" autocomplete="off">
                 <label for="ws-chat-text" class="ws-chat-sr">Type your question</label>

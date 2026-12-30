@@ -1963,7 +1963,7 @@
         .ws-chat.is-open .ws-chat-toggle { display: none; }
         .ws-chat-panel {
             position: fixed; left: clamp(12px, 3vw, 28px); bottom: clamp(12px, 3vw, 28px); z-index: 950;
-            width: min(380px, calc(100vw - 24px)); height: min(600px, calc(100vh - 32px)); height: min(600px, calc(100dvh - 32px));
+            width: min(380px, calc(100vw - 24px)); height: min(600px, calc(100vh - 125px)); height: min(600px, calc(100dvh - 125px)); /* 75px fixed header + 28px bottom gap + 22px air */
             display: flex; flex-direction: column; background: #fff; border-radius: 20px; overflow: hidden;
             border: 1px solid var(--border-light); box-shadow: 0 24px 60px rgba(11, 15, 37, 0.35);
         }
@@ -2015,7 +2015,7 @@
         .ws-chat-note { font-size: 0.74rem; color: var(--text-muted); }
         .ws-chat-note a { color: var(--text-muted); text-decoration: underline; }
         @media (max-width: 480px) {
-            .ws-chat-panel { left: 8px; right: 8px; bottom: 8px; width: auto; height: min(78vh, 640px); height: min(78dvh, 640px); }
+            .ws-chat-panel { left: 8px; right: 8px; bottom: 8px; width: auto; height: min(78vh, 640px, calc(100vh - 95px)); height: min(78dvh, 640px, calc(100dvh - 95px)); }
             .ws-chat-toggle span { display: none; }
             .ws-chat-toggle { padding: 14px; }
         }

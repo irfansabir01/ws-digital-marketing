@@ -56,22 +56,31 @@ jobs:
           # nested public_html/home/.../public_html/ directory instead of
           # the real document root -- every deploy "succeeded" for 7+ days
           # while silently never touching the live site at all.
-          lftp -c "
-            set ftp:ssl-allow no;
-            set ftp:passive-mode true;
-            set net:max-retries 2;
-            set net:reconnect-interval-base 5;
-            set net:timeout 30;
-            open -u \"$FTP_USERNAME\",\"$FTP_PASSWORD\" \"$FTP_SERVER\";
-            mirror --reverse --verbose --parallel=2 \
-              --exclude-glob '.git/' \
-              --exclude-glob '.github/' \
-              --exclude-glob config.php \
-              --exclude-glob config.sample.php \
-              --exclude-glob '*.sql' \
-              --exclude-glob node_modules \
-              ./ /
-          "
+          # The host often drops the FTP connection part-way through a big upload
+          # ("max-retries exceeded"). Re-running the mirror only sends what is still
+          # missing, so try up to 3 times before failing the deploy.
+          ok=0
+          for attempt in 1 2 3; do
+            lftp -c "
+              set ftp:ssl-allow no;
+              set ftp:passive-mode true;
+              set net:max-retries 5;
+              set net:reconnect-interval-base 5;
+              set net:timeout 60;
+              open -u \"$FTP_USERNAME\",\"$FTP_PASSWORD\" \"$FTP_SERVER\";
+              mirror --reverse --verbose --parallel=2 \
+                --exclude-glob '.git/' \
+                --exclude-glob '.github/' \
+                --exclude-glob config.php \
+                --exclude-glob config.sample.php \
+                --exclude-glob '*.sql' \
+                --exclude-glob node_modules \
+                ./ /
+            " && { ok=1; break; }
+            echo "FTP mirror attempt $attempt failed"
+            sleep 20
+          done
+          [ "$ok" = 1 ] || exit 1
 
       - name: Clear PHP opcache on the live server
         # Non-fatal: if CACHE_RESET_TOKEN isn't set up yet, or the request

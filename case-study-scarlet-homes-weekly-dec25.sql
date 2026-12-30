@@ -1,7 +1,9 @@
--- Search Console update for Scarlet Homes, 19 - 25 Dec 2026.
+-- Search Console update for Scarlet Homes, up to 25 Dec 2026.
 --
--- Search Console, Custom range 12/19/26 - 12/25/26 (7 days):
---   Clicks 11, Impressions 1.65K (1,650), CTR 0.7%, Average position 45.4
+-- Search Console, Custom range 12/15/26 - 12/25/26 (continues from the last entry, which
+-- ended on 12/16):
+--   Clicks 17, Impressions 2.17K (2,170), CTR 0.8%, Average position 45.9
+-- Stored as the row 19 - 25 Dec, the one after the last row (12 - 18 Dec).
 -- No Generative AI or Business Profile screenshot was sent, so those stay as they were.
 --
 -- Adds the week as a Weekly Stats row (counted in the case study total, the service
@@ -36,7 +38,7 @@ DEALLOCATE PREPARE stmt;
 
 -- ---------------------------------------------------------------- Scarlet Homes
 INSERT INTO case_study_weekly_stats (case_study_id, is_baseline, label, week_start, week_end, organic_clicks, search_impressions, gsc_ctr, gsc_position)
-SELECT cs.id, 0, '', '2026-12-19', '2026-12-25', 11, 1650, 0.7, 45.4
+SELECT cs.id, 0, '', '2026-12-19', '2026-12-25', 17, 2170, 0.8, 45.9
 FROM case_studies cs
 WHERE (cs.slug LIKE 'scarlet-homes%' OR cs.name LIKE 'Scarlet Homes%')
   AND (
@@ -50,14 +52,14 @@ WHERE (cs.slug LIKE 'scarlet-homes%' OR cs.name LIKE 'Scarlet Homes%')
 
 UPDATE case_study_weekly_stats w
 JOIN case_studies cs ON cs.id = w.case_study_id AND (cs.slug LIKE 'scarlet-homes%' OR cs.name LIKE 'Scarlet Homes%')
-SET w.week_end = '2026-12-25', w.organic_clicks = 11, w.search_impressions = 1650, w.gsc_ctr = 0.7, w.gsc_position = 45.4
+SET w.week_end = '2026-12-25', w.organic_clicks = 17, w.search_impressions = 2170, w.gsc_ctr = 0.8, w.gsc_position = 45.9
 WHERE w.is_baseline = 0 AND w.week_start = '2026-12-19';
 
 UPDATE case_studies cs SET
-    cs.gsc_clicks = '11',
-    cs.gsc_impressions = '1.65K',
-    cs.gsc_ctr = '0.7',
-    cs.gsc_position = '45.4',
+    cs.gsc_clicks = '17',
+    cs.gsc_impressions = '2.17K',
+    cs.gsc_ctr = '0.8',
+    cs.gsc_position = '45.9',
     cs.gsc_image = '/images/case-studies/scarlet-homes-dec25-gsc.jpg'
 WHERE (cs.slug LIKE 'scarlet-homes%' OR cs.name LIKE 'Scarlet Homes%');
 

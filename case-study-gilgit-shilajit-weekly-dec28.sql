@@ -4,12 +4,13 @@
 -- TOTAL RESULTS (29 Sep 2026 - 28 Dec 2026): 31 clicks, 1.54K impressions, AI Features
 --   Impressions 93, CTR 2%
 -- GOOGLE SEARCH CONSOLE PERFORMANCE (29 Sep - 28 Dec 2026): 31 clicks, 1.54K impressions,
---   CTR 2%, AI Features Impressions 93
+--   CTR 2%, Average Position 43.3 (from the screenshot), AI Features Impressions 93
+--   and the Search Console screenshot (3 months, 29 Sep - 28 Dec)
 --
 -- Two rows hold it: 29 Sep - 20 Dec (30 clicks, 1,351 impressions, AI 93 = the total
 -- minus the week) and 21 - 27 Dec (1 click, 189 impressions). This REPLACES every earlier
 -- Gilgit Shilajit weekly row, so nothing is counted twice. The two typed CTRs (2.21% and 0.5%)
--- make the total come out at 2%. No average position was given, so none is shown.
+-- make the total come out at 2%.
 -- The Total Results date reads "29 Sep 2026 - 27 Dec 2026": it ends on the last weekly row.
 -- Safe to re-run. Run in Hostinger hPanel -> phpMyAdmin -> SQL tab (paste the whole file, Go).
 
@@ -60,7 +61,8 @@ UPDATE case_studies cs SET
     cs.gsc_clicks = '31',
     cs.gsc_impressions = '1.54K',
     cs.gsc_ctr = '2',
-    cs.gsc_position = '',
+    cs.gsc_position = '43.3',
+    cs.gsc_image = '/images/case-studies/gilgit-shilajit-dec28-gsc.jpg',
     cs.gsc_ai_clicks = '',
     cs.gsc_ai_value = '93'
 WHERE (cs.slug LIKE 'gilgit-shilajit%' OR cs.name LIKE 'Gilgit Shilajit%');

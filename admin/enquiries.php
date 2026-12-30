@@ -107,7 +107,7 @@ flash_render();
             <td><?php echo h($r['service'] !== '' ? $r['service'] : '-'); ?>
                 <?php if ($r['plan'] !== ''): ?><br><span class="badge badge-info"><?php echo h($r['plan']); ?> plan</span><?php endif; ?>
                 <br><span class="muted" style="font-size:0.78rem;"><?php echo h(enquiry_source_label($r['source'])); ?><?php echo $r['page'] !== '' && $r['page'] !== '/contact' ? ' &middot; ' . h($r['page']) : ''; ?></span></td>
-            <td class="clip" style="max-width:320px;"><?php $m = (string) $r['message']; echo h(mb_strlen($m) > 140 ? mb_substr($m, 0, 140) . '...' : $m); ?></td>
+            <td class="clip" style="max-width:320px;"><?php echo enquiry_class_badge((string) ($r['lead_class'] ?? '')); ?><br><?php $m = (string) $r['message']; echo h(mb_strlen($m) > 140 ? mb_substr($m, 0, 140) . '...' : $m); ?></td>
             <td>
                 <form method="post">
                     <?php echo csrf_field(); ?>

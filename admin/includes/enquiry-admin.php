@@ -10,6 +10,21 @@ function enquiry_status_badge(string $status): string
     return '<span class="badge ' . $class . '">' . h($label) . '</span>';
 }
 
+// A / B / C / UNSURE label set by enquiry_classify() when the enquiry arrived.
+function enquiry_class_badge(string $class): string
+{
+    $map = [
+        'A' => ['badge-ok', 'A: real customer'],
+        'B' => ['badge-warn', 'B: sales pitch'],
+        'C' => ['badge-bad', 'C: spam'],
+        'UNSURE' => ['badge-info', 'Check it'],
+    ];
+    if (!isset($map[$class])) {
+        return '';
+    }
+    return '<span class="badge ' . $map[$class][0] . '" title="Sorted automatically when it arrived">' . h($map[$class][1]) . '</span>';
+}
+
 // WHERE clause + args from the list filters (status, source, search).
 function enquiry_filter_sql(string $status, string $source, string $search): array
 {

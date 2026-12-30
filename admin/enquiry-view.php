@@ -53,7 +53,7 @@ $tel = preg_replace('/[^0-9+]/', '', (string) $e['phone']);
 <div class="admin-card">
     <div class="form-grid">
         <div><strong>Name</strong><br><?php echo h($e['name']); ?></div>
-        <div><strong>Received</strong><br><?php echo h($e['created_at']); ?> <?php echo enquiry_status_badge($e['status']); ?></div>
+        <div><strong>Received</strong><br><?php echo h($e['created_at']); ?> <?php echo enquiry_status_badge($e['status']); ?> <?php echo enquiry_class_badge((string) ($e['lead_class'] ?? '')); ?></div>
         <div style="margin-top:14px;"><strong>Email</strong><br><a href="mailto:<?php echo h($e['email']); ?>?subject=<?php echo h(rawurlencode('Re: your enquiry to W&S Digital Marketing')); ?>"><?php echo h($e['email']); ?></a></div>
         <div style="margin-top:14px;"><strong>Phone</strong><br><?php echo $e['phone'] !== '' ? '<a href="tel:' . h($tel) . '">' . h($e['phone']) . '</a>' : '-'; ?></div>
         <div style="margin-top:14px;"><strong>Service needed</strong><br><?php echo h($e['service'] !== '' ? $e['service'] : '-'); ?></div>

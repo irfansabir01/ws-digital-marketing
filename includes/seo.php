@@ -494,8 +494,16 @@ function seo_is_gone_path(string $path): bool
     if (preg_match('#^/wp-sitemap[^/]*\.xml$#', $path)) {
         return false;   // an old sitemap: 301 to /sitemap.xml instead
     }
-    return (bool) preg_match(
+    if (preg_match(
         '#^/(?:wp-[a-z-]+|xmlrpc|feed|comments/feed|product|cart|my-account|hello-world|sample-page|tag|category|how-to-increase-your-roi-through-scientific-sem(?:-2)?)(?:[/.?]|$)|/(?:feed|trackback|embed)/?$#',
+        $path
+    )) {
+        return true;
+    }
+    // Pages of the old site (and its theme demo) that this site never had and will not
+    // have: careers / jobs, the old portfolio, "write for us", theme sample pages.
+    return (bool) preg_match(
+        '#^/(?:about/)?(?:careers?|jobs?|employment|hiring|join-us|write-for-us|contribute|leadership|portfolio|portfolio-tag|services-old|standart-post|image-post|home-\d+)(?:[/.?]|$)#',
         $path
     );
 }

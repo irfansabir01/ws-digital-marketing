@@ -476,12 +476,18 @@ function seo_fixed_redirect_target(string $path): ?string
         '/contact-us' => '/contact',
         '/shop' => '/ecommerce',
         '/shopify-development-sydney' => '/ecommerce',
+        '/social-media-marketing' => '/social-media',
+        '/industries/real-estate' => '/real-estate',
+        '/sitemap.html' => '/sitemap',
+        '/robot.txt' => '/robots.txt',
+        '/index.html' => '/',
+        '/blog' => '/blog',   // reached only for /Blog and similar capitals
     ];
     if (isset($fixed[$path])) {
         return $fixed[$path];
     }
     // sitemap_index.xml, wp-sitemap.xml, post-sitemap.xml, /fr/sitemap.xml, /blog/sitemap_index.xml ...
-    if ($path !== '/sitemap.xml' && preg_match('#sitemap[^/]*\.xml$#', $path)) {
+    if ($path !== '/sitemap.xml' && preg_match('#sitemap[^/]*\.xml$|^/sitemaps?/[^/]+\.xml$#', $path)) {
         return '/sitemap.xml';
     }
     return null;

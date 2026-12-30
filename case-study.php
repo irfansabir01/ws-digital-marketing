@@ -72,7 +72,8 @@ if (($study['gsc_clicks'] ?? '') !== '') { $gscStats[] = [$study['gsc_clicks'], 
 if (($study['gsc_impressions'] ?? '') !== '') { $gscStats[] = [$study['gsc_impressions'], 'Search Impressions']; }
 if (($study['gsc_ctr'] ?? '') !== '') { $gscStats[] = [$study['gsc_ctr'] . '%', 'Average CTR']; }
 if (($study['gsc_position'] ?? '') !== '') { $gscStats[] = [$study['gsc_position'], 'Average Position']; }
-if (($study['gsc_ai_value'] ?? '') !== '') { $gscStats[] = [$study['gsc_ai_value'], 'AI Overview Impressions']; }
+if (($study['gsc_ai_clicks'] ?? '') !== '') { $gscStats[] = [$study['gsc_ai_clicks'], 'AI Features Clicks']; }
+if (($study['gsc_ai_value'] ?? '') !== '') { $gscStats[] = [$study['gsc_ai_value'], 'AI Features Impressions']; }
 $hasGsc = !empty($gscStats);
 
 // Proof-gallery images shown below the GSC/GBP stat grids -- one small

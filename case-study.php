@@ -210,7 +210,7 @@ include 'header.php';
                     </span>
                     <h2><?php echo $hasResults ? 'What We Delivered' : 'The Engagement'; ?></h2>
                     <div class="agency-summary"><?php echo $study['summary']; ?></div>
-                    <?php if (!$hasResults): ?>
+                    <?php if (!$hasResults && !$weeklyTotalBoxes && !$hasGsc && !$hasGbp): ?>
                     <p style="font-style: italic; color: var(--text-muted); font-size: 0.9rem;">Detailed performance results for this project will be published here soon.</p>
                     <?php endif; ?>
                     <ul class="agency-list" style="margin-top: 20px;">
@@ -292,6 +292,9 @@ include 'header.php';
             <div class="section-header">
                 <span class="eyebrow" style="color: var(--cyan-neon);">SEARCH CONSOLE DATA</span>
                 <h2 style="color: #fff; font-size: clamp(1.8rem, 4vw, 2.8rem);">Google Search Console Performance</h2>
+                <?php if (trim((string) ($study['gsc_period'] ?? '')) !== ''): ?>
+                <p style="color: rgba(255,255,255,0.75); margin-top: 10px;"><?php echo htmlspecialchars(trim((string) $study['gsc_period']), ENT_QUOTES, 'UTF-8'); ?></p>
+                <?php endif; ?>
             </div>
             <div class="stats-4-grid">
                 <?php foreach ($gscStats as [$value, $label]): ?>

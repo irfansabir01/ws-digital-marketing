@@ -137,6 +137,15 @@ function chatbot_token_in(string $t, array $set): bool
     return false;
 }
 
+// Chat-only wording for a page FAQ whose answer could be misread when it stands alone in the chat
+// (the page itself is not changed).
+function chatbot_answer_overrides(): array
+{
+    return [
+        'How much do SEO services cost in Australia?' => 'This is a typical market range, not a W&S price: most Australian businesses pay between A$1,000 and A$3,500 a month for SEO, excluding GST. A single-area local campaign can start lower, while ecommerce or national work often costs more. W&S quotes each project around your website, competition and goals.',
+    ];
+}
+
 // ------------------------------------------------------------------ entries
 
 // Every answer the chat can give. Each entry: q, a (plain text), link ([label, url] or
@@ -169,10 +178,17 @@ function chatbot_kb_entries(): array
             $labels[$page] = $name;
         }
         $pageFaqs = require __DIR__ . '/page-faqs.php';
+        $overrides = chatbot_answer_overrides();
         foreach ($pageFaqs as $path => $faqs) {
             $label = $labels[$path] ?? ucwords(str_replace('-', ' ', trim((string) $path, '/')));
             foreach ($faqs as $f) {
-                $entries[] = ['q' => (string) $f['q'], 'a' => chatbot_plain((string) $f['a'], 1200), 'link' => [$label, (string) $path], 'scope' => [], 'kw' => [], 'weight' => 1.0];
+                $link = [$label, (string) $path];
+                // an answer that names one of our blog guides ("Our SEO cost guide shows...") links to it
+                if (preg_match('#<a\s[^>]*href="(/blog/[a-z0-9\-]+)"[^>]*>(.*?)</a>#i', (string) $f['a'], $g)) {
+                    $link = [trim(html_entity_decode(strip_tags($g[2]), ENT_QUOTES | ENT_HTML5, 'UTF-8')), $g[1]];
+                }
+                $answer = $overrides[(string) $f['q']] ?? chatbot_plain((string) $f['a'], 1200);
+                $entries[] = ['q' => (string) $f['q'], 'a' => $answer, 'link' => $link, 'scope' => [], 'kw' => [], 'weight' => 1.0];
             }
         }
     } catch (Throwable $e) {
@@ -221,6 +237,26 @@ function chatbot_kb_entries(): array
     return $cache = $entries;
 }
 
+// True when every token occurs in at most 3 entries (question, answer and keywords together).
+function chatbot_kb_rare(array $tokens): bool
+{
+    static $df = null;
+    if ($df === null) {
+        $df = [];
+        foreach (chatbot_kb_entries() as $e) {
+            foreach (chatbot_tokens($e['q'] . ' ' . $e['a'] . ' ' . implode(' ', $e['kw'])) as $t) {
+                $df[$t] = ($df[$t] ?? 0) + 1;
+            }
+        }
+    }
+    foreach ($tokens as $t) {
+        if (($df[$t] ?? 0) > 3) {
+            return false;
+        }
+    }
+    return true;
+}
+
 // The best entry for a typed question, or null when nothing is a clear match.
 function chatbot_kb_match(string $question): ?array
 {
@@ -254,6 +290,10 @@ function chatbot_kb_match(string $question): ?array
             $pt = chatbot_tokens($phrase);
             if ($pt && count(array_filter($pt, fn($t) => chatbot_token_in($t, $qSet))) === count($pt)) {
                 $hit = count($pt) / count($qTokens) >= 0.5 ? 0.82 : 0.6;
+                // a rare word ("melbourne") says what the question is about even in a longer sentence
+                if ($hit < 0.82 && chatbot_kb_rare($pt)) {
+                    $hit = 0.82;
+                }
                 // "how much does SEO cost" must reach the SEO answer, not the general pricing one:
                 // when the question names a service the entry never mentions, trust the keyword less
                 $hay = array_flip(chatbot_tokens($e['q'] . ' ' . $e['a'] . ' ' . implode(' ', $e['kw'])));
@@ -286,7 +326,16 @@ function chatbot_kb_match(string $question): ?array
             $coverage = $matched / count($scoreQ);           // how much of the question the entry covers
             $entryCoverage = $matched / count($eTokens);      // how much of the entry the question covers
             // two shared words out of a long entry is a coincidence ("offer" + "discount"), not a match
-            if (($matched >= 2 && !($matched === 2 && $entryCoverage < 0.4)) || (count($scoreQ) === 1 && $matched === 1 && count($eTokens) <= 2)) {
+            $hasTopic = false;
+            if ($matched === 2 && $entryCoverage < 0.4) {
+                foreach ($scoreQ as $t) {
+                    if (chatbot_token_in($t, $eSet) && in_array($t, CHATBOT_TOPIC_WORDS, true)) {
+                        $hasTopic = true;   // "own" + "website": a question about a service, not a coincidence
+                        break;
+                    }
+                }
+            }
+            if (($matched >= 2 && !($matched === 2 && $entryCoverage < 0.4 && !$hasTopic)) || (count($scoreQ) === 1 && $matched === 1 && count($eTokens) <= 2)) {
                 $score = max($score, 0.6 * $coverage + 0.4 * $entryCoverage);
             }
         }

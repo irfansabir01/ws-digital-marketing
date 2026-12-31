@@ -67,7 +67,7 @@ SELECT 'Do you work with small businesses?', 'Yes. Our Starter plan is designed 
 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM chat_qa WHERE question = 'Do you work with small businesses?');
 
 INSERT INTO chat_qa (question, answer, keywords, link_label, link_url, show_in_menu, is_active, display_order)
-SELECT 'Which Sydney areas do you cover?', 'We work with Australian businesses and have dedicated Sydney pages, including Parramatta, Blacktown, Penrith, Castle Hill, Norwest, Baulkham Hills, Marsden Park, Rouse Hill, Liverpool, Chatswood, Hornsby, Campbelltown, Bankstown, Mount Druitt, North Sydney, Northern Beaches, Ryde, Wetherill Park, Windsor, Sutherland Shire, Surry Hills, Hurstville, Eastern Suburbs, Western Sydney and the Hills District.', 'suburb, suburbs, area, areas, sydney, western sydney, which areas, service area, parramatta, blacktown, penrith, hornsby, do you service', 'Sydney SEO', '/seo/sydney', 0, 1, 112
+SELECT 'Which Sydney areas do you cover?', 'We work with Australian businesses and have dedicated Sydney pages, including Parramatta, Blacktown, Penrith, Castle Hill, Norwest, Baulkham Hills, Marsden Park, Rouse Hill, Liverpool, Chatswood, Hornsby, Campbelltown, Bankstown, Mount Druitt, North Sydney, Northern Beaches, Ryde, Wetherill Park, Windsor, Sutherland Shire, Surry Hills, Hurstville, Eastern Suburbs, Western Sydney and the Hills District.', 'suburb, suburbs, area, areas, sydney, western sydney, which areas, service area, parramatta, blacktown, penrith, hornsby', 'Sydney SEO', '/seo/sydney', 0, 1, 112
 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM chat_qa WHERE question = 'Which Sydney areas do you cover?');
 
 INSERT INTO chat_qa (question, answer, keywords, link_label, link_url, show_in_menu, is_active, display_order)
@@ -79,7 +79,7 @@ SELECT 'Do you build Shopify or WooCommerce stores?', 'Yes. We build or improve 
 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM chat_qa WHERE question = 'Do you build Shopify or WooCommerce stores?');
 
 INSERT INTO chat_qa (question, answer, keywords, link_label, link_url, show_in_menu, is_active, display_order)
-SELECT 'Do you run Google Ads and Facebook or Instagram ads?', 'Yes. Our paid advertising service reaches relevant customers through Google Ads and paid social campaigns, with ongoing testing and reporting focused on enquiries, purchases and advertising costs.', 'google ads, adwords, ppc, facebook ads, instagram ads, meta ads, paid ads, paid social, advertising', 'Our paid advertising service', '/ppc-advertising', 0, 1, 115
+SELECT 'Do you run Google Ads and Facebook or Instagram ads?', 'Yes. Our paid advertising service reaches relevant customers through Google Ads and paid social campaigns on Facebook and Instagram, with ongoing testing and reporting focused on enquiries, purchases and advertising costs.', 'google ads, adwords, ppc, facebook ads, instagram ads, meta ads, paid ads, paid social, advertising', 'Our paid advertising service', '/ppc-advertising', 0, 1, 115
 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM chat_qa WHERE question = 'Do you run Google Ads and Facebook or Instagram ads?');
 
 INSERT INTO chat_qa (question, answer, keywords, link_label, link_url, show_in_menu, is_active, display_order)

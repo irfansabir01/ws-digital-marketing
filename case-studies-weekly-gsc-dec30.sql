@@ -3,7 +3,8 @@
 -- Appliance Repairs and All Out Detailing.
 --
 -- "Last 7 days" view in Search Console on 30 Dec 2026 (it shows data up to 28 Dec).
--- Entered as the row running from the day after the last row (19 Dec) to today, 30 Dec:
+-- Entered as the row running from the day after the last row (19 Dec) to today, 30 Dec
+-- (All Out Detailing and Fridge Repairs Blacktown: 22 - 28 Dec, the dates of their screenshots):
 --
 --                            Clicks  Impressions  CTR    Position | AI clicks  AI impressions
 --   Same Day Fridge Repair      22      5.38K     0.4%    18.3    |    16          1.21K
@@ -79,7 +80,7 @@ WHERE (cs.slug LIKE 'same-day-fridge-repair%' OR cs.name LIKE 'Same Day Fridge R
 
 -- ---------------------------------------------------------------- Fridge Repairs Blacktown
 INSERT INTO case_study_weekly_stats (case_study_id, is_baseline, label, week_start, week_end, organic_clicks, search_impressions, gsc_ctr, gsc_position, ai_clicks, ai_impressions)
-SELECT cs.id, 0, '', '2026-12-19', '2026-12-30', 116, 14900, 0.8, 10.3, 61, 4420
+SELECT cs.id, 0, '', '2026-12-22', '2026-12-28', 116, 14900, 0.8, 10.3, 61, 4420
 FROM case_studies cs
 WHERE (cs.slug = 'fridge-repair-blacktown' OR cs.name LIKE 'Fridge Repair%Blacktown%')
   AND (
@@ -89,12 +90,12 @@ WHERE (cs.slug = 'fridge-repair-blacktown' OR cs.name LIKE 'Fridge Repair%Blackt
                 OR LOWER(TRIM(IFNULL(cs.stat3_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp')
                 OR LOWER(TRIM(IFNULL(cs.stat4_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp'))
       )
-  AND NOT EXISTS (SELECT 1 FROM case_study_weekly_stats w WHERE w.case_study_id = cs.id AND w.is_baseline = 0 AND w.week_start = '2026-12-19');
+  AND NOT EXISTS (SELECT 1 FROM case_study_weekly_stats w WHERE w.case_study_id = cs.id AND w.is_baseline = 0 AND w.week_start = '2026-12-22');
 
 UPDATE case_study_weekly_stats w
 JOIN case_studies cs ON cs.id = w.case_study_id AND (cs.slug = 'fridge-repair-blacktown' OR cs.name LIKE 'Fridge Repair%Blacktown%')
-SET w.week_end = '2026-12-30', w.organic_clicks = 116, w.search_impressions = 14900, w.gsc_ctr = 0.8, w.gsc_position = 10.3, w.ai_clicks = 61, w.ai_impressions = 4420
-WHERE w.is_baseline = 0 AND w.week_start = '2026-12-19';
+SET w.week_end = '2026-12-28', w.organic_clicks = 116, w.search_impressions = 14900, w.gsc_ctr = 0.8, w.gsc_position = 10.3, w.ai_clicks = 61, w.ai_impressions = 4420
+WHERE w.is_baseline = 0 AND w.week_start = '2026-12-22';
 
 UPDATE case_studies cs SET
     cs.gsc_clicks = '116',
@@ -195,7 +196,7 @@ WHERE (cs.slug = 'quality-appliance-repairs' OR cs.name = 'Quality Appliance Rep
 
 -- ---------------------------------------------------------------- All Out Detailing
 INSERT INTO case_study_weekly_stats (case_study_id, is_baseline, label, week_start, week_end, organic_clicks, search_impressions, gsc_ctr, gsc_position, ai_clicks, ai_impressions)
-SELECT cs.id, 0, '', '2026-12-19', '2026-12-30', 17, 2940, 0.6, 34.6, 5, 223
+SELECT cs.id, 0, '', '2026-12-22', '2026-12-28', 17, 2940, 0.6, 34.6, 5, 223
 FROM case_studies cs
 WHERE (cs.slug = 'all-out-detailing' OR cs.name = 'All Out Detailing')
   AND (
@@ -205,12 +206,12 @@ WHERE (cs.slug = 'all-out-detailing' OR cs.name = 'All Out Detailing')
                 OR LOWER(TRIM(IFNULL(cs.stat3_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp')
                 OR LOWER(TRIM(IFNULL(cs.stat4_label, ''))) IN ('organic clicks','search impressions','gbp interactions','calls from gbp'))
       )
-  AND NOT EXISTS (SELECT 1 FROM case_study_weekly_stats w WHERE w.case_study_id = cs.id AND w.is_baseline = 0 AND w.week_start = '2026-12-19');
+  AND NOT EXISTS (SELECT 1 FROM case_study_weekly_stats w WHERE w.case_study_id = cs.id AND w.is_baseline = 0 AND w.week_start = '2026-12-22');
 
 UPDATE case_study_weekly_stats w
 JOIN case_studies cs ON cs.id = w.case_study_id AND (cs.slug = 'all-out-detailing' OR cs.name = 'All Out Detailing')
-SET w.week_end = '2026-12-30', w.organic_clicks = 17, w.search_impressions = 2940, w.gsc_ctr = 0.6, w.gsc_position = 34.6, w.ai_clicks = 5, w.ai_impressions = 223
-WHERE w.is_baseline = 0 AND w.week_start = '2026-12-19';
+SET w.week_end = '2026-12-28', w.organic_clicks = 17, w.search_impressions = 2940, w.gsc_ctr = 0.6, w.gsc_position = 34.6, w.ai_clicks = 5, w.ai_impressions = 223
+WHERE w.is_baseline = 0 AND w.week_start = '2026-12-22';
 
 UPDATE case_studies cs SET
     cs.gsc_clicks = '17',
@@ -237,7 +238,7 @@ UNION ALL
 SELECT 'Fridge Repairs Blacktown' AS site,
        (SELECT COUNT(*) FROM case_studies cs WHERE cs.slug = 'fridge-repair-blacktown' OR cs.name LIKE 'Fridge Repair%Blacktown%') AS case_studies_found,
        (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug = 'fridge-repair-blacktown' OR cs.name LIKE 'Fridge Repair%Blacktown%') WHERE x.is_baseline = 1) AS has_starting_entry,
-       (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug = 'fridge-repair-blacktown' OR cs.name LIKE 'Fridge Repair%Blacktown%') WHERE x.is_baseline = 0 AND x.week_start = '2026-12-19') AS search_console_week_added,
+       (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug = 'fridge-repair-blacktown' OR cs.name LIKE 'Fridge Repair%Blacktown%') WHERE x.is_baseline = 0 AND x.week_start = '2026-12-22') AS search_console_week_added,
        (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug = 'fridge-repair-blacktown' OR cs.name LIKE 'Fridge Repair%Blacktown%') WHERE x.is_baseline = 0 AND x.week_start = '2026-11-01') AS business_profile_month_added,
        0 AS business_profile_expected
 UNION ALL
@@ -265,6 +266,6 @@ UNION ALL
 SELECT 'All Out Detailing' AS site,
        (SELECT COUNT(*) FROM case_studies cs WHERE cs.slug = 'all-out-detailing' OR cs.name = 'All Out Detailing') AS case_studies_found,
        (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug = 'all-out-detailing' OR cs.name = 'All Out Detailing') WHERE x.is_baseline = 1) AS has_starting_entry,
-       (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug = 'all-out-detailing' OR cs.name = 'All Out Detailing') WHERE x.is_baseline = 0 AND x.week_start = '2026-12-19') AS search_console_week_added,
+       (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug = 'all-out-detailing' OR cs.name = 'All Out Detailing') WHERE x.is_baseline = 0 AND x.week_start = '2026-12-22') AS search_console_week_added,
        (SELECT COUNT(*) FROM case_study_weekly_stats x JOIN case_studies cs ON cs.id = x.case_study_id AND (cs.slug = 'all-out-detailing' OR cs.name = 'All Out Detailing') WHERE x.is_baseline = 0 AND x.week_start = '2026-11-01') AS business_profile_month_added,
        0 AS business_profile_expected;

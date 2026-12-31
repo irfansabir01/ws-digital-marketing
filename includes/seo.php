@@ -478,7 +478,7 @@ function seo_fixed_redirect_target(string $path): ?string
         '/shopify-development-sydney' => '/ecommerce',
         '/social-media-marketing' => '/social-media',
         '/industries/real-estate' => '/real-estate',
-        '/sitemap.html' => '/sitemap',
+        '/sitemap.html' => '/sitemap.xml',
         '/robot.txt' => '/robots.txt',
         '/index.html' => '/',
         '/blog' => '/blog',   // reached only for /Blog and similar capitals

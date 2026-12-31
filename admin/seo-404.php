@@ -60,8 +60,8 @@ flash_render();
 <div class="help-box">
     Every address on this site that returned <strong>404 Not Found</strong> is logged here, most-hit first, with where the visitor came from.
     Fix each one by <strong>redirecting it</strong> to the right page, or <strong>ignore</strong> junk (bots probing for <code>/wp-login.php</code> etc.).
-    Right now, an unmatched address <?php echo $mode === 'show_404' ? 'shows a <strong>real 404 page</strong>' : 'is sent (301) to the <strong>most relevant page</strong>, or the <strong>homepage</strong> when nothing matches'; ?>
-    &mdash; change this in <a href="seo-settings.php">Site Settings &amp; Code</a>.
+    An unmatched address shows a <strong>real 404 page</strong> (404 status), which is what Google recommends. It is only redirected when you add a redirect for it
+    (here or under Redirects) or when it is one of the built-in ones such as <code>/about-us</code>, and old-site pages that no longer exist answer <strong>410 Gone</strong>.
 </div>
 
 <div class="tabs">

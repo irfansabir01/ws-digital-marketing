@@ -39,7 +39,7 @@ SELECT 'Do you offer a free audit or growth plan?', 'Yes. You can book a zero-ob
 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM chat_qa WHERE question = 'Do you offer a free audit or growth plan?');
 
 INSERT INTO chat_qa (question, answer, keywords, link_label, link_url, show_in_menu, is_active, display_order)
-SELECT 'How much do you charge?', 'We do not publish fixed prices because every engagement is scoped around your goals and budget. We offer three plans (Starter, Growth and Scale). All plans exclude ad spend and are billed monthly with no lock-in contracts. Get in touch for a tailored quote based on your goals.', 'price, prices, cost, how much, pricing, fees, quote, rates, how much do you charge', 'See the plans', '/pricing', 0, 1, 105
+SELECT 'How much do you charge?', 'We do not publish fixed prices because every engagement is scoped around your goals and budget. We offer three plans (Starter, Growth and Scale). All plans exclude ad spend and are billed monthly with no lock-in contracts. Get in touch for a tailored quote based on your goals.', 'price, prices, cost, how much, pricing, fees, quote, how much do you charge', 'See the plans', '/pricing', 0, 1, 105
 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM chat_qa WHERE question = 'How much do you charge?');
 
 INSERT INTO chat_qa (question, answer, keywords, link_label, link_url, show_in_menu, is_active, display_order)

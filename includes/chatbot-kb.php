@@ -84,11 +84,14 @@ function chatbot_plain(string $html, int $max = 900): string
     return $text;
 }
 
+// Words that name one service or product; see chatbot_kb_match().
+const CHATBOT_TOPIC_WORDS = ['seo', 'ppc', 'adwords', 'shopify', 'woocommerce', 'ecommerce', 'website', 'logo', 'blog', 'facebook', 'instagram', 'tiktok', 'linkedin', 'wordpress', 'branding', 'copywriting', 'aeo', 'geo', 'google', 'ads', 'ad', 'meta', 'social', 'shopping', 'hosting', 'email', 'cost'];
+
 const CHATBOT_STOPWORDS = [
     'a', 'an', 'the', 'is', 'are', 'was', 'were', 'be', 'do', 'does', 'did', 'can', 'could', 'would', 'should', 'will', 'shall',
     'i', 'you', 'your', 'we', 'our', 'my', 'me', 'it', 'its', 'of', 'to', 'in', 'on', 'for', 'with', 'and', 'or', 'at', 'by',
     'from', 'as', 'that', 'this', 'what', 'how', 'why', 'when', 'where', 'which', 'who', 'about', 'any', 'have', 'has', 'get',
-    'there', 'if', 'so', 'than', 'then', 'also', 'please', 'tell', 'need', 'want', 'know', 'much', 'many', 'some',
+    'there', 'if', 'use', 'so', 'than', 'then', 'also', 'please', 'tell', 'need', 'want', 'know', 'much', 'many', 'some',
 ];
 
 // Lower-cased words of a text, without filler words, lightly stemmed so that "ranking",
@@ -107,6 +110,10 @@ function chatbot_tokens(string $text): array
                 $w = substr($w, 0, -strlen($suffix));
                 break;
             }
+        }
+        // words that all mean "what does it cost"
+        if (in_array($w, ['price', 'pricing', 'charge', 'fee', 'pay', 'afford'], true)) {
+            $w = 'cost';
         }
         $out[$w] = true;
     }
@@ -152,6 +159,37 @@ function chatbot_kb_entries(): array
     require_once __DIR__ . '/chatbot.php';
     foreach (chatbot_faqs() as [$q, $a]) {
         $entries[] = ['q' => $q, 'a' => chatbot_plain($a), 'link' => ['More questions and answers', '/faq'], 'scope' => [], 'kw' => [], 'weight' => 1.0];
+    }
+
+    // the FAQs on every service and industry page (includes/page-faqs.php): the same text as the
+    // accordions on those pages, so the chat never says anything the pages do not
+    try {
+        $labels = [];
+        foreach (chatbot_services() as [$name, , $page]) {
+            $labels[$page] = $name;
+        }
+        $pageFaqs = require __DIR__ . '/page-faqs.php';
+        foreach ($pageFaqs as $path => $faqs) {
+            $label = $labels[$path] ?? ucwords(str_replace('-', ' ', trim((string) $path, '/')));
+            foreach ($faqs as $f) {
+                $entries[] = ['q' => (string) $f['q'], 'a' => chatbot_plain((string) $f['a'], 1200), 'link' => [$label, (string) $path], 'scope' => [], 'kw' => [], 'weight' => 1.0];
+            }
+        }
+    } catch (Throwable $e) {
+        // fewer answers, nothing breaks
+    }
+
+    // the FAQs at the bottom of the homepage
+    try {
+        $homeFaqs = (function () {
+            require __DIR__ . '/home-content.php';
+            return $homeFaqs ?? [];
+        })();
+        foreach ($homeFaqs as $f) {
+            $entries[] = ['q' => (string) $f[0], 'a' => chatbot_plain((string) $f[1], 1200), 'link' => ['W&S Digital Marketing', '/'], 'scope' => [], 'kw' => [], 'weight' => 1.0];
+        }
+    } catch (Throwable $e) {
+        // fewer answers, nothing breaks
     }
 
     // service pages
@@ -209,12 +247,23 @@ function chatbot_kb_match(string $question): ?array
         }
 
         $score = 0.0;
-        // keywords typed in admin: every word of the phrase present in the question
+        // keywords typed in admin: every word of the phrase present in the question. A phrase that
+        // makes up at least half of the question is a clear hit; a keyword buried in a longer, more
+        // specific question is trusted much less, so an exact FAQ answer can beat it.
         foreach ($e['kw'] as $phrase) {
             $pt = chatbot_tokens($phrase);
             if ($pt && count(array_filter($pt, fn($t) => chatbot_token_in($t, $qSet))) === count($pt)) {
-                $score = 0.95;
-                break;
+                $hit = count($pt) / count($qTokens) >= 0.5 ? 0.82 : 0.6;
+                // "how much does SEO cost" must reach the SEO answer, not the general pricing one:
+                // when the question names a service the entry never mentions, trust the keyword less
+                $hay = array_flip(chatbot_tokens($e['q'] . ' ' . $e['a'] . ' ' . implode(' ', $e['kw'])));
+                foreach (CHATBOT_TOPIC_WORDS as $topic) {
+                    if (chatbot_token_in($topic, $qSet) && !chatbot_token_in($topic, $hay)) {
+                        $hit = min($hit, 0.55);
+                        break;
+                    }
+                }
+                $score = max($score, $hit);
             }
         }
 
@@ -236,7 +285,8 @@ function chatbot_kb_match(string $question): ?array
             }
             $coverage = $matched / count($scoreQ);           // how much of the question the entry covers
             $entryCoverage = $matched / count($eTokens);      // how much of the entry the question covers
-            if ($matched >= 2 || (count($scoreQ) === 1 && $matched === 1 && count($eTokens) <= 2)) {
+            // two shared words out of a long entry is a coincidence ("offer" + "discount"), not a match
+            if (($matched >= 2 && !($matched === 2 && $entryCoverage < 0.4)) || (count($scoreQ) === 1 && $matched === 1 && count($eTokens) <= 2)) {
                 $score = max($score, 0.6 * $coverage + 0.4 * $entryCoverage);
             }
         }

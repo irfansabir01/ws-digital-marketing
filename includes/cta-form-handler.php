@@ -6,6 +6,9 @@
 // for the page (or includes/cta-form.php) to read.
 $cta_email_sent = false;
 $cta_form_error = '';
+// js/main.js sends the form with fetch() and this header, and gets JSON back instead of a
+// full page (no reload). A normal browser POST (JS off or failed) still gets the page.
+$cta_ajax = ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'XMLHttpRequest';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['name'], $_POST['email'], $_POST['message'])) {
     $cta_clean = function ($value) {
@@ -60,4 +63,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['name'], $_POST['email
             $cta_form_error = 'Something went wrong sending your message. Please try again or email us directly at info@wsdigitalmarketing.com.au.';
         }
     }
+}
+
+if ($cta_ajax) {
+    $cta_validation = $cta_form_error !== '' && strpos($cta_form_error, 'Please fill in') === 0;
+    http_response_code($cta_email_sent ? 200 : ($cta_validation || $cta_form_error === '' ? 422 : 500));
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo json_encode([
+        'ok' => $cta_email_sent,
+        'message' => $cta_email_sent
+            ? 'Thank you! Your message has been successfully sent. We will get back to you shortly.'
+            : ($cta_form_error !== '' ? $cta_form_error : 'Please fill in your name, a valid email address, and your message.'),
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit;
 }

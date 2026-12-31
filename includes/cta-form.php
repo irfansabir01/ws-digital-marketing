@@ -25,11 +25,11 @@ $cta_services = [
 $cta_form_action = htmlspecialchars($_SERVER['REQUEST_URI'] ?? '/', ENT_QUOTES, 'UTF-8') . '#contact';
 ?>
 <?php if ($cta_email_sent): ?>
-    <div class="cta-form-message cta-form-success">
+    <div class="cta-form-message cta-form-success" role="status" tabindex="-1">
         <i class="fa-solid fa-circle-check" style="margin-right: 8px;"></i> Thank you! Your message has been successfully sent. We will get back to you shortly.
     </div>
 <?php elseif ($cta_form_error): ?>
-    <div class="cta-form-message cta-form-error">
+    <div class="cta-form-message cta-form-error" role="alert" tabindex="-1">
         <i class="fa-solid fa-triangle-exclamation" style="margin-right: 8px;"></i> <?php echo htmlspecialchars($cta_form_error, ENT_QUOTES, 'UTF-8'); ?>
     </div>
 <?php endif; ?>

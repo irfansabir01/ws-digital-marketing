@@ -33,6 +33,9 @@
         body { overflow-x: hidden; color: var(--navy); background-color: #ffffff; }
 
         [id] { scroll-margin-top: 110px; }
+        /* Set by js/main.js while a page opened on a #hash settles: GSAP's ScrollTrigger refresh jumps to 0 and
+           back, and with smooth scrolling on that jump swallows the browser's own scroll to the hash. */
+        html.hash-landing, html.hash-landing * { scroll-behavior: auto !important; }
 
         a:focus-visible, button:focus-visible, summary:focus-visible {
             outline: 2px solid var(--cyan-neon); outline-offset: 3px; border-radius: 4px;
@@ -1113,6 +1116,8 @@
         }
         .cta-form-message.cta-form-success { background: #D1E7DD; color: #0F5132; border: 1px solid #badbcc; }
         .cta-form-message.cta-form-error { background: #F8D7DA; color: #842029; border: 1px solid #f5c2c7; }
+        .cta-form-message:focus { outline: none; }
+        .cta-enquiry-submit:disabled { opacity: 0.7; cursor: wait; }
         .cta-enquiry-form { text-align: left; }
         .cta-enquiry-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
         .cta-enquiry-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }

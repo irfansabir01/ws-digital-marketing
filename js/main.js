@@ -1044,3 +1044,144 @@ if (window.matchMedia('(hover: none)').matches) {
         if (e.key === 'Escape') close();
     });
 })();
+
+
+// Landing on a #hash: when the page opens on one (for example /#contact after the enquiry form's
+// normal POST fallback) and when an in-page link such as <a href="#contact"> is clicked.
+// GSAP's ScrollTrigger.refresh() (above) scrolls to 0 and back to restore the position, and it
+// runs again whenever a lazy image finishes loading. With `scroll-behavior: smooth` on the page
+// those jumps are animated and cancel the browser's own scroll to the hash: the page stayed at
+// the top on load, and a click on a link far down the page stopped half way. So smooth scrolling
+// is switched off while the page settles (html.hash-landing), then the target is aligned again
+// once the layout has stopped moving. Any scroll by the visitor stops the realigning at once.
+(function () {
+    const root = document.documentElement;
+    let timers = [];
+    let userScrolled = false;
+    const stopOnUserScroll = () => { userScrolled = true; };
+
+    const land = id => {
+        timers.forEach(clearTimeout);
+        timers = [];
+        userScrolled = false;
+        root.classList.add('hash-landing');
+        ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(type => {
+            window.addEventListener(type, stopOnUserScroll, { once: true, passive: true });
+        });
+        const align = () => {
+            const target = document.getElementById(id);
+            if (target && !userScrolled) target.scrollIntoView({ block: 'start' });   // honours the [id] scroll-margin-top
+        };
+        const settle = () => {
+            align();
+            timers.push(setTimeout(align, 400));
+            timers.push(setTimeout(() => { align(); root.classList.remove('hash-landing'); }, 1500));
+        };
+        if (document.readyState === 'complete') settle();
+        else window.addEventListener('load', settle, { once: true });
+        // never leave smooth scrolling switched off if the load event does not arrive
+        timers.push(setTimeout(() => root.classList.remove('hash-landing'), 8000));
+    };
+
+    const idFromHash = hash => { try { return decodeURIComponent(hash.replace(/^#/, '')); } catch (e) { return ''; } };
+
+    // page opened on a hash
+    const first = idFromHash(location.hash);
+    if (first) land(first);
+
+    // click on a link to a spot on this same page
+    document.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const link = event.target.closest && event.target.closest('a[href*="#"]');
+        if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
+        let url;
+        try { url = new URL(link.href, location.href); } catch (e) { return; }
+        if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search) return;
+        const id = idFromHash(url.hash);
+        if (id && document.getElementById(id)) land(id);   // the browser then makes its normal jump, now instant
+    });
+})();
+
+// Enquiry form ("Ready To...?" section on every page, includes/cta-form.php): send it with fetch()
+// so the page does not reload, and show the answer next to the form. The normal POST still works
+// (the form keeps its action/method) when JS is off, fetch is missing or this code fails before it
+// takes over. The server (includes/cta-form-handler.php) answers JSON to this request and does all
+// the validating, saving and emailing, exactly as for a normal post.
+(function () {
+    if (!window.fetch || !window.FormData) return;
+    const forms = document.querySelectorAll('form.cta-enquiry-form');
+    if (!forms.length) return;
+    const GENERIC_ERROR = 'Something went wrong sending your message. Please try again or email us directly at info@wsdigitalmarketing.com.au.';
+
+    const makeMessage = (ok, text) => {
+        const box = document.createElement('div');
+        box.className = 'cta-form-message ' + (ok ? 'cta-form-success' : 'cta-form-error');
+        box.setAttribute('role', ok ? 'status' : 'alert');
+        box.tabIndex = -1;
+        const icon = document.createElement('i');
+        icon.className = ok ? 'fa-solid fa-circle-check' : 'fa-solid fa-triangle-exclamation';
+        icon.style.marginRight = '8px';
+        icon.setAttribute('aria-hidden', 'true');
+        box.appendChild(icon);
+        box.appendChild(document.createTextNode(' ' + text));
+        return box;
+    };
+
+    // Bring the message into view only when it is not already clear of the fixed header and the bottom edge.
+    const reveal = box => {
+        const r = box.getBoundingClientRect();
+        if (r.top < 100 || r.bottom > window.innerHeight - 10) {
+            // instant on purpose: a smooth scroll is cancelled when ScrollTrigger refreshes mid-way (see above)
+            box.scrollIntoView({ block: 'center', behavior: 'instant' });
+        }
+        box.focus({ preventScroll: true });
+    };
+
+    forms.forEach(form => {
+        const button = form.querySelector('button[type="submit"]');
+        let sending = false;
+        let message = null;
+
+        const show = (ok, text) => {
+            if (message) message.remove();
+            message = makeMessage(ok, text);
+            form.parentNode.insertBefore(message, form);
+            if (ok) form.remove();      // same as the server-rendered success: the message replaces the form
+            reveal(message);
+        };
+
+        form.addEventListener('submit', event => {
+            if (sending) { event.preventDefault(); return; }
+            if (!form.checkValidity()) return;          // let the browser show its own field messages
+            event.preventDefault();
+            sending = true;
+            if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
+
+            const ctl = window.AbortController ? new AbortController() : null;
+            const timer = ctl ? setTimeout(() => ctl.abort(), 30000) : 0;
+            fetch(form.getAttribute('action') || location.href, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+                credentials: 'same-origin',
+                signal: ctl ? ctl.signal : undefined,
+            })
+                .then(res => res.json().catch(() => null))
+                .then(data => {
+                    if (data && data.ok) {
+                        // tell Tag Manager the form went through (a normal post used to reload the page)
+                        (window.dataLayer = window.dataLayer || []).push({ event: 'cta_form_success', form_name: 'cta_enquiry' });
+                        show(true, data.message);
+                    } else {
+                        show(false, (data && data.message) || GENERIC_ERROR);   // the typed values stay in the form
+                    }
+                })
+                .catch(() => show(false, GENERIC_ERROR))
+                .finally(() => {
+                    clearTimeout(timer);
+                    sending = false;
+                    if (button) { button.disabled = false; button.removeAttribute('aria-busy'); }
+                });
+        });
+    });
+})();

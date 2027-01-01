@@ -1132,6 +1132,21 @@
         }
         .cta-enquiry-field select { cursor: pointer; }
         .cta-enquiry-field select option { background: var(--navy); color: #fff; }
+        /* Chrome / Edge / Opera can style the open list, so it matches the form instead of the system's blue highlight;
+           other browsers keep their native list (the rules above still apply to them). */
+        @supports (appearance: base-select) {
+          .cta-enquiry-field select, .cta-enquiry-field select::picker(select) { appearance: base-select; }
+          .cta-enquiry-field select { display: flex; align-items: center; justify-content: space-between; }
+          .cta-enquiry-field select::picker-icon { color: rgba(255,255,255,0.75); }
+          .cta-enquiry-field select::picker(select) {
+            background: var(--navy); border: 1px solid rgba(0, 242, 254, 0.35); border-radius: 10px; padding: 6px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); margin-top: 6px;
+          }
+          .cta-enquiry-field select option { padding: 10px 12px; border-radius: 6px; color: #fff; background: transparent; }
+          .cta-enquiry-field select option:hover, .cta-enquiry-field select option:focus { background: rgba(0, 242, 254, 0.14); }
+          .cta-enquiry-field select option:checked { background: rgba(0, 242, 254, 0.24); }
+          .cta-enquiry-field select option::checkmark { color: var(--cyan-neon); }
+        }
         .cta-enquiry-field input::placeholder, .cta-enquiry-field textarea::placeholder { color: rgba(255,255,255,0.4); }
         .cta-enquiry-field input:focus, .cta-enquiry-field select:focus, .cta-enquiry-field textarea:focus {
             border-color: var(--cyan-neon); background: rgba(255,255,255,0.1);

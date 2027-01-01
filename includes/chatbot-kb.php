@@ -394,7 +394,17 @@ function chatbot_kb_match(string $question): ?array
             $best = $e;
         }
     }
-    return ($best !== null && $bestScore >= 0.55) ? $best : null;
+    if ($best === null || $bestScore < 0.55) {
+        return null;
+    }
+    // a question with a word the site never uses ("podcast") is only answered by a near-exact match
+    if ($bestScore < 0.9) {
+        require_once __DIR__ . '/chatbot-search.php';
+        if (chatbot_unknown_tokens($qTokens)) {
+            return null;
+        }
+    }
+    return $best;
 }
 
 // ------------------------------------------------------------------ unanswered log

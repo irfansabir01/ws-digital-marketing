@@ -34,6 +34,20 @@ if (($_POST['action'] ?? 'ask') === 'log') {
 
 $hit = chatbot_kb_match($q);
 if (!$hit) {
+    // nothing prepared for it: look through the whole site's text for the passage that covers it
+    require_once __DIR__ . '/includes/chatbot-search.php';
+    $found = chatbot_site_search($q);
+    if ($found) {
+        $out(200, [
+            'found' => true,
+            'source' => 'site',
+            'exact' => (bool) ($found[3] ?? false),
+            'question' => '',
+            'answer' => $found[0],
+            'linkLabel' => $found[1],
+            'linkUrl' => $found[2],
+        ]);
+    }
     $out(200, ['found' => false]);
 }
 $out(200, [

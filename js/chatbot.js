@@ -379,9 +379,13 @@
     // The website's own answers first (admin Q&As, the FAQ page, service and suburb FAQs),
     // then the built-in topics above, then "not sure" (which logs the question).
     function topicKb(res) {
+        // an answer found by searching the website's own text: say so, show it as written, link the page
+        var fromSite = res.source === 'site';
         bot({
-            text: res.answer,
-            links: res.linkUrl ? [{ label: res.linkLabel || 'Read more', href: res.linkUrl }] : [],
+            text: fromSite
+                ? (res.exact ? 'Here is what I found on our website:' : 'I do not have a ready answer to that, but this part of our website may help:') + '\n' + res.answer
+                : res.answer,
+            links: res.linkUrl ? [{ label: fromSite ? 'Read more: ' + (res.linkLabel || 'this page') : (res.linkLabel || 'Read more'), href: res.linkUrl }] : [],
             chips: backChips([{ label: 'Get a free growth plan', run: function () { topicLead(''); } }])
         });
     }

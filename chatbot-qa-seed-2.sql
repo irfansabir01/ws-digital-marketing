@@ -54,7 +54,7 @@ SELECT 'Do you work with businesses outside Sydney?', 'We work with Australian b
 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM chat_qa WHERE question = 'Do you work with businesses outside Sydney?');
 
 INSERT INTO chat_qa (question, answer, keywords, link_label, link_url, show_in_menu, is_active, display_order)
-SELECT 'Are you hiring?', 'We do not list job openings on our website. If you would like to get in touch, you can email info@wsdigitalmarketing.com.au.', 'hiring, careers, career, vacancy, vacancies, job opening, job openings, employment, internship, work for you, are you hiring, do you have jobs', 'Contact us', '/contact', 0, 1, 208
+SELECT 'Are you hiring?', 'We do not list job openings on our website. If you would like to get in touch, you can email info@wsdigitalmarketing.com.au.', 'hiring, careers, career, vacancy, vacancies, job opening, job openings, employment, internship, are you hiring, do you have jobs', 'Contact us', '/contact', 0, 1, 208
 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM chat_qa WHERE question = 'Are you hiring?');
 
 INSERT INTO chat_qa (question, answer, keywords, link_label, link_url, show_in_menu, is_active, display_order)

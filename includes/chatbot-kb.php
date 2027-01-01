@@ -257,9 +257,58 @@ function chatbot_kb_rare(array $tokens): bool
     return true;
 }
 
+// One-word and short questions people type that no entry contains word for word ("rate",
+// "refund", "audit", "best agency"). Each is answered with the existing answer named on the
+// right (matched by its question); when that answer does not exist, nothing changes.
+function chatbot_aliases(): array
+{
+    $price = 'How much do you charge?';
+    $audit = 'Do you offer a free audit or growth plan?';
+    $billing = 'How does billing work?';
+    $speak = 'Can I speak to someone or get a call back?';
+    $what = 'What does W&S Digital Marketing do?';
+    $map = [
+        $price => ['rate', 'rates', 'charges', 'fees', 'fee', 'cheap', 'affordable', 'expensive', 'discount', 'discounts', 'how much is it', 'what is the price', 'promo', 'coupon'],
+        $audit => ['audit', 'free audit', 'free', 'trial', 'free trial', 'free consultation', 'free quote'],
+        'What does the Starter plan include?' => ['starter'],
+        'Which plan is right for me?' => ['growth'],
+        'What does the Scale plan include?' => ['scale'],
+        $billing => ['refund', 'refunds', 'payment', 'payments', 'pay', 'billing', 'monthly', 'yearly', 'annual', 'subscription', 'invoice', 'invoices'],
+        $speak => ['support', 'complaint', 'problem', 'issue', 'customer service', 'help desk'],
+        'What makes you different from other agencies?' => ['best agency', 'best digital marketing agency', 'best seo agency', 'why choose you'],
+        'Do you work with businesses outside Sydney?' => ['australia', 'australian', 'aus', 'nationwide'],
+        'Can you build me a new website?' => ['web'],
+        'Do you manage social media accounts?' => ['social'],
+        'What is W&S Digital Marketing?' => ['about', 'about us'],
+        'How do I know if my marketing is working?' => ['roi', 'return on investment'],
+        'How does your reporting work?' => ['analytics', 'tracking'],
+        'Why is my website not ranking on Google?' => ['rankings', 'ranking', 'competitor', 'competitors'],
+        'What is SEO?' => ['keywords', 'keyword', 'backlinks', 'backlink'],
+        $what => ['leads', 'sales', 'traffic', 'customers', 'clients', 'more customers', 'i need more customers', 'get more customers', 'more leads', 'more sales', 'more clients', 'grow my business', 'marketing', 'digital marketing', 'online marketing', 'marketing agency'],
+        'Who owns my website and domain name when a designer builds it?' => ['hosting', 'domain', 'domain name'],
+        'Do you offer video or photography?' => ['video', 'videos', 'photography', 'photos', 'photographer', 'videographer'],
+    ];
+    $out = [];
+    foreach ($map as $target => $words) {
+        foreach ($words as $w) {
+            $out[$w] = $target;
+        }
+    }
+    return $out;
+}
+
 // The best entry for a typed question, or null when nothing is a clear match.
 function chatbot_kb_match(string $question): ?array
 {
+    $plain = trim((string) preg_replace('/\s+/', ' ', (string) preg_replace('/[^a-z0-9 ]+/', ' ', strtolower($question))));
+    $aliases = chatbot_aliases();
+    if (isset($aliases[$plain])) {
+        foreach (chatbot_kb_entries() as $e) {
+            if ($e['q'] === $aliases[$plain]) {
+                return $e;
+            }
+        }
+    }
     $qTokens = chatbot_tokens($question);
     if (!$qTokens) {
         return null;

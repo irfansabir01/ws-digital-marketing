@@ -299,9 +299,52 @@
         return null;
     }
 
+    // Short replies that are not questions ("thanks", "ok", "bye", "who are you").
+    function smallTalk(raw) {
+        var w = raw.toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+        if (!w || w.split(' ').length > 5) { return false; }
+        var menuChips = MENU();
+        function say2(text, chips) { bot({ text: text, chips: chips || menuChips }); return true; }
+        if (/^(salam|salaam|assalam o alaikum|assalamualaikum|assalamu alaikum|aoa|as salam o alaikum)\b/.test(w)) { return say2('Wa alaikum assalam! What would you like to know?'); }
+        if (/^(thanks|thank you|thankyou|thx|ty|shukriya|thanks a lot|thank you very much|many thanks)$/.test(w)) { return say2('You are welcome! Is there anything else I can help with?'); }
+        if (/^(ok|okay|k|kk|sure|fine|great|nice|cool|alright|got it|good|perfect|yes|yeah|yep|haan|han|ji)$/.test(w)) { return say2('Great! What would you like to know?'); }
+        if (/^(no|nope|nothing|no thanks|no thank you|nahi|nah)$/.test(w)) {
+            return say2('No problem. If you think of anything else, I am here. You can also call ' + cfg.phone + ' or leave your details and the team will get back to you.',
+                backChips([{ label: 'Get a free growth plan', run: function () { topicLead(''); } }]));
+        }
+        if (/^(bye|goodbye|good bye|see you|see ya|later|take care|allah hafiz|khuda hafiz)$/.test(w)) {
+            return say2('Goodbye! If you need anything else, I am here, or you can reach the team on ' + cfg.phone + '.',
+                backChips([{ label: 'Get a free growth plan', run: function () { topicLead(''); } }]));
+        }
+        if (/^(help|help me|i need help|need help|can you help|can you help me|could you help me|please help|please help me|how can you help|how can you help me|what can you help with)$/.test(w)) {
+            return say2('Of course. I can tell you about our services and plans, answer common questions, or pass your details to the team. What would you like to know?');
+        }
+        if (/^(who are you|what are you|are you a bot|are you a robot|are you ai|are you an ai|are you human|are you a human|are you real|are you a real person|is this a bot|is this a real person|bot|robot|human|real person)$/.test(w)) {
+            return say2('I am the W&S Digital Marketing website assistant: an automated assistant, not a person. I answer from the information on our website, and I can pass your details to our team, who reply personally.',
+                backChips([{ label: 'Contact us', run: topicContact }, { label: 'Get a free growth plan', run: function () { topicLead(''); } }]));
+        }
+        if (/^(how are you|how r u|how are u|how are you doing|hows it going|what s up|whats up|sup)$/.test(w)) { return say2('I am doing well, thank you for asking! How can I help you today?'); }
+        if (/^(test|testing|test test|hello test|check)$/.test(w)) { return say2('Hello! The chat is working. What would you like to know?'); }
+        return false;
+    }
+
+    // something on their own site is broken: send them to a person
+    function brokenSite(raw) {
+        var t = ' ' + raw.toLowerCase().replace(/[^a-z0-9&\-\/ ]+/g, ' ') + ' ';
+        if (!has(t, ['not working', 'is broken', 'is down', 'stopped working', 'not loading', 'error on my', 'hacked']) || has(t, [' ad ', ' ads ', ' seo '])) { return false; }
+        bot({
+            text: 'I am sorry to hear that. Please call the team on ' + cfg.phone + ' or email ' + cfg.email + ' with the details, and someone will look at it.',
+            chips: backChips([{ label: 'Contact us', run: topicContact }, { label: 'Leave my details', run: function () { topicLead(''); } }])
+        });
+        return true;
+    }
+
     function localAnswer(raw) {
+        if (smallTalk(raw)) { return; }
         var t = ' ' + raw.toLowerCase().replace(/[^a-z0-9&\-\/ ]+/g, ' ') + ' ';
         var f;
+
+        if (brokenSite(raw)) { return; }
 
         // questions that /faq already answers
         if (has(t, ['how quickly', 'how long', 'when will i see', 'see results', 'timeline']) && (f = faqBy('how quickly'))) { return topicFaq(f); }
@@ -312,20 +355,20 @@
         if (has(t, ['get started', 'how do i start', 'how to start', 'next step', 'onboard']) && (f = faqBy('get started'))) { return topicFaq(f); }
         if (has(t, ['new website', 'build me a website', 'build a website', 'build my website']) && (f = faqBy('website'))) { return topicFaq(f); }
 
-        if (has(t, [' price', 'pricing', ' cost', 'how much', ' plan', ' plans', 'package', 'budget', 'quote', ' fee', 'rates'])) { return topicPricing(); }
+        if (has(t, [' price', 'pricing', ' cost', 'how much', ' plan', ' plans', 'package', 'budget', 'quote', ' fee', 'rates', 'rate kya', 'rate batao', 'kitna', 'kitne', 'qeemat', 'kimat', 'kharcha', 'charges'])) { return topicPricing(); }
 
         var svc = null;
         function pick(name) { for (var i = 0; i < cfg.services.length; i++) { if (cfg.services[i].name.indexOf(name) === 0) { return cfg.services[i]; } } return null; }
         if (has(t, [' seo', 'search engine', 'google maps', 'local search', 'rank on google', 'google business'])) { svc = pick('Search Engine'); }
         else if (has(t, ['shopify', 'woocommerce', 'ecommerce', 'e-commerce', 'online store', 'online shop'])) { svc = pick('Ecommerce'); }
-        else if (has(t, ['web design', 'website', 'web development', 'wordpress', 'landing page'])) { svc = pick('Website'); }
+        else if (has(t, ['web design', 'website', 'web development', 'wordpress', 'landing page', 'website speed', 'page speed', 'slow website', ' speed'])) { svc = pick('Website'); }
         else if (has(t, ['google ads', 'adwords', ' ppc', 'paid ', 'meta ads', 'facebook ads', 'advertis', ' ads '])) { svc = pick('Paid'); }
         else if (has(t, ['social media', 'instagram', 'facebook', 'tiktok', 'linkedin'])) { svc = pick('Social'); }
         else if (has(t, ['logo', 'graphic', 'branding', ' brand '])) { svc = pick('Graphic'); }
         else if (has(t, ['content', 'copywrit', ' blog', 'writing', 'article'])) { svc = pick('Content'); }
         if (svc) { return topicService(svc); }
 
-        if (has(t, ['service', 'what do you do', 'what can you do', 'offer', 'help with'])) { return topicServices(); }
+        if (has(t, ['service', 'what do you do', 'what can you do', 'offer', 'help with', 'google', 'online', 'digital'])) { return topicServices(); }
         if (has(t, ['case stud', 'portfolio', 'your work', 'past work', 'review', 'testimonial', 'results'])) { return topicResults(); }
         if (has(t, ['call', 'phone', 'ring ', 'email', 'whatsapp', 'contact', 'speak', 'talk to', 'human', 'someone', 'person', 'address', 'location', 'where are you'])) { return topicContact(); }
         if (has(t, [' faq', 'question'])) { return topicFaqs(); }
@@ -344,6 +387,7 @@
     }
 
     function ask(raw) {
+        if (smallTalk(raw) || brokenSite(raw)) { return; }
         if (!cfg.askEndpoint || !window.fetch) { localAnswer(raw); return; }
         var finished = false;
         var data = new FormData(); data.append('action', 'ask'); data.append('q', raw);
